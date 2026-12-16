@@ -94,12 +94,6 @@ async function loadTasks() {
   const {data,error}=await client.from("work_tasks").select("*").order("status",{ascending:true}).order("due_date",{ascending:true,nullsFirst:false}).order("created_at",{ascending:false});
   if(error){host.innerHTML='<p class="portal-empty">Uppgifterna kunde inte hämtas. Kontrollera din behörighet.</p>';return;}
   const rows=data||[];
-  const linkedIds=[...new Set(rows.map(row=>row.event_id).filter(Boolean))];
-  const eventById=new Map();
-  if(linkedIds.length){
-    const {data:linkedEvents}=await client.from("association_events").select("id,title,starts_at,location,audience,status").in("id",linkedIds);
-    (linkedEvents||[]).forEach(item=>eventById.set(item.id,item));
-  }
   if(!rows.length){host.innerHTML='<p class="portal-empty">Det finns inga uppgifter just nu.</p>';return;}
   host.innerHTML=rows.map(task=>{
     const done=task.status==="completed";
@@ -132,10 +126,6 @@ async function loadApplications() {
   if(!rows.length){host.innerHTML='<p class="portal-empty">Inga medlemsansökningar ännu.</p>';return;}
   const labels={submitted:"Inskickad",approved_awaiting_payment:"Godkänd – inväntar betalning",payment_received:"Betalning registrerad – aktivering återstår",active:"Aktiv medlem",rejected:"Avslagen"};
   host.innerHTML=rows.map(row=>{
-    const linked=row.event_id?eventById.get(row.event_id):null;
-    const linkedCard=linked?'<div class="portal-news-event"><span>ANKNUTET EVENEMANG</span><strong>'+escapeHtml(linked.title)+'</strong><small>'+escapeHtml(new Date(linked.starts_at).toLocaleDateString("sv-SE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+(linked.location?' · '+escapeHtml(linked.location):'')+(linked.status==="cancelled"?' · Inställt':'')+'</small><a href="index.html?event='+encodeURIComponent(linked.id)+'#evenemang">Läs mer om evenemanget →</a></div>':'';
-    return '<article class="portal-news-item"><div><strong>'+escapeHtml(row.title)+'</strong><small>'+escapeHtml(audience[row.audience]||row.audience)+' · '+(row.status==="published"?"Publicerad":row.status==="draft"?"Utkast":"Arkiverad")+'</small><p>'+escapeHtml(row.summary||row.body||"")+'</p>'+linkedCard+'</div>'+(isNewsEditor?'<div class="portal-news-actions"><button data-news-edit="'+row.id+'">Redigera</button><select data-news-status="'+row.id+'"><option value="draft" '+(row.status==="draft"?"selected":"")+' >Utkast</option><option value="published" '+(row.status==="published"?"selected":"")+' >Publicerad</option><option value="archived" '+(row.status==="archived"?"selected":"")+' >Arkiverad</option></select><button data-news-save="'+row.id+'">Spara status</button></div>':"")+'</article>';
-  }).join("");
     const address=[row.street_address,row.postal_code,row.city].filter(Boolean).join(", ");
     const actions=row.status==="submitted"?'<button data-portal-approve="'+row.id+'">Godkänn</button><button data-portal-reject="'+row.id+'">Avslå</button>':row.status==="approved_awaiting_payment"?'<button data-portal-paid="'+row.id+'">Registrera betalning</button>':"";
     return '<article class="portal-application"><div><strong>'+escapeHtml(row.applicant_name)+'</strong><small>'+escapeHtml(row.email)+' · '+escapeHtml(address||"Adress saknas")+'</small><small>'+escapeHtml(labels[row.status]||row.status)+' · '+Number(row.fee_amount).toLocaleString("sv-SE")+' kr · '+dateTime(row.created_at)+'</small>'+(row.message?'<p>'+escapeHtml(row.message)+'</p>':'')+'</div><div class="portal-application-actions">'+actions+'</div></article>';
@@ -155,9 +145,19 @@ async function loadNews() {
   const {data,error}=await client.from("association_news").select("id,title,summary,body,audience,status,published_at,created_at,event_id").order("created_at",{ascending:false}).limit(30);
   if(error){host.innerHTML='<p class="portal-empty">Nyheterna kunde inte hämtas just nu.</p>';return;}
   const rows=data||[];
+  const linkedIds=[...new Set(rows.map(row=>row.event_id).filter(Boolean))];
+  const eventById=new Map();
+  if(linkedIds.length){
+    const {data:linkedEvents}=await client.from("association_events").select("id,title,starts_at,location,audience,status").in("id",linkedIds);
+    (linkedEvents||[]).forEach(item=>eventById.set(item.id,item));
+  }
   if(!rows.length){host.innerHTML='<p class="portal-empty">Det finns inga nyheter att visa ännu.</p>';return;}
   const audience={public:"Alla",members:"Medlemmar",tenants:"Hyresgäster",members_and_tenants:"Medlemmar och hyresgäster"};
-  host.innerHTML=rows.map(row=>'<article class="portal-news-item"><div><strong>'+escapeHtml(row.title)+'</strong><small>'+escapeHtml(audience[row.audience]||row.audience)+' · '+(row.status==="published"?"Publicerad":row.status==="draft"?"Utkast":"Arkiverad")+'</small><p>'+escapeHtml(row.summary||row.body||"")+'</p></div>'+(isNewsEditor?'<div class="portal-news-actions"><button data-news-edit="'+row.id+'">Redigera</button><select data-news-status="'+row.id+'"><option value="draft" '+(row.status==="draft"?"selected":"")+' >Utkast</option><option value="published" '+(row.status==="published"?"selected":"")+' >Publicerad</option><option value="archived" '+(row.status==="archived"?"selected":"")+' >Arkiverad</option></select><button data-news-save="'+row.id+'">Spara status</button></div>':"")+'</article>').join("");
+  host.innerHTML=rows.map(row=>{
+    const linked=row.event_id?eventById.get(row.event_id):null;
+    const linkedCard=linked?'<div class="portal-news-event"><span>ANKNUTET EVENEMANG</span><strong>'+escapeHtml(linked.title)+'</strong><small>'+escapeHtml(new Date(linked.starts_at).toLocaleDateString("sv-SE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+(linked.location?' · '+escapeHtml(linked.location):'')+(linked.status==="cancelled"?' · Inställt':'')+'</small><a href="index.html?event='+encodeURIComponent(linked.id)+'#evenemang">Läs mer om evenemanget →</a></div>':'';
+    return '<article class="portal-news-item"><div><strong>'+escapeHtml(row.title)+'</strong><small>'+escapeHtml(audience[row.audience]||row.audience)+' · '+(row.status==="published"?"Publicerad":row.status==="draft"?"Utkast":"Arkiverad")+'</small><p>'+escapeHtml(row.summary||row.body||"")+'</p>'+linkedCard+'</div>'+(isNewsEditor?'<div class="portal-news-actions"><button data-news-edit="'+row.id+'">Redigera</button><select data-news-status="'+row.id+'"><option value="draft" '+(row.status==="draft"?"selected":"")+' >Utkast</option><option value="published" '+(row.status==="published"?"selected":"")+' >Publicerad</option><option value="archived" '+(row.status==="archived"?"selected":"")+' >Arkiverad</option></select><button data-news-save="'+row.id+'">Spara status</button></div>':"")+'</article>';
+  }).join("");
   host.querySelectorAll("[data-news-edit]").forEach(button=>button.addEventListener("click",()=>{
     const row=rows.find(x=>x.id===button.dataset.newsEdit),form=document.querySelector("#portal-news-form");
     if(!row||!form)return;
