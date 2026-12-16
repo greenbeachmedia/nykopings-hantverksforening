@@ -120,3 +120,50 @@
 
 .membership-address-row{display:grid;grid-template-columns:minmax(110px,.75fr) minmax(0,1.25fr);gap:14px}
 @media(max-width:520px){.membership-address-row{grid-template-columns:1fr}}
+
+/* Mina sidor – profil, notiser och gemensam administration */
+.account-dashboard{width:min(920px,100%)}
+.portal-panel{margin-top:20px;padding:22px;border:1px solid var(--line);background:#fff;border-radius:12px}
+.portal-panel[hidden]{display:none}
+.portal-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+.portal-panel-heading h2{margin:5px 0 4px;font:600 22px var(--serif);color:var(--forest)}
+.portal-panel-heading p:not(.eyebrow){margin:0;color:var(--muted);font-size:11px}
+.portal-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.portal-form label{display:flex;flex-direction:column;gap:6px;color:#526257;font-size:11px;font-weight:700}
+.portal-form input:not([type=checkbox]),.portal-form select,.portal-form textarea{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:#fcfcf9;color:var(--ink);font:12px var(--sans)}
+.portal-form input:disabled{background:#f2f3ef;color:#818b83}
+.portal-form textarea{resize:vertical}
+.portal-wide{grid-column:1/-1}
+.portal-form-actions{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.portal-form-actions span{font-size:11px;color:#55785b}
+.portal-form-actions span.is-error{color:#a33d32}
+.portal-form-actions .button{border:0;cursor:pointer}
+.portal-check{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:500!important}
+.portal-check input{accent-color:var(--forest)}
+.portal-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:20px;background:#a95843;color:#fff;font:700 10px var(--sans);vertical-align:middle}
+.portal-count[hidden]{display:none}
+.portal-list{display:grid;gap:9px}
+.portal-empty{margin:0;padding:16px;border-radius:8px;background:#f7f8f4;color:#778279;font-size:11px}
+.portal-notification,.portal-task,.portal-application,.portal-news-item{display:flex;align-items:flex-start;gap:12px;padding:13px;border:1px solid #e8ebe5;border-radius:9px;background:#fff}
+.portal-notification{width:100%;text-align:left;cursor:pointer}
+.portal-notification:hover{background:#f8faf6}
+.portal-notification.is-read{opacity:.68}
+.portal-notification-dot{width:9px;height:9px;flex:none;margin-top:5px;border-radius:50%;background:#c9d0c8}
+.portal-notification.is-unread .portal-notification-dot{background:#648b67;box-shadow:0 0 0 4px #eaf1e8}
+.portal-notification>span:last-child,.portal-task>div,.portal-application>div:first-child,.portal-news-item>div:first-child{flex:1;min-width:0}
+.portal-notification strong,.portal-task strong,.portal-application strong,.portal-news-item strong{display:block;color:#2d4436;font-size:12px}
+.portal-notification small,.portal-notification time,.portal-task small,.portal-application small,.portal-news-item small{display:block;margin-top:4px;color:#849087;font-size:10px;line-height:1.5}
+.portal-notification time{font-size:9px}
+.portal-task{align-items:flex-start}
+.portal-task-check{width:22px;height:22px;flex:none;border:1px solid #b9c8b9;border-radius:6px;background:#fff;color:#fff;font-weight:800}
+.portal-task.is-completed .portal-task-check{background:#52765b;border-color:#52765b}
+.portal-task p,.portal-application p,.portal-news-item p{margin:6px 0 0;color:#7a877d;font-size:10px;line-height:1.6}
+.portal-task-done{color:#52765b!important}
+.portal-task.is-completed strong{text-decoration:line-through;color:#89958c}
+.portal-application,.portal-news-item{justify-content:space-between;flex-wrap:wrap}
+.portal-application-actions,.portal-news-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.portal-application-actions button,.portal-news-actions button{padding:8px 11px;border:1px solid #dfe6dc;border-radius:7px;background:#f8faf6;color:#46634c;font:600 10px var(--sans);cursor:pointer}
+.portal-news-actions select{max-width:145px;padding:8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#56645a;font:10px var(--sans)}
+.portal-news-form{padding:16px;margin-bottom:16px;border-radius:9px;background:#f8faf6}
+.portal-news-form[hidden]{display:none}
+@media(max-width:640px){.portal-panel{padding:17px}.portal-form{grid-template-columns:1fr}.portal-wide,.portal-form-actions{grid-column:auto}.portal-form-actions{align-items:flex-start;flex-direction:column}.portal-form-actions .button{width:100%}.portal-panel-heading h2{font-size:20px}}
