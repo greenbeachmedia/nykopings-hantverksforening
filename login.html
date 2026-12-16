@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Logga in – Nyköpings Fabriks- och Hantverksförening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261216-auth1">
+</head>
+<body class="account-page">
+  <div class="topline"><div class="container topline-inner"><span>NYKÖPING · SÖDERMANLAND</span><span>Medlemsportal</span></div></div>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">NHF</span><span class="brand-name">Nyköpings Fabriks-<br>&amp; Hantverksförening</span></a>
+    <nav class="main-nav account-nav"><a href="index.html">Tillbaka till webbplatsen</a></nav>
+  </div></header>
+  <main class="account-main">
+    <section class="account-card">
+      <p class="eyebrow">MEDLEMSPORTAL</p>
+      <h1>Välkommen tillbaka.</h1>
+      <p class="account-lead">Logga in med samma e-postadress och lösenord som du använder i HYRESADMIN.</p>
+      <form id="login-form" class="account-form">
+        <label for="login-email">E-postadress</label>
+        <input id="login-email" type="email" autocomplete="username" required placeholder="namn@exempel.se">
+        <label for="login-password">Lösenord</label>
+        <input id="login-password" type="password" autocomplete="current-password" required placeholder="Ditt lösenord">
+        <button id="login-submit" class="button button-dark" type="submit">Logga in <span>→</span></button>
+        <p id="login-feedback" class="account-feedback" role="status" aria-live="polite"></p>
+      </form>
+      <button id="forgot-password" class="account-text-button" type="button">Glömt lösenordet?</button>
+      <p class="account-footnote">Har du inget konto ännu? Kontakta föreningen. Konton delas ut av föreningen och kan inte skapas fritt här.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><span>En förening i Nyköping</span></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+  <script src="auth-client.js?v=20261216-auth1"></script>
+  <script src="login.js?v=20261216-auth1"></script>
+  <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
