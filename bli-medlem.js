@@ -8,6 +8,10 @@ form.addEventListener("submit", async event => {
     name: String(values.get("name") || "").trim(),
     email: String(values.get("email") || "").trim(),
     phone: String(values.get("phone") || "").trim(),
+    birth_date: String(values.get("birth_date") || ""),
+    street_address: String(values.get("street_address") || "").trim(),
+    postal_code: String(values.get("postal_code") || "").trim(),
+    city: String(values.get("city") || "").trim(),
     message: String(values.get("message") || "").trim(),
     consent: values.get("consent") === "on",
     website: String(values.get("website") || "")
