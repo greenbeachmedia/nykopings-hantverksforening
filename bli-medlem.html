@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <meta name="description" content="Ansök om medlemskap i Nyköpings Fabriks- och Hantverksförening.">
+  <title>Bli medlem – Nyköpings Fabriks- och Hantverksförening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261216-membership1">
+</head>
+<body>
+  <div class="topline"><div class="container topline-inner"><span>NYKÖPING · SÖDERMANLAND</span><span>Tradition, hantverk och gemenskap</span></div></div>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">NHF</span><span class="brand-name">Nyköpings Fabriks-<br>&amp; Hantverksförening</span></a>
+    <button class="menu-toggle" aria-label="Öppna meny" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Huvudmeny">
+      <a href="index.html#om">Om föreningen</a><a href="index.html#aktuellt">Aktuellt</a><a href="lediga-lagenheter.html">Lediga lägenheter</a><a href="stipendier.html">Stipendier</a><a href="login.html">Mina sidor</a><a href="index.html#kontakt" class="nav-cta">Kontakta oss</a>
+    </nav>
+  </div></header>
+  <main>
+    <section class="vacancy-hero"><div class="container"><p class="eyebrow light">BLI EN DEL AV GEMENSKAPEN</p><h1>Ansök om medlemskap</h1><p>Välkommen att ansöka om medlemskap i Nyköpings Fabriks- och Hantverksförening. Föreningen går igenom din ansökan och återkommer med besked.</p></div></section>
+    <section class="rental-form-section"><div class="container rental-form-layout">
+      <div class="rental-intro"><p class="eyebrow">MEDLEMSAVGIFT</p><h2>500 kronor per år.</h2><p>Om din ansökan godkänns får du ett mejl med betalningsuppgifter för Swish och bankgiro. Betalningen ska märkas <strong>Medlemsavgift</strong>.</p><p>Du behöver inte betala innan föreningen har godkänt din ansökan.</p></div>
+      <div class="rental-form-card">
+        <form id="membership-form" class="vacancy-form">
+          <label>Namn *<input name="name" autocomplete="name" maxlength="160" required></label>
+          <label>E-postadress *<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label>Telefonnummer<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+          <label>Meddelande (valfritt)<textarea name="message" maxlength="2000" placeholder="Berätta gärna kort om dig själv."></textarea></label>
+          <label class="consent-label"><input type="checkbox" name="consent" required><span>Jag samtycker till att föreningen behandlar mina uppgifter för att hantera medlemsansökan.</span></label>
+          <div class="vacancy-honeypot" aria-hidden="true"><label>Lämna detta fält tomt<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button type="submit">Skicka medlemsansökan</button>
+          <p id="membership-feedback" class="vacancy-feedback" role="status" aria-live="polite"></p>
+          <p class="vacancy-privacy">Uppgifterna används endast för att hantera din medlemsansökan.</p>
+        </form>
+      </div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><a href="index.html">Till startsidan</a></div></footer>
+  <script src="script.js"></script>
+  <script src="bli-medlem.js?v=20261216-membership1"></script>
+</body></html>
