@@ -229,3 +229,6 @@
 .events-history-list strong{font:600 15px var(--serif);color:var(--forest)}
 @media(max-width:800px){.events-grid{grid-template-columns:1fr}.event-card-details{padding-left:20px}.events-history-list{grid-template-columns:1fr}}
 @media(max-width:480px){.event-card>summary{padding:15px;gap:12px}.event-date-tile{width:48px;min-width:48px;height:57px}.event-card-main>strong{font-size:18px}.event-guest-form{grid-template-columns:1fr}.event-guest-form label:nth-child(3),.event-guest-form button,.event-guest-form .event-registration-feedback{grid-column:auto}}
+
+.event-registration-note.is-cancelled{color:#9a453b}
+.event-card:has(.is-cancelled){border-color:#d8b8b2}
