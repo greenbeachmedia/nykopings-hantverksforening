@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261216-auth1">
+  <link rel="stylesheet" href="styles.css?v=20261216-portal2">
 </head>
 <body class="account-page">
   <div class="topline"><div class="container topline-inner"><span>NYKÖPING · SÖDERMANLAND</span><span>Medlemsportal</span></div></div>
@@ -27,6 +27,46 @@
         <div id="account-roles" class="account-roles"></div>
         <p id="account-status" class="account-status" role="status">Hämtar dina uppgifter …</p>
       </div>
+      <section class="portal-panel">
+        <div class="portal-panel-heading"><div><p class="eyebrow">PERSONLIGT KONTO</p><h2>Min profil</h2><p>Håll dina kontaktuppgifter aktuella.</p></div></div>
+        <form id="profile-form" class="portal-form">
+          <label>Namn<input id="profile-name" name="display_name" maxlength="120" required></label>
+          <label>E-postadress<input id="profile-email" type="email" disabled></label>
+          <label>Telefonnummer<input id="profile-phone" name="phone" maxlength="40" placeholder="Ditt telefonnummer"></label>
+          <div class="portal-form-actions"><span id="profile-feedback" role="status"></span><button class="button button-dark" type="submit">Spara profil <span>→</span></button></div>
+        </form>
+      </section>
+      <section class="portal-panel">
+        <div class="portal-panel-heading"><div><p class="eyebrow">HÅLL DIG UPPDATERAD</p><h2>Notiser <span id="portal-notification-count" class="portal-count" hidden></span></h2><p>Notiser och uppgifter delas med HYRESADMIN.</p></div></div>
+        <div id="portal-notifications" class="portal-list"><p>Hämtar notiser …</p></div>
+      </section>
+      <section id="portal-tasks-panel" class="portal-panel" hidden>
+        <div class="portal-panel-heading"><div><p class="eyebrow">GEMENSAMT ARBETE</p><h2>Att göra</h2><p>Samma uppgifter som visas i HYRESADMIN och Styrelserummet.</p></div></div>
+        <form id="portal-task-form" class="portal-form portal-task-form">
+          <label>Ny uppgift<input name="title" maxlength="180" required placeholder="Vad behöver göras?"></label>
+          <label>Klart senast<input name="due_date" type="date"></label>
+          <label class="portal-wide">Beskrivning<textarea name="description" rows="2" placeholder="Valfri beskrivning"></textarea></label>
+          <label class="portal-check"><input name="assign_to_me" type="checkbox" checked> Tilldela mig</label>
+          <div class="portal-form-actions portal-wide"><span id="portal-task-feedback" role="status"></span><button class="button button-dark" type="submit">Lägg till uppgift <span>＋</span></button></div>
+        </form>
+        <div id="portal-tasks" class="portal-list"><p>Hämtar uppgifter …</p></div>
+      </section>
+      <section id="portal-applications-panel" class="portal-panel" hidden>
+        <div class="portal-panel-heading"><div><p class="eyebrow">FÖRENINGSADMINISTRATION</p><h2>Medlemsansökningar</h2><p>Granska ansökningar och följ betalningsstatus. Samma lista som i HYRESADMIN.</p></div></div>
+        <div id="portal-applications" class="portal-list"><p>Hämtar ansökningar …</p></div>
+      </section>
+      <section id="portal-news-panel" class="portal-panel">
+        <div class="portal-panel-heading"><div><p class="eyebrow">FÖRENINGENS INFORMATION</p><h2 id="portal-news-heading">Nyheter från föreningen</h2><p id="portal-news-description">Senaste informationen från föreningen.</p></div></div>
+        <form id="portal-news-form" class="portal-form portal-news-form" hidden>
+          <label>Rubrik<input name="title" maxlength="180" required placeholder="Nyhetens rubrik"></label>
+          <label>Visas för<select name="audience"><option value="public">Alla – offentlig webbplats</option><option value="members">Endast medlemmar</option><option value="tenants">Endast hyresgäster</option><option value="members_and_tenants">Medlemmar och hyresgäster</option></select></label>
+          <label class="portal-wide">Sammanfattning<textarea name="summary" rows="2" maxlength="500" placeholder="Kort sammanfattning"></textarea></label>
+          <label class="portal-wide">Innehåll<textarea name="body" rows="5" required placeholder="Skriv nyheten …"></textarea></label>
+          <label>Status<select name="status"><option value="draft">Spara som utkast</option><option value="published">Publicera direkt</option></select></label>
+          <div class="portal-form-actions portal-wide"><span id="portal-news-feedback" role="status"></span><button class="button button-dark" type="submit">Spara nyhet <span>→</span></button></div>
+        </form>
+        <div id="portal-news" class="portal-list"><p>Hämtar nyheter …</p></div>
+      </section>
       <section id="password-reset-panel" class="password-reset-panel" hidden>
         <h2>Välj ett nytt lösenord</h2>
         <form id="password-reset-form" class="account-form">
@@ -42,7 +82,7 @@
   <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><span>En förening i Nyköping</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
   <script src="auth-client.js?v=20261216-auth1"></script>
-  <script src="konto.js?v=20261216-auth1"></script>
+  <script src="konto.js?v=20261216-portal2"></script>
   <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
