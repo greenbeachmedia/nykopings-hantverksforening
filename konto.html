@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Mina sidor – Nyköpings Fabriks- och Hantverksförening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261216-auth1">
+</head>
+<body class="account-page">
+  <div class="topline"><div class="container topline-inner"><span>NYKÖPING · SÖDERMANLAND</span><span>Medlemsportal</span></div></div>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">NHF</span><span class="brand-name">Nyköpings Fabriks-<br>&amp; Hantverksförening</span></a>
+    <nav class="main-nav account-nav"><a href="index.html">Tillbaka till webbplatsen</a></nav>
+  </div></header>
+  <main class="account-main">
+    <section class="account-card account-dashboard">
+      <p class="eyebrow">MINA SIDOR</p>
+      <h1>Ditt föreningskonto.</h1>
+      <p class="account-lead">Inloggad som <strong id="account-email">hämtar konto …</strong></p>
+      <div class="account-status-panel">
+        <span class="account-panel-label">DIN KOPPLING TILL FÖRENINGEN</span>
+        <div id="account-roles" class="account-roles"></div>
+        <p id="account-status" class="account-status" role="status">Hämtar dina uppgifter …</p>
+      </div>
+      <section id="password-reset-panel" class="password-reset-panel" hidden>
+        <h2>Välj ett nytt lösenord</h2>
+        <form id="password-reset-form" class="account-form">
+          <label for="new-password">Nytt lösenord</label>
+          <input id="new-password" type="password" minlength="8" autocomplete="new-password" required>
+          <button class="button button-dark" type="submit">Spara nytt lösenord <span>→</span></button>
+          <p id="password-reset-feedback" class="account-feedback" role="status"></p>
+        </form>
+      </section>
+      <div class="account-actions"><a class="arrow-link" href="index.html">Tillbaka till startsidan <span>→</span></a><button id="logout-button" class="account-text-button" type="button">Logga ut</button></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><span>En förening i Nyköping</span></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+  <script src="auth-client.js?v=20261216-auth1"></script>
+  <script src="konto.js?v=20261216-auth1"></script>
+  <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
