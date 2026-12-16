@@ -76,6 +76,7 @@ async function loadNotifications() {
   const readIds=new Set((readRes.data||[]).map(x=>x.notification_id));
   const unread=rows.filter(x=>!readIds.has(x.id));
   count.hidden=!unread.length;count.textContent=unread.length?String(unread.length):"";
+  const headerCount=document.querySelector("#portal-header-count");if(headerCount){headerCount.hidden=!unread.length;headerCount.textContent=unread.length?String(unread.length):"";}
   if(!rows.length){host.innerHTML='<p class="portal-empty">Du har inga notiser just nu.</p>';return;}
   host.innerHTML=rows.map(n=>'<button type="button" class="portal-notification '+(readIds.has(n.id)?"is-read":"is-unread")+'" data-portal-notification="'+escapeHtml(n.id)+'"><span class="portal-notification-dot"></span><span><strong>'+escapeHtml(n.title)+'</strong><small>'+escapeHtml(n.body||"")+'</small><time>'+dateTime(n.created_at)+'</time></span></button>').join("");
   host.querySelectorAll("[data-portal-notification]").forEach(button=>button.addEventListener("click",async()=>{
@@ -198,4 +199,5 @@ resetForm.addEventListener("submit",async event=>{
   message("Ditt lösenord är uppdaterat.");resetForm.reset();resetPanel.hidden=true;
 });
 client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||(!session&&event==="INITIAL_SESSION"))window.location.replace("login.html");});
+document.querySelector("#portal-header-bell")?.addEventListener("click",()=>document.querySelector("#portal-notifications")?.scrollIntoView({behavior:"smooth",block:"start"}));
 loadAccount();
