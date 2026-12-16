@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <meta name="description" content="Se lediga lägenheter hos Nyköpings Fabriks- och Hantverksförening och skicka en intresseanmälan.">
+  <title>Lediga lägenheter – Nyköpings Fabriks- och Hantverksförening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topline"><div class="container topline-inner"><span>NYKÖPING · SÖDERMANLAND</span><span>Tradition, hantverk och gemenskap</span></div></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html#hem" aria-label="Till startsidan"><span class="brand-mark">NHF</span><span class="brand-name">Nyköpings Fabriks-<br>&amp; Hantverksförening</span></a>
+      <button class="menu-toggle" aria-label="Öppna meny" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Huvudmeny">
+        <a href="index.html#om">Om föreningen</a><a href="index.html#aktuellt">Aktuellt</a><a href="lediga-lagenheter.html" aria-current="page">Lediga lägenheter</a><a href="index.html#stipendier">Stipendier</a><a href="index.html#lokaler">Lokaler</a><a href="index.html#kontakt" class="nav-cta">Kontakta oss</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="vacancy-hero">
+      <div class="container">
+        <p class="eyebrow light">BO HOS OSS</p>
+        <h1>Lediga lägenheter</h1>
+        <p>Här hittar du de lägenheter som föreningen just nu har valt att publicera. Skicka en intresseanmälan direkt via formuläret på den lägenhet du är intresserad av.</p>
+      </div>
+    </section>
+    <section class="vacancy-content">
+      <div class="container">
+        <div class="vacancy-heading"><div><p class="eyebrow">AKTUELLT UTBUD</p><h2>Våra lediga bostäder</h2></div></div>
+        <div id="vacancy-list" class="vacancy-grid" aria-live="polite"><div class="vacancy-loading">Hämtar lediga lägenheter…</div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container"><p>Nyköpings Fabriks- och Hantverksförening</p><a href="index.html#kontakt">Kontakta föreningen</a></div></footer>
+  <script src="script.js"></script>
+  <script src="lediga-lagenheter.js"></script>
+</body>
+</html>
