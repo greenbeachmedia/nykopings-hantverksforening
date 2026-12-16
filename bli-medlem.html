@@ -28,6 +28,9 @@
         <form id="membership-form" class="vacancy-form">
           <label>Namn *<input name="name" autocomplete="name" maxlength="160" required></label>
           <label>E-postadress *<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label>Födelsedatum<input name="birth_date" type="date" autocomplete="bday"></label>
+          <label>Adress<input name="street_address" autocomplete="street-address" maxlength="180" required placeholder="Gatuadress och nummer"></label>
+          <div class="membership-address-row"><label>Postnummer<input name="postal_code" autocomplete="postal-code" maxlength="12" required placeholder="123 45"></label><label>Ort<input name="city" autocomplete="address-level2" maxlength="100" required placeholder="Nyköping"></label></div>
           <label>Telefonnummer<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
           <label>Meddelande (valfritt)<textarea name="message" maxlength="2000" placeholder="Berätta gärna kort om dig själv."></textarea></label>
           <label class="consent-label"><input type="checkbox" name="consent" required><span>Jag samtycker till att föreningen behandlar mina uppgifter för att hantera medlemsansökan.</span></label>
