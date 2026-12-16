@@ -15,7 +15,7 @@ let canManageTasks = false;
 let portalChannels = [];
 
 function roleLabel(role) {
-  return ({ master:"Systemadministratör",member:"Medlem",tenant:"Hyresgäst",board:"Styrelse",association_admin:"Föreningsadministratör",news_editor:"Nyhetsredaktör" })[role] || "Föreningskonto";
+  return ({ master:"Systemadministratör",member:"Medlem",tenant:"Hyresgäst",board:"Styrelse",event_manager:"Evenemangsansvarig",association_admin:"Föreningsadministratör",news_editor:"Nyhetsredaktör" })[role] || "Föreningskonto";
 }
 function message(text,error=false) {
   resetFeedback.textContent=text;
