@@ -167,3 +167,7 @@
 .portal-news-form{padding:16px;margin-bottom:16px;border-radius:9px;background:#f8faf6}
 .portal-news-form[hidden]{display:none}
 @media(max-width:640px){.portal-panel{padding:17px}.portal-form{grid-template-columns:1fr}.portal-wide,.portal-form-actions{grid-column:auto}.portal-form-actions{align-items:flex-start;flex-direction:column}.portal-form-actions .button{width:100%}.portal-panel-heading h2{font-size:20px}}
+
+.portal-header-bell{border:1px solid var(--line);border-radius:50px;background:#fff;color:var(--forest);padding:8px 11px;font:600 12px var(--sans);cursor:pointer}
+.portal-header-bell span{display:inline-grid;place-items:center;min-width:17px;height:17px;margin-left:4px;padding:0 4px;border-radius:20px;background:#a95843;color:#fff;font-size:9px}
+.portal-header-bell span[hidden]{display:none}
