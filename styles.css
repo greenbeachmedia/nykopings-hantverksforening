@@ -117,3 +117,6 @@
 .rental-form-card .vacancy-feedback{margin:0}
 .vacancy-feedback.error{color:#a43c35}
 @media(max-width:800px){.rental-form-section{padding:60px 0}.rental-form-layout{grid-template-columns:1fr;gap:28px}}
+
+.membership-address-row{display:grid;grid-template-columns:minmax(110px,.75fr) minmax(0,1.25fr);gap:14px}
+@media(max-width:520px){.membership-address-row{grid-template-columns:1fr}}
