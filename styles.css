@@ -171,3 +171,4 @@
 .portal-header-bell{border:1px solid var(--line);border-radius:50px;background:#fff;color:var(--forest);padding:8px 11px;font:600 12px var(--sans);cursor:pointer}
 .portal-header-bell span{display:inline-grid;place-items:center;min-width:17px;height:17px;margin-left:4px;padding:0 4px;border-radius:20px;background:#a95843;color:#fff;font-size:9px}
 .portal-header-bell span[hidden]{display:none}
+.portal-news-edit{padding:8px 11px;border:1px solid #dfe6dc;border-radius:7px;background:#fff;color:#46634c;font:600 10px var(--sans);cursor:pointer}
