@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <meta name="description" content="Skicka en förfrågan om att hyra föreningslokalen hos Nyköpings Fabriks- och Hantverksförening.">
+  <title>Hyra föreningslokalen | Nyköpings Fabriks- och Hantverksförening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261216-rental1">
+</head>
+<body>
+  <div class="topline"><div class="container topline-inner"><span>NYKÖPING · SÖDERMANLAND</span><span>Tradition, hantverk och gemenskap</span></div></div>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">NHF</span><span class="brand-name">Nyköpings Fabriks-<br>&amp; Hantverksförening</span></a>
+    <button class="menu-toggle" aria-label="Öppna meny" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Huvudmeny">
+      <a href="index.html#om">Om föreningen</a><a href="index.html#aktuellt">Aktuellt</a><a href="lediga-lagenheter.html">Lediga lägenheter</a><a href="stipendier.html">Stipendier</a><a href="index.html#lokaler">Lokaler</a><a href="index.html#kontakt" class="nav-cta">Kontakta oss</a>
+    </nav>
+  </div></header>
+  <main>
+    <section class="vacancy-hero rental-hero"><div class="container">
+      <p class="eyebrow light">MÖTEN &amp; SAMMANKOMSTER</p>
+      <h1>Hyra föreningslokalen</h1>
+      <p>Skicka en förfrågan om att hyra vår lokal. Berätta när du önskar använda den och vad du planerar – så återkommer föreningen till dig.</p>
+    </div></section>
+    <section class="rental-form-section"><div class="container rental-form-layout">
+      <div class="rental-intro">
+        <p class="eyebrow">BOKNINGSFÖRFRÅGAN</p>
+        <h2>Berätta om<br>din förfrågan.</h2>
+        <p>Fyll i formuläret så får föreningen ett underlag att återkomma på. Din förfrågan är inte en bekräftad bokning.</p>
+        <div class="rental-info"><span class="rental-info-mark">i</span><p><strong>Hyra och villkor</strong><br>Information om hyreskostnad och eventuella villkor lämnas när föreningen återkopplar på din förfrågan.</p></div>
+      </div>
+      <form class="rental-form" id="rental-enquiry">
+        <h3>Dina kontaktuppgifter</h3>
+        <div class="rental-fields">
+          <label class="rental-field full">Namn *<input name="name" autocomplete="name" required></label>
+          <label class="rental-field">E-postadress *<input type="email" name="email" autocomplete="email" required></label>
+          <label class="rental-field">Telefonnummer *<input type="tel" name="phone" autocomplete="tel" required></label>
+        </div>
+        <div class="rental-form-divider"></div>
+        <h3>Om din förfrågan</h3>
+        <div class="rental-fields">
+          <label class="rental-field">Önskat datum *<input type="date" name="date" id="rental-date" required></label>
+          <label class="rental-field">Antal personer<input type="number" name="guests" min="1" max="500" inputmode="numeric" placeholder="Ungefärligt antal"></label>
+          <label class="rental-field">Starttid *<input type="time" name="start" required></label>
+          <label class="rental-field">Sluttid *<input type="time" name="end" required></label>
+          <label class="rental-field full">Vad ska lokalen användas till? *
+            <select name="purpose" required>
+              <option value="">Välj användningsområde</option>
+              <option>Möte</option><option>Föreningsträff</option><option>Utbildning eller workshop</option><option>Privat sammankomst</option><option>Fest</option><option>Annat</option>
+            </select>
+          </label>
+          <label class="rental-field full">Berätta gärna lite mer<textarea name="message" rows="4" placeholder="Övrig information eller önskemål (frivilligt)"></textarea></label>
+        </div>
+        <p class="rental-required">* Obligatoriska fält</p>
+        <p class="rental-privacy">Vi använder uppgifterna för att hantera din förfrågan. Ange inget personnummer eller andra uppgifter som inte behövs.</p>
+        <button class="button rental-submit" type="submit">Skicka förfrågan <span>↗</span></button>
+        <p class="rental-form-feedback" id="rental-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-main"><a class="brand brand-footer" href="index.html"><span class="brand-mark">NHF</span><span class="brand-name">Nyköpings Fabriks-<br>&amp; Hantverksförening</span></a><div class="footer-tagline">Hantverk. Historia. Framtid.</div><a class="back-top" href="#">Till toppen ↑</a></div><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><span>En förening i Nyköping</span></div></footer>
+  <script src="script.js"></script>
+  <script>
+    const rentalForm = document.querySelector("#rental-enquiry");
+    const rentalDate = document.querySelector("#rental-date");
+    const rentalFeedback = document.querySelector("#rental-feedback");
+    if (rentalDate) {
+      const today = new Date();
+      rentalDate.min = [today.getFullYear(), String(today.getMonth()+1).padStart(2,"0"), String(today.getDate()).padStart(2,"0")].join("-");
+    }
+    if (rentalForm) rentalForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(rentalForm);
+      if (data.get("end") <= data.get("start")) {
+        rentalFeedback.textContent = "Sluttiden behöver vara senare än starttiden.";
+        rentalFeedback.classList.add("error");
+        return;
+      }
+      const fields = [
+        ["Namn", data.get("name")], ["E-post", data.get("email")], ["Telefon", data.get("phone")],
+        ["Datum", data.get("date")], ["Tid", data.get("start") + "–" + data.get("end")],
+        ["Antal personer", data.get("guests") || "Ej angivet"], ["Användning", data.get("purpose")],
+        ["Övrig information", data.get("message") || "Ingen"]
+      ];
+      const body = fields.map(([label,value]) => label + ": " + value).join("\n");
+      const subject = "Förfrågan om att hyra föreningslokalen";
+      rentalFeedback.classList.remove("error");
+      rentalFeedback.textContent = "Ditt e-postprogram öppnas med förfrågan färdig att skickas. Skicka mejlet där för att slutföra.";
+      window.location.href = "mailto:nykfabrikhantverksforening@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+  </script>
+</body>
+</html>
