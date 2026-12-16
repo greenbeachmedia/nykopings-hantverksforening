@@ -161,6 +161,23 @@ async function loadNews() {
     setFeedback("portal-news-feedback","Redigerar: "+row.title);
     form.scrollIntoView({behavior:"smooth",block:"center"});
   }));
+  if(isNewsEditor) host.querySelectorAll(".portal-news-item").forEach((article,index)=>{
+    const edit=document.createElement("button");
+    edit.type="button";edit.className="portal-news-edit";edit.textContent="Redigera";
+    edit.addEventListener("click",()=>{
+      const row=rows[index],form=document.querySelector("#portal-news-form");
+      editingNewsId=row.id;
+      form.elements.title.value=row.title;
+      form.elements.audience.value=row.audience;
+      form.elements.summary.value=row.summary||"";
+      form.elements.body.value=row.body||"";
+      form.elements.status.value=row.status;
+      form.querySelector('button[type="submit"]').textContent="Spara ändringar →";
+      setFeedback("portal-news-feedback","Redigerar: "+row.title);
+      form.scrollIntoView({behavior:"smooth",block:"center"});
+    });
+    article.querySelector(".portal-news-actions")?.prepend(edit);
+  });
   host.querySelectorAll("[data-news-save]").forEach(button=>button.addEventListener("click",async()=>{
     const id=button.dataset.newsSave,select=host.querySelector('[data-news-status="'+id+'"]');
     const values={status:select.value,updated_at:new Date().toISOString()};
