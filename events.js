@@ -38,7 +38,7 @@ function eventCard(event, user, ownRegistrations) {
   } else {
     registration = '<p class="event-registration-note">Logga in på Mina sidor för att se om du har behörighet att delta.</p><a class="event-login-link" href="login.html">Logga in →</a>';
   }
-  return '<details class="event-card"><summary><span class="event-date-tile"><strong>' + date.day + '</strong><small>' + date.month + '</small></span><span class="event-card-main"><small>' + eventEscape(date.weekday) + ' · ' + eventEscape(eventTime(event.starts_at)) + (event.location ? ' · ' + eventEscape(event.location) : '') + '</small><strong>' + eventEscape(event.title) + '</strong><span>' + eventEscape(event.summary || "") + '</span></span><span class="event-card-arrow">＋</span></summary><div class="event-card-details"><p>' + eventEscape(event.description || event.summary || "Mer information kommer.") + '</p>' + (event.ends_at ? '<small class="event-end-time">Slutar ' + eventEscape(eventTime(event.ends_at)) + '</small>' : '') + registration + '</div></details>';
+  return '<details class="event-card" data-event-id="' + event.id + '"><summary><span class="event-date-tile"><strong>' + date.day + '</strong><small>' + date.month + '</small></span><span class="event-card-main"><small>' + eventEscape(date.weekday) + ' · ' + eventEscape(eventTime(event.starts_at)) + (event.location ? ' · ' + eventEscape(event.location) : '') + '</small><strong>' + eventEscape(event.title) + '</strong><span>' + eventEscape(event.summary || "") + '</span></span><span class="event-card-arrow">＋</span></summary><div class="event-card-details"><p>' + eventEscape(event.description || event.summary || "Mer information kommer.") + '</p>' + (event.ends_at ? '<small class="event-end-time">Slutar ' + eventEscape(eventTime(event.ends_at)) + '</small>' : '') + registration + '</div></details>';
 }
 async function submitRegistration(eventId, name, email, phone, feedback) {
   feedback.textContent = "Registrerar anmälan…";
@@ -76,6 +76,11 @@ async function loadAssociationEvents() {
     (data||[]).forEach(row=>ownRegistrations.set(row.event_id,row));
   }
   eventsHost.innerHTML=upcoming.length?upcoming.map(event=>eventCard(event,user,ownRegistrations)).join(""):'<div class="events-placeholder">Just nu finns inga kommande evenemang publicerade. Titta gärna in igen snart.</div>';
+  const requestedEventId = new URLSearchParams(window.location.search).get("event");
+  const requestedEvent = requestedEventId ? rows.find(item => item.id === requestedEventId && item.audience === "public") : null;
+  if (requestedEvent && !upcoming.some(item => item.id === requestedEvent.id)) {
+    eventsHost.insertAdjacentHTML("afterbegin",eventCard(requestedEvent,user,ownRegistrations));
+  }
   if(historyHost) historyHost.innerHTML=past.length?'<details class="events-history-details"><summary>Tidigare evenemang <span>Visa historik ('+past.length+')</span></summary><div class="events-history-list">'+past.slice(0,12).map(event=>'<article><time>'+eventEscape(eventDate(event.starts_at,{day:"numeric",month:"long",year:"numeric"}))+'</time><strong>'+eventEscape(event.title)+'</strong>'+(event.location?'<span>'+eventEscape(event.location)+'</span>':'')+'</article>').join("")+'</div></details>':"";
   eventsHost.querySelectorAll("[data-event-self-register]").forEach(button=>button.addEventListener("click",async()=>{
     button.disabled=true;
@@ -93,5 +98,12 @@ async function loadAssociationEvents() {
     if(ok) { form.reset(); button.textContent="Anmälan mottagen"; }
     else button.disabled=false;
   }));
+  if (requestedEvent) {
+    const target = eventsHost.querySelector('[data-event-id="' + requestedEvent.id + '"]');
+    if (target) {
+      target.open = true;
+      window.setTimeout(() => target.scrollIntoView({behavior:"smooth",block:"center"}),80);
+    }
+  }
 }
 loadAssociationEvents();
