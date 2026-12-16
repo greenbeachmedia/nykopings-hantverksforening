@@ -172,3 +172,13 @@
 .portal-header-bell span{display:inline-grid;place-items:center;min-width:17px;height:17px;margin-left:4px;padding:0 4px;border-radius:20px;background:#a95843;color:#fff;font-size:9px}
 .portal-header-bell span[hidden]{display:none}
 .portal-news-edit{padding:8px 11px;border:1px solid #dfe6dc;border-radius:7px;background:#fff;color:#46634c;font:600 10px var(--sans);cursor:pointer}
+
+/* Dynamiskt nyhetsflöde på startsidan */
+.association-news-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.association-news-card{overflow:hidden;background:#fff;border:1px solid var(--line,#e6e8e2);border-radius:12px}
+.association-news-card-content{padding:20px}
+.association-news-card time{display:block;margin-bottom:9px;color:#879287;font-size:10px;letter-spacing:.04em}
+.association-news-card h3{margin:0 0 8px;color:#304536;font:700 17px/1.35 Manrope, sans-serif}
+.association-news-card p{margin:0;color:#778279;font-size:12px;line-height:1.7;white-space:pre-line}
+.association-news-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:760px){.association-news-list{grid-template-columns:1fr;gap:12px}.association-news-card-content{padding:17px}}
