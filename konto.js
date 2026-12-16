@@ -84,8 +84,8 @@ async function loadNotifications() {
     const item=rows.find(x=>x.id===button.dataset.portalNotification);
     if(!readIds.has(item.id))await client.from("user_notification_reads").insert({notification_id:item.id,user_id:accountUser.id});
     await loadNotifications();
-    if(item.target_page==="tasks")document.querySelector("#portal-tasks-panel")?.scrollIntoView({behavior:"smooth"});
-    if(item.target_page==="association")document.querySelector("#portal-applications-panel")?.scrollIntoView({behavior:"smooth"});
+    if(item.target_page==="tasks"){if(canManageTasks)await loadTasks();document.querySelector("#portal-tasks-panel")?.scrollIntoView({behavior:"smooth"});}
+    if(item.target_page==="association"){if(isAssociationAdmin)await loadApplications();document.querySelector("#portal-applications-panel")?.scrollIntoView({behavior:"smooth"});}
   }));
 }
 
