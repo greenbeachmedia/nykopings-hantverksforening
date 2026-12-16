@@ -75,3 +75,36 @@
 .feature-item .arrow-link span{font-size:16px;color:var(--gold)}
 .feature-item:hover h3{color:#d8c69d}
 @media(max-width:800px){.feature-grid{gap:38px}.feature-item{padding:22px 0}}
+
+
+/* Medlemsportal och inloggning */
+.account-page{min-height:100vh;display:flex;flex-direction:column;background:#f4f1e9}
+.account-main{flex:1;display:grid;place-items:center;padding:70px 20px 86px;background:linear-gradient(135deg,#f4f1e9 0%,#fbfaf6 55%,#e9eee7 100%)}
+.account-card{width:min(100%,520px);background:#fff;border:1px solid #e1e4dc;padding:clamp(28px,5vw,52px);box-shadow:0 18px 55px rgba(23,59,50,.08)}
+.account-card h1{font:500 clamp(35px,5vw,48px)/1.1 var(--serif);letter-spacing:-.03em;color:var(--forest);margin:0 0 16px}
+.account-lead{font-size:14px;color:var(--muted);line-height:1.75;margin:0 0 30px}
+.account-lead strong{color:var(--forest);overflow-wrap:anywhere}
+.account-form{display:grid;gap:10px}
+.account-form label{font-size:11px;font-weight:700;color:#526157;margin-top:8px}
+.account-form input{width:100%;border:1px solid #dfe4dc;background:#fdfdfb;border-radius:2px;padding:14px 13px;color:var(--ink);font:400 14px var(--sans);outline:none}
+.account-form input:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(169,185,162,.18)}
+.button-dark{width:100%;justify-content:space-between;margin-top:12px;border:0;background:var(--forest);color:#fff;cursor:pointer}
+.button-dark:disabled,.account-text-button:disabled{opacity:.55;cursor:wait}
+.account-feedback{min-height:1.4em;font-size:12px;color:var(--forest);margin:4px 0 0;line-height:1.55}
+.account-feedback.is-error{color:#a43c35}
+.account-text-button{border:0;background:none;color:var(--forest);font:700 12px var(--sans);padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.account-footnote{font-size:11px;color:#7a857c;line-height:1.7;border-top:1px solid var(--line);padding-top:20px;margin:26px 0 0}
+.account-nav{display:flex}
+.account-nav a{font-size:12px;color:var(--forest);font-weight:700}
+.account-dashboard{width:min(100%,650px)}
+.account-status-panel{background:#f5f6f1;border:1px solid #e5e9e1;padding:22px;margin:28px 0}
+.account-panel-label{display:block;color:#798477;font-size:9px;font-weight:700;letter-spacing:.16em;margin-bottom:14px}
+.account-roles{display:flex;flex-wrap:wrap;gap:8px}
+.account-role{display:inline-flex;padding:7px 12px;background:#e4ece3;color:#254c39;border-radius:99px;font-size:11px;font-weight:700}
+.account-status{font-size:13px;color:#647167;line-height:1.7;margin:15px 0 0}
+.account-actions{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.account-actions .arrow-link{margin-top:0}
+.password-reset-panel{border-top:1px solid var(--line);padding-top:24px;margin:26px 0}
+.password-reset-panel h2{font:600 23px var(--serif);color:var(--forest);margin:0 0 12px}
+.account-page .site-footer{margin-top:auto}
+@media(max-width:600px){.account-main{padding:42px 16px 58px}.account-card{padding:27px 22px}.account-nav{display:flex}.account-actions{align-items:flex-start;flex-direction:column}}
