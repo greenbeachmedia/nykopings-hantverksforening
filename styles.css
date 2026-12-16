@@ -39,3 +39,30 @@
 .vacancy-privacy{font-size:.82rem;color:#718077;line-height:1.6;margin:0}
 .vacancy-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 @media(max-width:640px){.vacancy-hero{padding:62px 0}.vacancy-content{padding:44px 0 64px}.vacancy-heading{display:block}.vacancy-card{padding:21px}}
+
+/* Hyra föreningslokalen */
+.rental-hero{padding:82px 0 76px}
+.rental-form-section{padding:88px 0 104px;background:var(--paper)}
+.rental-form-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:10%;align-items:start}
+.rental-intro h2{font:500 clamp(38px,4.5vw,56px)/1.12 var(--serif);letter-spacing:-.03em;color:var(--forest);margin:0 0 22px}
+.rental-intro>p:not(.eyebrow){color:var(--muted);max-width:390px}
+.rental-info{display:flex;gap:14px;background:var(--cream);padding:19px;margin-top:34px;max-width:410px}
+.rental-info-mark{flex:0 0 25px;width:25px;height:25px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--forest);font-family:var(--serif)}
+.rental-info p{margin:0;color:#626e64;font-size:12px;line-height:1.7}
+.rental-info strong{color:var(--forest)}
+.rental-form{background:#fff;border:1px solid var(--line);padding:clamp(23px,4vw,42px);box-shadow:0 14px 40px rgba(23,59,50,.055)}
+.rental-form h3{font:600 23px var(--serif);color:var(--forest);margin:0 0 21px}
+.rental-fields{display:grid;grid-template-columns:1fr 1fr;gap:17px 16px}
+.rental-field{display:grid;gap:7px;font-size:11px;font-weight:700;color:#526157}
+.rental-field.full{grid-column:1/-1}
+.rental-field input,.rental-field select,.rental-field textarea{width:100%;min-width:0;border:1px solid #dfe4dc;border-radius:2px;background:#fdfdfb;padding:12px 13px;color:var(--ink);font:400 13px var(--sans);outline:none}
+.rental-field input:focus,.rental-field select:focus,.rental-field textarea:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(169,185,162,.18)}
+.rental-field textarea{resize:vertical;min-height:105px}
+.rental-form-divider{height:1px;background:var(--line);margin:30px 0}
+.rental-required{font-size:10px;color:var(--muted);margin:18px 0 8px}
+.rental-privacy{font-size:10px;line-height:1.6;color:#788279;margin:0 0 22px}
+.rental-submit{border:0;background:var(--forest);color:white;cursor:pointer}
+.rental-form-feedback{font-size:11px;color:var(--forest);margin:14px 0 0;min-height:1em}
+.rental-form-feedback.error{color:#a43c35}
+@media(max-width:800px){.rental-form-layout{grid-template-columns:1fr;gap:38px}.rental-form-section{padding:65px 0 76px}}
+@media(max-width:520px){.rental-fields{grid-template-columns:1fr}.rental-field.full{grid-column:auto}.rental-form{padding:22px}}
