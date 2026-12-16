@@ -25,7 +25,11 @@ async function loadVacancies() {
     }
     host.innerHTML=listings.map(item=>{
       const rawAddress=String(item.street_address||"");
-      const address=rawAddress.replace(/\s+(?:lgh\.?|lägenhet)\s*#?\s*[\w-]+.*$/i,"").trim()||rawAddress;
+      const lowerAddress=rawAddress.toLocaleLowerCase("sv-SE");
+      const markers=[" lgh"," lägenhet"].map(marker=>lowerAddress.indexOf(marker)).filter(position=>position>=0);
+      const addressEnd=markers.length?Math.min(...markers):rawAddress.length;
+      let address=rawAddress.slice(0,addressEnd).trim()||rawAddress;
+      while(address.endsWith(",")||address.endsWith(" ")) address=address.slice(0,-1);
       const type=item.apartment_type==="guest"?"Gästlägenhet":"Bostad";
       const rooms=item.rooms!==null&&item.rooms!==undefined?Number(item.rooms).toLocaleString("sv-SE",{maximumFractionDigits:1})+" rum":null;
       const area=item.area_sqm!==null&&item.area_sqm!==undefined?Number(item.area_sqm).toLocaleString("sv-SE",{maximumFractionDigits:1})+" m²":null;
