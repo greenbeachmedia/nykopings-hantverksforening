@@ -67,7 +67,14 @@ async function loadAssociationEvents() {
     return;
   }
   const now=Date.now();
-  const rows=eventsResult.data||[];
+  const requestedEventId = new URLSearchParams(window.location.search).get("event");
+  let rows=eventsResult.data||[];
+  if (requestedEventId && !rows.some(item=>item.id===requestedEventId)) {
+    const {data:requestedRows}=await eventsClient.from("association_events")
+      .select("id,title,summary,description,starts_at,ends_at,location,audience,capacity,registration_deadline,allow_guest_registration,status")
+      .eq("id",requestedEventId).eq("audience","public").in("status",["published","cancelled"]).limit(1);
+    if (requestedRows?.[0]) rows=[...rows,requestedRows[0]];
+  }
   const upcoming=rows.filter(x=>new Date(x.ends_at || x.starts_at).getTime()>=now);
   const past=rows.filter(x=>new Date(x.ends_at || x.starts_at).getTime()<now).sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
   const ownRegistrations=new Map();
@@ -76,7 +83,6 @@ async function loadAssociationEvents() {
     (data||[]).forEach(row=>ownRegistrations.set(row.event_id,row));
   }
   eventsHost.innerHTML=upcoming.length?upcoming.map(event=>eventCard(event,user,ownRegistrations)).join(""):'<div class="events-placeholder">Just nu finns inga kommande evenemang publicerade. Titta gärna in igen snart.</div>';
-  const requestedEventId = new URLSearchParams(window.location.search).get("event");
   const requestedEvent = requestedEventId ? rows.find(item => item.id === requestedEventId && item.audience === "public") : null;
   if (requestedEvent && !upcoming.some(item => item.id === requestedEvent.id)) {
     eventsHost.insertAdjacentHTML("afterbegin",eventCard(requestedEvent,user,ownRegistrations));
