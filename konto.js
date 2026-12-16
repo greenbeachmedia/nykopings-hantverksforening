@@ -1,4 +1,5 @@
 const client = window.nhfSupabase;
+let editingNewsId = null;
 const emailLabel = document.querySelector("#account-email");
 const roleList = document.querySelector("#account-roles");
 const status = document.querySelector("#account-status");
@@ -146,7 +147,20 @@ async function loadNews() {
   const rows=data||[];
   if(!rows.length){host.innerHTML='<p class="portal-empty">Det finns inga nyheter att visa ännu.</p>';return;}
   const audience={public:"Alla",members:"Medlemmar",tenants:"Hyresgäster",members_and_tenants:"Medlemmar och hyresgäster"};
-  host.innerHTML=rows.map(row=>'<article class="portal-news-item"><div><strong>'+escapeHtml(row.title)+'</strong><small>'+escapeHtml(audience[row.audience]||row.audience)+' · '+(row.status==="published"?"Publicerad":row.status==="draft"?"Utkast":"Arkiverad")+'</small><p>'+escapeHtml(row.summary||row.body||"")+'</p></div>'+(isNewsEditor?'<div class="portal-news-actions"><select data-news-status="'+row.id+'"><option value="draft" '+(row.status==="draft"?"selected":"")+'>Utkast</option><option value="published" '+(row.status==="published"?"selected":"")+'>Publicerad</option><option value="archived" '+(row.status==="archived"?"selected":"")+'>Arkiverad</option></select><button data-news-save="'+row.id+'">Spara status</button></div>':'')+'</article>').join("");
+  host.innerHTML=rows.map(row=>'<article class="portal-news-item"><div><strong>'+escapeHtml(row.title)+'</strong><small>'+escapeHtml(audience[row.audience]||row.audience)+' · '+(row.status==="published"?"Publicerad":row.status==="draft"?"Utkast":"Arkiverad")+'</small><p>'+escapeHtml(row.summary||row.body||"")+'</p></div>'+(isNewsEditor?'<div class="portal-news-actions"><button data-news-edit="'+row.id+'">Redigera</button><select data-news-status="'+row.id+'"><option value="draft" '+(row.status==="draft"?"selected":"")+' >Utkast</option><option value="published" '+(row.status==="published"?"selected":"")+' >Publicerad</option><option value="archived" '+(row.status==="archived"?"selected":"")+' >Arkiverad</option></select><button data-news-save="'+row.id+'">Spara status</button></div>':"")+'</article>').join("");
+  host.querySelectorAll("[data-news-edit]").forEach(button=>button.addEventListener("click",()=>{
+    const row=rows.find(x=>x.id===button.dataset.newsEdit),form=document.querySelector("#portal-news-form");
+    if(!row||!form)return;
+    editingNewsId=row.id;
+    form.elements.title.value=row.title;
+    form.elements.audience.value=row.audience;
+    form.elements.summary.value=row.summary||"";
+    form.elements.body.value=row.body||"";
+    form.elements.status.value=row.status;
+    form.querySelector('button[type="submit"]').textContent="Spara ändringar →";
+    setFeedback("portal-news-feedback","Redigerar: "+row.title);
+    form.scrollIntoView({behavior:"smooth",block:"center"});
+  }));
   host.querySelectorAll("[data-news-save]").forEach(button=>button.addEventListener("click",async()=>{
     const id=button.dataset.newsSave,select=host.querySelector('[data-news-status="'+id+'"]');
     const values={status:select.value,updated_at:new Date().toISOString()};
@@ -162,10 +176,12 @@ document.querySelector("#portal-news-form").addEventListener("submit",async even
   const title=String(values.get("title")||"").trim(),body=String(values.get("body")||"").trim();if(!title||!body)return;
   button.disabled=true;setFeedback("portal-news-feedback","Sparar nyhet…");
   const newsStatus=String(values.get("status")||"draft");
-  const {error}=await client.from("association_news").insert({title,summary:String(values.get("summary")||"").trim(),body,audience:String(values.get("audience")||"public"),status:newsStatus,published_at:newsStatus==="published"?new Date().toISOString():null,created_by:accountUser.id});
+  const payload={title,summary:String(values.get("summary")||"").trim(),body,audience:String(values.get("audience")||"public"),status:newsStatus,published_at:newsStatus==="published"?new Date().toISOString():null,updated_at:new Date().toISOString()};
+  const result=editingNewsId?await client.from("association_news").update(payload).eq("id",editingNewsId):await client.from("association_news").insert({...payload,created_by:accountUser.id});
+  const {error}=result;
   button.disabled=false;
   if(error){setFeedback("portal-news-feedback","Nyheten kunde inte sparas. Kontrollera behörigheten.",true);return;}
-  form.reset();setFeedback("portal-news-feedback","Nyheten har sparats.");await loadNews();
+  form.reset();editingNewsId=null;form.querySelector("button[type=\"submit\"]").textContent="Spara nyhet →";setFeedback("portal-news-feedback","Nyheten har sparats.");await loadNews();
 });
 
 document.querySelector("#profile-form").addEventListener("submit",async event=>{
