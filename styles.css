@@ -182,3 +182,50 @@
 .association-news-card p{margin:0;color:#778279;font-size:12px;line-height:1.7;white-space:pre-line}
 .association-news-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 @media(max-width:760px){.association-news-list{grid-template-columns:1fr;gap:12px}.association-news-card-content{padding:17px}}
+
+/* Evenemangskalender */
+.events-section{background:#f4f1e9}
+.events-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.events-placeholder{grid-column:1/-1;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
+.event-card{background:var(--paper);border:1px solid #e3e1d7;transition:border-color .2s,box-shadow .2s}
+.event-card:hover{border-color:#b7b29f;box-shadow:0 10px 28px rgba(23,59,50,.06)}
+.event-card>summary{list-style:none;display:flex;align-items:center;gap:17px;padding:20px;cursor:pointer}
+.event-card>summary::-webkit-details-marker{display:none}
+.event-date-tile{width:55px;min-width:55px;height:62px;background:var(--forest);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.event-date-tile strong{font:500 25px/1 var(--serif)}
+.event-date-tile small{font-size:9px;letter-spacing:.13em;margin-top:5px;color:#d4d8c9}
+.event-card-main{display:flex;flex-direction:column;min-width:0;gap:4px;flex:1}
+.event-card-main>small{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#8a927f}
+.event-card-main>strong{font:600 20px/1.2 var(--serif);color:var(--forest)}
+.event-card-main>span{font-size:11px;color:var(--muted);line-height:1.45}
+.event-card-arrow{font-size:20px;color:var(--gold);transition:transform .2s}
+.event-card[open] .event-card-arrow{transform:rotate(45deg)}
+.event-card-details{padding:0 20px 20px 92px}
+.event-card-details>p{font-size:13px;color:var(--muted);margin:0 0 10px;white-space:pre-line}
+.event-end-time{display:block;color:#8a927f;font-size:10px;margin-bottom:12px}
+.event-registration-note{font-size:12px;color:var(--forest);font-weight:600;margin:12px 0 0}
+.event-register-button{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:42px;padding:0 16px;border:0;background:var(--forest);color:#fff;font:700 11px var(--sans);cursor:pointer;margin-top:12px}
+.event-register-button:hover{background:#285344}
+.event-register-button:disabled{opacity:.55;cursor:wait}
+.event-register-button span{font-size:17px}
+.event-login-link{display:inline-block;margin-top:8px;color:var(--forest);font-size:11px;font-weight:700}
+.event-registration-feedback{min-height:1.4em;font-size:11px;color:#315b43;margin:8px 0 0}
+.event-registration-feedback.is-error{color:#a43c35}
+.event-guest-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:480px;margin-top:14px}
+.event-guest-form label{display:grid;gap:5px;color:#46564c;font-size:10px;font-weight:700}
+.event-guest-form label span{font-weight:400;color:var(--muted)}
+.event-guest-form input{width:100%;height:39px;border:1px solid #dce1d8;background:#fff;padding:0 10px;font:12px var(--sans);color:var(--ink)}
+.event-guest-form label:nth-child(3){grid-column:1/-1}
+.event-guest-form button,.event-guest-form .event-registration-feedback{grid-column:1/-1}
+.event-guest-form button{justify-self:start}
+.events-history{margin-top:32px}
+.events-history-details{border-top:1px solid #d7d4c8;padding-top:16px}
+.events-history-details>summary{display:flex;justify-content:space-between;gap:12px;cursor:pointer;color:var(--forest);font:600 16px var(--serif);list-style:none}
+.events-history-details>summary::-webkit-details-marker{display:none}
+.events-history-details>summary span{font:600 10px var(--sans);color:var(--muted)}
+.events-history-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.events-history-list article{display:flex;flex-direction:column;gap:2px;padding:12px 14px;background:#fbfaf6;border:1px solid #e3e1d7}
+.events-history-list time,.events-history-list span{font-size:10px;color:var(--muted)}
+.events-history-list strong{font:600 15px var(--serif);color:var(--forest)}
+@media(max-width:800px){.events-grid{grid-template-columns:1fr}.event-card-details{padding-left:20px}.events-history-list{grid-template-columns:1fr}}
+@media(max-width:480px){.event-card>summary{padding:15px;gap:12px}.event-date-tile{width:48px;min-width:48px;height:57px}.event-card-main>strong{font-size:18px}.event-guest-form{grid-template-columns:1fr}.event-guest-form label:nth-child(3),.event-guest-form button,.event-guest-form .event-registration-feedback{grid-column:auto}}
