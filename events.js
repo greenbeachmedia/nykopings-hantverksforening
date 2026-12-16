@@ -25,7 +25,9 @@ function eventCard(event, user, ownRegistrations) {
   const closed = event.registration_deadline && new Date(event.registration_deadline) < new Date();
   const canGuest = event.audience === "public" && event.allow_guest_registration;
   let registration = "";
-  if (own && own.status !== "cancelled") {
+  if (event.status === "cancelled") {
+    registration = '<p class="event-registration-note is-cancelled">Det här evenemanget är inställt.</p>';
+  } else if (own && own.status !== "cancelled") {
     registration = '<p class="event-registration-note">✓ Du är redan ' + (own.status === "waitlist" ? "placerad på väntelistan." : "anmäld.") + '</p>';
   } else if (closed) {
     registration = '<p class="event-registration-note">Anmälningstiden har gått ut.</p>';
@@ -58,7 +60,7 @@ async function loadAssociationEvents() {
     eventsClient.auth.getUser(),
     eventsClient.from("association_events")
       .select("id,title,summary,description,starts_at,ends_at,location,audience,capacity,registration_deadline,allow_guest_registration,status")
-      .eq("status","published").order("starts_at",{ascending:true}).limit(100)
+      .in("status",["published","cancelled"]).order("starts_at",{ascending:true}).limit(100)
   ]);
   if(eventsResult.error) {
     eventsHost.innerHTML='<div class="events-placeholder">Evenemangen kunde inte hämtas just nu.</div>';
@@ -66,8 +68,8 @@ async function loadAssociationEvents() {
   }
   const now=Date.now();
   const rows=eventsResult.data||[];
-  const upcoming=rows.filter(x=>new Date(x.starts_at).getTime()>=now);
-  const past=rows.filter(x=>new Date(x.starts_at).getTime()<now).sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
+  const upcoming=rows.filter(x=>new Date(x.ends_at || x.starts_at).getTime()>=now);
+  const past=rows.filter(x=>new Date(x.ends_at || x.starts_at).getTime()<now).sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
   const ownRegistrations=new Map();
   if(user) {
     const {data}=await eventsClient.from("association_event_registrations").select("event_id,status").eq("user_id",user.id);
