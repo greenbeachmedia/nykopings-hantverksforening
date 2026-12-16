@@ -148,7 +148,7 @@ async function loadNews() {
   const linkedIds=[...new Set(rows.map(row=>row.event_id).filter(Boolean))];
   const eventById=new Map();
   if(linkedIds.length){
-    const {data:linkedEvents}=await client.from("association_events").select("id,title,starts_at,location,audience,status").in("id",linkedIds);
+    const {data:linkedEvents}=await client.from("association_events").select("id,title,starts_at,location,audience,status").in("id",linkedIds).in("status",["published","cancelled"]);
     (linkedEvents||[]).forEach(item=>eventById.set(item.id,item));
   }
   if(!rows.length){host.innerHTML='<p class="portal-empty">Det finns inga nyheter att visa ännu.</p>';return;}
