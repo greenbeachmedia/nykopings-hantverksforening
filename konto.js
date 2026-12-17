@@ -158,7 +158,7 @@ async function loadNews() {
   const audience={public:"Alla",members:"Medlemmar",tenants:"Hyresgäster",members_and_tenants:"Medlemmar och hyresgäster"};
   host.innerHTML=rows.map(row=>{
     const linked=row.event_id?eventById.get(row.event_id):null;
-    const linkedCard=linked?'<div class="portal-news-event"><span>ANKNUTET EVENEMANG</span><strong>'+escapeHtml(linked.title)+'</strong><small>'+escapeHtml(new Date(linked.starts_at).toLocaleDateString("sv-SE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+(linked.location?' · '+escapeHtml(linked.location):'')+(linked.status==="cancelled"?' · Inställt':'')+'</small><a href="index.html?event='+encodeURIComponent(linked.id)+'#evenemang">Läs mer om evenemanget →</a></div>':'';
+    const linkedCard=linked?'<div class="portal-news-event"><span>ANKNUTET EVENEMANG</span><strong>'+escapeHtml(linked.title)+'</strong><small>'+escapeHtml(new Date(linked.starts_at).toLocaleDateString("sv-SE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+(linked.location?' · '+escapeHtml(linked.location):'')+(linked.status==="cancelled"?' · Inställt':'')+'</small><a href="index.html?event='+encodeURIComponent(linked.id)+'#evenemang">Läs mer om evenemanget <i data-lucide="arrow-right"></i></a></div>':'';
     return '<article class="portal-news-item"><div><strong>'+escapeHtml(row.title)+'</strong><small>'+escapeHtml(audience[row.audience]||row.audience)+' · '+(row.status==="published"?"Publicerad":row.status==="draft"?"Utkast":"Arkiverad")+'</small><p>'+escapeHtml(row.summary||row.body||"")+'</p>'+linkedCard+'</div>'+(isNewsEditor?'<div class="portal-news-actions"><button data-news-edit="'+row.id+'">Redigera</button><select data-news-status="'+row.id+'"><option value="draft" '+(row.status==="draft"?"selected":"")+' >Utkast</option><option value="published" '+(row.status==="published"?"selected":"")+' >Publicerad</option><option value="archived" '+(row.status==="archived"?"selected":"")+' >Arkiverad</option></select><button data-news-save="'+row.id+'">Spara status</button></div>':"")+'</article>';
   }).join("");
   host.querySelectorAll("[data-news-edit]").forEach(button=>button.addEventListener("click",()=>{
@@ -185,7 +185,7 @@ async function loadNews() {
       form.elements.summary.value=row.summary||"";
       form.elements.body.value=row.body||"";
       form.elements.status.value=row.status;
-      form.querySelector('button[type="submit"]').textContent="Spara ändringar →";
+      form.querySelector('button[type="submit"]').textContent="Spara ändringar <i data-lucide="arrow-right"></i>";
       setFeedback("portal-news-feedback","Redigerar: "+row.title);
       form.scrollIntoView({behavior:"smooth",block:"center"});
     });
