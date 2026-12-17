@@ -185,7 +185,7 @@ async function loadNews() {
       form.elements.summary.value=row.summary||"";
       form.elements.body.value=row.body||"";
       form.elements.status.value=row.status;
-      form.querySelector('button[type="submit"]').textContent="Spara ändringar <i data-lucide="arrow-right"></i>";
+      form.querySelector('button[type="submit"]').innerHTML='Spara ändringar <i data-lucide="arrow-right"></i>'; refreshPortalLucide();
       setFeedback("portal-news-feedback","Redigerar: "+row.title);
       form.scrollIntoView({behavior:"smooth",block:"center"});
     });
