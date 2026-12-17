@@ -10,12 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261216-eventlink2">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body class="account-page">
   <div class="topline"><div class="container topline-inner"><span>NYKÖPING · SÖDERMANLAND</span><span>Medlemsportal</span></div></div>
   <header class="site-header"><div class="container header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">NHF</span><span class="brand-name">Nyköpings Fabriks-<br>&amp; Hantverksförening</span></a>
-    <nav class="main-nav account-nav"><button id="portal-header-bell" class="portal-header-bell" type="button" aria-label="Gå till notiser">🔔 <span id="portal-header-count" hidden></span></button><a href="index.html">Tillbaka till webbplatsen</a></nav>
+    <nav class="main-nav account-nav"><button id="portal-header-bell" class="portal-header-bell" type="button" aria-label="Gå till notiser"><i data-lucide="bell"></i> <span id="portal-header-count" hidden></span></button><a href="index.html">Tillbaka till webbplatsen</a></nav>
   </div></header>
   <main class="account-main">
     <section class="account-card account-dashboard">
@@ -33,7 +34,7 @@
           <label>Namn<input id="profile-name" name="display_name" maxlength="120" required></label>
           <label>E-postadress<input id="profile-email" type="email" disabled></label>
           <label>Telefonnummer<input id="profile-phone" name="phone" maxlength="40" placeholder="Ditt telefonnummer"></label>
-          <div class="portal-form-actions"><span id="profile-feedback" role="status"></span><button class="button button-dark" type="submit">Spara profil <span>→</span></button></div>
+          <div class="portal-form-actions"><span id="profile-feedback" role="status"></span><button class="button button-dark" type="submit">Spara profil <span class="icon-inline"><i data-lucide="arrow-right"></i></span></button></div>
         </form>
       </section>
       <section class="portal-panel">
@@ -84,5 +85,6 @@
   <script src="auth-client.js?v=20261216-auth1"></script>
   <script src="konto.js?v=20261216-eventlink1"></script>
   <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
+<script id="lucide-dom-ready">document.addEventListener("DOMContentLoaded",function(){window.lucide?.createIcons?.();});</script>
 </body>
 </html>
