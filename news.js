@@ -1,3 +1,4 @@
+const refreshNewsLucide = () => window.lucide?.createIcons?.();
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.8";
 
 const NEWS_SUPABASE_URL = "https://wyeqkmoymizzvhbafcpf.supabase.co";
@@ -39,14 +40,16 @@ async function loadAssociationNews() {
     if (!linkedError) (linkedEvents || []).forEach(event => eventById.set(event.id,event));
   }
   if (!rows.length) {
-    newsHost.innerHTML = '<div class="news-placeholder"><div class="news-date">HÅLL DIG UPPDATERAD</div><div><h3>Nyheter och aktiviteter kommer snart</h3><p>Här samlar vi information om föreningens aktiviteter, möten och annat som är aktuellt.</p></div><span class="news-arrow">↗</span></div>';
+    newsHost.innerHTML = '<div class="news-placeholder"><div class="news-date">HÅLL DIG UPPDATERAD</div><div><h3>Nyheter och aktiviteter kommer snart</h3><p>Här samlar vi information om föreningens aktiviteter, möten och annat som är aktuellt.</p></div><span class="news-arrow"><i data-lucide="arrow-up-right"></i></span></div>';
+    refreshNewsLucide();
     return;
   }
   newsHost.innerHTML = rows.map(row => {
     const image = row.image_url ? '<img class="association-news-image" src="' + newsEscape(row.image_url) + '" alt="' + newsEscape(row.image_caption || row.title) + '" loading="lazy">' : "";
     const linkedEvent = row.event_id ? eventById.get(row.event_id) : null;
-    const eventCard = linkedEvent ? '<div class="association-news-event"><div class="association-news-event-copy"><span>ANKNUTET EVENEMANG</span><strong>' + newsEscape(linkedEvent.title) + '</strong><small>' + newsEscape(new Date(linkedEvent.starts_at).toLocaleDateString("sv-SE",{weekday:"long",day:"numeric",month:"long",year:"numeric"})) + (linkedEvent.location ? ' · ' + newsEscape(linkedEvent.location) : '') + (linkedEvent.status === "cancelled" ? ' · Inställt' : '') + '</small></div><a href="?event=' + encodeURIComponent(linkedEvent.id) + '#evenemang">Läs mer om evenemanget <span>→</span></a></div>' : "";
+    const eventCard = linkedEvent ? '<div class="association-news-event"><div class="association-news-event-copy"><span>ANKNUTET EVENEMANG</span><strong>' + newsEscape(linkedEvent.title) + '</strong><small>' + newsEscape(new Date(linkedEvent.starts_at).toLocaleDateString("sv-SE",{weekday:"long",day:"numeric",month:"long",year:"numeric"})) + (linkedEvent.location ? ' · ' + newsEscape(linkedEvent.location) : '') + (linkedEvent.status === "cancelled" ? ' · Inställt' : '') + '</small></div><a href="?event=' + encodeURIComponent(linkedEvent.id) + '#evenemang">Läs mer om evenemanget <span><i data-lucide="arrow-right"></i></span></a></div>' : "";
     return '<article class="association-news-card">' + image + '<div class="association-news-card-content"><time>' + newsEscape(newsDate(row.published_at)) + '</time><h3>' + newsEscape(row.title) + '</h3><p>' + newsEscape(newsExcerpt(row)) + '</p>' + eventCard + '</div></article>';
   }).join("");
+  refreshNewsLucide();
 }
 loadAssociationNews();
