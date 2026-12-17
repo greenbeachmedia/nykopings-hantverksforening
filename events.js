@@ -1,3 +1,4 @@
+const refreshAssociationLucide = () => window.lucide?.createIcons?.();
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.8";
 
 const EVENTS_SUPABASE_URL = "https://wyeqkmoymizzvhbafcpf.supabase.co";
@@ -28,15 +29,15 @@ function eventCard(event, user, ownRegistrations) {
   if (event.status === "cancelled") {
     registration = '<p class="event-registration-note is-cancelled">Det här evenemanget är inställt.</p>';
   } else if (own && own.status !== "cancelled") {
-    registration = '<p class="event-registration-note">✓ Du är redan ' + (own.status === "waitlist" ? "placerad på väntelistan." : "anmäld.") + '</p>';
+    registration = '<p class="event-registration-note"><i data-lucide="check-circle"></i> Du är redan ' + (own.status === "waitlist" ? "placerad på väntelistan." : "anmäld.") + '</p>';
   } else if (closed) {
     registration = '<p class="event-registration-note">Anmälningstiden har gått ut.</p>';
   } else if (user) {
-    registration = '<button class="event-register-button" type="button" data-event-self-register="' + event.id + '">Anmäl mig <span>→</span></button><p class="event-registration-feedback" id="event-feedback-' + event.id + '" role="status"></p>';
+    registration = '<button class="event-register-button" type="button" data-event-self-register="' + event.id + '">Anmäl mig <span class="icon-inline"><i data-lucide="arrow-right"></i></span></button><p class="event-registration-feedback" id="event-feedback-' + event.id + '" role="status"></p>';
   } else if (canGuest) {
     registration = '<form class="event-guest-form" data-event-guest-form="' + event.id + '"><label>Namn<input name="name" required maxlength="160" autocomplete="name" placeholder="För- och efternamn"></label><label>E-post<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="namn@exempel.se"></label><label>Telefon <span>(valfritt)</span><input name="phone" maxlength="60" autocomplete="tel" placeholder="Telefonnummer"></label><button class="event-register-button" type="submit">Skicka anmälan <span>→</span></button><p class="event-registration-feedback" role="status"></p></form>';
   } else {
-    registration = '<p class="event-registration-note">Logga in på Mina sidor för att se om du har behörighet att delta.</p><a class="event-login-link" href="login.html">Logga in →</a>';
+    registration = '<p class="event-registration-note">Logga in på Mina sidor för att se om du har behörighet att delta.</p><a class="event-login-link" href="login.html">Logga in <i data-lucide="arrow-right"></i></a>';
   }
   return '<details class="event-card" data-event-id="' + event.id + '"><summary><span class="event-date-tile"><strong>' + date.day + '</strong><small>' + date.month + '</small></span><span class="event-card-main"><small>' + eventEscape(date.weekday) + ' · ' + eventEscape(eventTime(event.starts_at)) + (event.location ? ' · ' + eventEscape(event.location) : '') + '</small><strong>' + eventEscape(event.title) + '</strong><span>' + eventEscape(event.summary || "") + '</span></span><span class="event-card-arrow">＋</span></summary><div class="event-card-details"><p>' + eventEscape(event.description || event.summary || "Mer information kommer.") + '</p>' + (event.ends_at ? '<small class="event-end-time">Slutar ' + eventEscape(eventTime(event.ends_at)) + '</small>' : '') + registration + '</div></details>';
 }
@@ -83,6 +84,7 @@ async function loadAssociationEvents() {
     (data||[]).forEach(row=>ownRegistrations.set(row.event_id,row));
   }
   eventsHost.innerHTML=upcoming.length?upcoming.map(event=>eventCard(event,user,ownRegistrations)).join(""):'<div class="events-placeholder">Just nu finns inga kommande evenemang publicerade. Titta gärna in igen snart.</div>';
+  refreshAssociationLucide();
   const requestedEvent = requestedEventId ? rows.find(item => item.id === requestedEventId && item.audience === "public") : null;
   if (requestedEvent && !upcoming.some(item => item.id === requestedEvent.id)) {
     eventsHost.insertAdjacentHTML("afterbegin",eventCard(requestedEvent,user,ownRegistrations));
@@ -101,7 +103,7 @@ async function loadAssociationEvents() {
     const feedback=form.querySelector(".event-registration-feedback");
     button.disabled=true;
     const ok=await submitRegistration(form.dataset.eventGuestForm,String(values.get("name")||"").trim(),String(values.get("email")||"").trim(),String(values.get("phone")||"").trim(),feedback);
-    if(ok) { form.reset(); button.textContent="Anmälan mottagen"; }
+    if(ok) { form.reset(); button.textContent="Anmälan mottagen"; refreshAssociationLucide(); }
     else button.disabled=false;
   }));
   if (requestedEvent) {
