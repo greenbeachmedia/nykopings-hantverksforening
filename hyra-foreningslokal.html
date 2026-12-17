@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261216-rental1">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body>
   <div class="topline"><div class="container topline-inner"><span>NYKÖPING · SÖDERMANLAND</span><span>Tradition, hantverk och gemenskap</span></div></div>
@@ -57,7 +58,7 @@
         </div>
         <p class="rental-required">* Obligatoriska fält</p>
         <p class="rental-privacy">Vi använder uppgifterna för att hantera din förfrågan. Ange inget personnummer eller andra uppgifter som inte behövs.</p>
-        <button class="button rental-submit" type="submit">Skicka förfrågan <span>↗</span></button>
+        <button class="button rental-submit" type="submit">Skicka förfrågan <span class="icon-inline"><i data-lucide="arrow-up-right"></i></span></button>
         <p class="rental-form-feedback" id="rental-feedback" role="status" aria-live="polite"></p>
       </form>
     </div></section>
@@ -93,5 +94,6 @@
       window.location.href = "mailto:nykfabrikhantverksforening@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     });
   </script>
+<script id="lucide-dom-ready">document.addEventListener("DOMContentLoaded",function(){window.lucide?.createIcons?.();});</script>
 </body>
 </html>
