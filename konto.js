@@ -1,3 +1,4 @@
+const refreshPortalLucide = () => window.lucide?.createIcons?.();
 const client = window.nhfSupabase;
 let editingNewsId = null;
 const emailLabel = document.querySelector("#account-email");
@@ -97,8 +98,9 @@ async function loadTasks() {
   if(!rows.length){host.innerHTML='<p class="portal-empty">Det finns inga uppgifter just nu.</p>';return;}
   host.innerHTML=rows.map(task=>{
     const done=task.status==="completed";
-    return '<article class="portal-task '+(done?"is-completed":"")+'"><button type="button" class="portal-task-check" data-portal-task="'+escapeHtml(task.id)+'">'+(done?"✓":"")+'</button><div><strong>'+escapeHtml(task.title)+'</strong>'+(task.description?'<p>'+escapeHtml(task.description)+'</p>':'')+(task.due_date?'<small>Klart senast '+new Date(task.due_date+"T12:00:00").toLocaleDateString("sv-SE")+'</small>':'')+(done?'<small class="portal-task-done">Slutförd av '+escapeHtml(task.completed_by_name||"Användare")+' · '+dateTime(task.completed_at)+'</small>':'')+'</div></article>';
+    return '<article class="portal-task '+(done?"is-completed":"")+'"><button type="button" class="portal-task-check" data-portal-task="'+escapeHtml(task.id)+'">'+(done?'<i data-lucide="check"></i>':"")+'</button><div><strong>'+escapeHtml(task.title)+'</strong>'+(task.description?'<p>'+escapeHtml(task.description)+'</p>':'')+(task.due_date?'<small>Klart senast '+new Date(task.due_date+"T12:00:00").toLocaleDateString("sv-SE")+'</small>':'')+(done?'<small class="portal-task-done">Slutförd av '+escapeHtml(task.completed_by_name||"Användare")+' · '+dateTime(task.completed_at)+'</small>':'')+'</div></article>';
   }).join("");
+  refreshPortalLucide();
   host.querySelectorAll("[data-portal-task]").forEach(button=>button.addEventListener("click",async()=>{
     const task=rows.find(x=>x.id===button.dataset.portalTask);
     button.disabled=true;
@@ -130,6 +132,7 @@ async function loadApplications() {
     const actions=row.status==="submitted"?'<button data-portal-approve="'+row.id+'">Godkänn</button><button data-portal-reject="'+row.id+'">Avslå</button>':row.status==="approved_awaiting_payment"?'<button data-portal-paid="'+row.id+'">Registrera betalning</button>':"";
     return '<article class="portal-application"><div><strong>'+escapeHtml(row.applicant_name)+'</strong><small>'+escapeHtml(row.email)+' · '+escapeHtml(address||"Adress saknas")+'</small><small>'+escapeHtml(labels[row.status]||row.status)+' · '+Number(row.fee_amount).toLocaleString("sv-SE")+' kr · '+dateTime(row.created_at)+'</small>'+(row.message?'<p>'+escapeHtml(row.message)+'</p>':'')+'</div><div class="portal-application-actions">'+actions+'</div></article>';
   }).join("");
+  refreshPortalLucide();
   host.querySelectorAll("[data-portal-approve]").forEach(b=>b.addEventListener("click",()=>updateApplication(b.dataset.portalApprove,{status:"approved_awaiting_payment",approved_at:new Date().toISOString(),approved_by:accountUser.id},"Ansökan godkänd. Betalningsmejl skickas inte ännu eftersom e-postutskick inte är konfigurerat.")));
   host.querySelectorAll("[data-portal-reject]").forEach(b=>b.addEventListener("click",()=>updateApplication(b.dataset.portalReject,{status:"rejected"},"Ansökan har avslagits.")));
   host.querySelectorAll("[data-portal-paid]").forEach(b=>b.addEventListener("click",()=>updateApplication(b.dataset.portalPaid,{status:"payment_received",payment_received_at:new Date().toISOString()},"Betalningen är registrerad. Medlemskapet är ännu inte aktiverat.")));
@@ -167,7 +170,7 @@ async function loadNews() {
     form.elements.summary.value=row.summary||"";
     form.elements.body.value=row.body||"";
     form.elements.status.value=row.status;
-    form.querySelector('button[type="submit"]').textContent="Spara ändringar →";
+    form.querySelector('button[type="submit"]').innerHTML='Spara ändringar <i data-lucide="arrow-right"></i>'; refreshPortalLucide();
     setFeedback("portal-news-feedback","Redigerar: "+row.title);
     form.scrollIntoView({behavior:"smooth",block:"center"});
   }));
@@ -208,7 +211,7 @@ document.querySelector("#portal-news-form").addEventListener("submit",async even
   const {error}=result;
   button.disabled=false;
   if(error){setFeedback("portal-news-feedback","Nyheten kunde inte sparas. Kontrollera behörigheten.",true);return;}
-  form.reset();editingNewsId=null;form.querySelector("button[type=\"submit\"]").textContent="Spara nyhet →";setFeedback("portal-news-feedback","Nyheten har sparats.");await loadNews();
+  form.reset();editingNewsId=null;form.querySelector("button[type=\"submit\"]").innerHTML='Spara nyhet <i data-lucide="arrow-right"></i>'; refreshPortalLucide();setFeedback("portal-news-feedback","Nyheten har sparats.");await loadNews();
 });
 
 document.querySelector("#profile-form").addEventListener("submit",async event=>{
