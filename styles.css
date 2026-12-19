@@ -262,3 +262,43 @@
 
 /* Lucide-ikoner – gemensamt uttryck på webbplats och medlemsportal */
 .button .lucide,.arrow-link .lucide,.news-arrow .lucide,.event-login-link .lucide,.association-news-event>a .lucide{width:1em;height:1em;stroke-width:1.8;vertical-align:middle;flex:none}.button .lucide{margin-left:7px}.arrow-link .lucide{margin-left:5px}.news-arrow .lucide{width:18px;height:18px}.event-card-arrow .lucide{width:17px;height:17px}
+
+/* Brand refresh — association identity */
+.brand{gap:16px;min-width:0}
+.brand-logo{display:block;width:auto;height:58px;max-width:205px;object-fit:contain;object-position:left center}
+.brand-name{font-family:var(--sans);font-size:11px;line-height:1.35;font-weight:700;letter-spacing:.075em;text-transform:uppercase;color:var(--forest);max-width:170px}
+.brand-footer .brand-name{color:#e8e9df}
+.main-nav{gap:clamp(13px,1.55vw,24px);font-size:11px;white-space:nowrap}
+.main-nav>a:not(.nav-cta){padding:12px 0;position:relative}
+.main-nav>a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:1px;background:var(--gold);transition:right .2s ease}
+.main-nav>a:not(.nav-cta):hover::after{right:0}
+.nav-cta{padding:11px 16px;letter-spacing:.04em}
+.site-header{box-shadow:0 5px 22px rgba(16,45,39,.035)}
+.hero{background-position:center 48%}
+.hero-content{max-width:1160px}
+.hero-lead{max-width:560px}
+.button{border-radius:2px}
+.button:hover{transform:translateY(-1px)}
+.feature-item{transition:padding .2s ease}
+.feature-item:hover{padding-left:10px}
+.brand-footer .brand-logo{height:56px;max-width:200px}
+@media(max-width:1100px) and (min-width:801px){
+ .brand-logo{height:49px;max-width:165px}
+ .brand-name{display:none}
+ .main-nav{gap:13px;font-size:10px}
+ .nav-cta{padding:10px 12px}
+}
+@media(max-width:800px){
+ .brand-logo{height:49px;max-width:175px}
+ .brand-name{display:block;font-size:9px;max-width:145px}
+ .main-nav{white-space:normal;box-shadow:0 12px 18px rgba(16,45,39,.07)}
+ .main-nav>a:not(.nav-cta)::after{display:none}
+ .main-nav>a{border-bottom:1px solid rgba(23,59,50,.07)}
+ .main-nav .nav-cta{border:0;margin-top:12px}
+ .brand-footer .brand-logo{height:50px}
+}
+@media(max-width:420px){
+ .brand{gap:10px}
+ .brand-logo{height:43px;max-width:142px}
+ .brand-name{font-size:8px;max-width:120px}
+}
