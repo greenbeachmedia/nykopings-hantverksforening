@@ -84,8 +84,13 @@ async function loadAccount() {
     client.functions.invoke("admin-users",{body:{action:"portal_data"}})
   ]);
   if(rolesRes.error){status.textContent="Kontot är inloggat, men föreningsuppgifterna kunde inte hämtas just nu.";return;}
-  accountRoles=rolesRes.data||[];
   portalData=portalRes.error?null:portalRes.data;
+  if(portalData?.roles){
+    accountRoles=(rolesRes.data||[]).filter(item=>!["tenant","member","board"].includes(item.role));
+  }else{
+    const refreshedRoles=await client.from("association_user_roles").select("role,is_active").eq("user_id",accountUser.id).eq("is_active",true);
+    accountRoles=refreshedRoles.data||rolesRes.data||[];
+  }
   if(portalData?.profile){
     document.querySelector("#profile-name").value=portalData.profile.full_name||"";
     document.querySelector("#profile-email").value=portalData.profile.email||"";
@@ -103,7 +108,7 @@ async function loadAccount() {
   }
   if(portalData?.roles){
     ["tenant","member","board"].forEach(role=>{
-      if(portalData.roles[role]&&!accountRoles.some(item=>item.role===role))accountRoles.push({role});
+      if(portalData.roles[role])accountRoles.push({role,is_active:true});
     });
   }
   const isMaster=masterRes.data?.role==="master";
