@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261220-portal-keys3">
+  <link rel="stylesheet" href="styles.css?v=20261220-unique-keys-local1">
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body class="account-page">
@@ -27,6 +27,10 @@
       <section id="portal-housing-panel" class="portal-panel portal-housing-panel" hidden>
         <div class="portal-panel-heading"><div><p class="eyebrow">MITT BOENDE</p><h2>Mitt boende</h2><p>Uppgifter om din nuvarande bostad.</p></div></div>
         <div id="portal-housing" class="portal-list"><p>Hämtar boendeuppgifter …</p></div>
+      </section>
+      <section id="portal-local-rentals-panel" class="portal-panel portal-local-rentals-panel" hidden>
+        <div class="portal-panel-heading"><div><p class="eyebrow">MITT HYRESOBJEKT</p><h2>Min lokal</h2><p>Uppgifter om din hyrda lokal.</p></div></div>
+        <div id="portal-local-rentals" class="portal-list"></div>
       </section>
       <section class="portal-panel portal-person-card">
         <div class="portal-panel-heading"><div><p class="eyebrow">MITT PERSONKORT</p><h2>Mina uppgifter</h2><div id="account-roles" class="account-roles" aria-label="Dina roller i föreningen"></div><p>Kontaktuppgifter och födelsedatum.</p></div></div>
@@ -107,7 +111,7 @@
   <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><span>En förening i Nyköping</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
   <script src="auth-client.js?v=20261216-auth1"></script>
-  <script src="konto.js?v=20261220-portal-keys4"></script>
+  <script src="konto.js?v=20261220-unique-keys-local1"></script>
   <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
 <script id="lucide-dom-ready">document.addEventListener("DOMContentLoaded",function(){window.lucide?.createIcons?.();});</script>
 </body>
