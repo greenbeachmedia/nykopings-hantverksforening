@@ -102,7 +102,7 @@ function renderPortalData(data) {
     const physicalKeys=accessItems.filter(x=>x.item_type==="key");
     const uniqueKeys=physicalKeys.flatMap(x=>{
       const marking=String(x.marking||"").trim();
-      const match=marking.match(/^(.*?)\\s+(\\d+(?:\\s*,\\s*\\d+)*)$/);
+      const match=marking.match(/^(.*?)\s+(\d+(?:\s*,\s*\d+)*)$/);
       if(!match)return [{id:x.id,model:marking||"Märkning saknas",number:null,system_name:x.system_name,issued_at:x.issued_at}];
       const model=match[1].trim();
       return match[2].split(",").map(value=>({id:x.id,model,number:value.trim(),system_name:x.system_name,issued_at:x.issued_at}));
