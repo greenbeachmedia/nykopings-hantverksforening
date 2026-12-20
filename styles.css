@@ -502,3 +502,33 @@
 .account-dashboard .portal-housing-rent>div>strong{color:#263d31;font-weight:650;text-align:right}
 .account-dashboard .portal-housing-rent>.portal-housing-total{padding-top:7px;margin-top:3px;border-top:1px solid #e1e7df;font-size:13px}
 .account-dashboard .portal-housing-rent>.portal-housing-total>strong{font-weight:750}
+
+
+/* Mina sidor – en personlig vy med föreningswebbens grafiska profil */
+.account-dashboard{width:min(100%,820px)}
+.account-welcome{padding:26px 30px;background:var(--forest);border-color:var(--forest);color:#fff}
+.account-welcome .eyebrow{color:#d2c49f}
+.account-welcome h1{color:#fff;font-family:var(--serif);font-weight:500;letter-spacing:-.025em}
+.account-welcome .account-lead{color:#e0e7df;margin:0}
+.account-dashboard>.portal-panel{padding:22px 24px;border:1px solid #e1e4da;border-radius:4px;background:var(--paper);box-shadow:0 4px 16px rgba(23,59,50,.035)}
+.portal-panel-heading{margin-bottom:14px}
+.portal-panel-heading .eyebrow{margin-bottom:4px;color:#8a927f}
+.portal-panel-heading h2{font-family:var(--serif);font-size:23px;font-weight:500;color:var(--forest)}
+.portal-panel-heading p:not(.eyebrow){font-size:11px;color:var(--muted)}
+.portal-housing-card{margin:0;padding:17px 18px;border:1px solid #e2e3d9;border-radius:4px;background:#fff}
+.account-dashboard .portal-housing-address{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px}
+.account-dashboard .portal-housing-address>strong{font-size:15px;color:var(--forest)}
+.account-dashboard .portal-housing-address>span{font-size:11px;color:var(--muted)}
+.account-dashboard .portal-housing-meta{gap:7px;margin:12px 0;color:var(--forest);font-size:11px}
+.portal-housing-badge{display:inline-flex;padding:4px 9px;border:1px solid #dfe5da;border-radius:3px;background:#f2f4ed;color:var(--forest);font-size:10px;font-weight:700}
+.portal-housing-movein{align-self:center;color:var(--muted);font-size:10px;font-weight:500}
+.account-dashboard .portal-housing-rent{margin:14px 0 0;padding:12px 13px;border-radius:3px;background:#f3f2eb}
+.account-dashboard .portal-housing-rent>div{font-size:11px}
+.account-dashboard .portal-housing-rent>.portal-housing-total{font-size:13px;border-color:#d8d8ca}
+.account-dashboard .portal-housing-detail{font-size:11px;margin-top:8px}
+.portal-person-card .portal-form{gap:12px}
+.portal-person-card .portal-form label{font-size:10px;color:#68756b}
+.portal-person-card .portal-form input:not([type=checkbox]){border-radius:3px;background:#fff;border-color:#e0e2d9;font-family:var(--sans);font-size:12px}
+#profile-birth-summary{color:var(--forest);font-size:11px;font-weight:600}
+.portal-membership-card .portal-status-line{border:1px solid #e0e5db;border-radius:3px;background:#fff;font-size:12px}
+@media(max-width:600px){.account-main{padding:24px 12px 40px}.account-welcome{padding:21px 20px}.account-dashboard>.portal-panel{padding:17px 15px}}
