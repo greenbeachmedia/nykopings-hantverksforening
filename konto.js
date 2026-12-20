@@ -14,6 +14,7 @@ let isAssociationAdmin = false;
 let isNewsEditor = false;
 let canManageTasks = false;
 let portalChannels = [];
+let portalData = null;
 
 function roleLabel(role) {
   return ({ master:"Systemadministratör",member:"Medlem",tenant:"Hyresgäst",board:"Styrelse",event_manager:"Evenemangsansvarig",association_admin:"Föreningsadministratör",news_editor:"Nyhetsredaktör" })[role] || "Föreningskonto";
@@ -36,21 +37,75 @@ function dateTime(value) {
 }
 function roleHas(role) { return accountRoles.some(row=>row.role===role); }
 
+function renderPortalData(data) {
+  if (!data) return;
+  const housingPanel=document.querySelector("#portal-housing-panel");
+  const membershipPanel=document.querySelector("#portal-membership-panel");
+  const parkingPanel=document.querySelector("#portal-parking-panel");
+  const housingHost=document.querySelector("#portal-housing");
+  const membershipHost=document.querySelector("#portal-membership");
+  const parkingHost=document.querySelector("#portal-parking");
+  housingPanel.hidden=false;
+  membershipPanel.hidden=false;
+  parkingPanel.hidden=false;
+  const housing=data.housing||[];
+  housingHost.innerHTML=housing.length?housing.map(item=>{
+    const address=[item.street_address,item.apartment_number?"lgh "+item.apartment_number:""].filter(Boolean).join(" ");
+    const rooms=Number(item.rooms)===1?"1 rum med kokvrå":(item.rooms?String(item.rooms).replace(".",",")+" rum och kök":"Rum ej angivet");
+    const storage=(item.storage||[]).map(s=>escapeHtml((s.storage_type||"Förråd")+" "+(s.storage_number||""))).join(", ");
+    return '<article class="portal-housing-card"><strong>'+escapeHtml(address||"Adress saknas")+'</strong><p>'+escapeHtml([item.postal_code,item.city].filter(Boolean).join(" "))+'</p><div class="portal-housing-meta">'+(item.area_sqm?'<span>'+escapeHtml(String(item.area_sqm).replace(".",","))+' m²</span>':'')+'<span>'+escapeHtml(rooms)+'</span></div><small>Inflyttad '+(item.move_in_date?new Date(item.move_in_date+"T12:00:00").toLocaleDateString("sv-SE"):"—")+'</small>'+(storage?'<small>Förråd: '+storage+'</small>':'')+'</article>';
+  }).join(""):'<p class="portal-empty">Inget aktivt boende finns registrerat på ditt personkort.</p>';
+  const roles=data.roles||{};
+  membershipHost.innerHTML=roles.member
+    ?'<div class="portal-status-line"><span class="portal-status-dot is-active"></span><strong>Du är medlem i föreningen.</strong></div>'
+    :'<div class="portal-status-line"><span class="portal-status-dot"></span><strong>Du är inte registrerad som medlem.</strong></div>';
+  if(roles.board)membershipHost.innerHTML+='<p>Du har även ett aktivt styrelseuppdrag'+((roles.board_positions||[]).length?': '+escapeHtml(roles.board_positions.join(", ")):"")+'.</p>';
+  const parking=data.parking||[];
+  parkingHost.innerHTML=parking.length?parking.map(item=>'<article class="portal-housing-card"><strong>'+escapeHtml(item.parking_number)+'</strong><p>'+escapeHtml(({parking:"Parkeringsplats",garage:"Garage",carport:"Carport"})[item.space_type]||"Parkering")+'</p>'+(item.location_description?'<small>'+escapeHtml(item.location_description)+'</small>':'')+'<div class="portal-housing-meta"><span>'+Number(item.monthly_fee||0).toLocaleString("sv-SE")+' kr/mån</span></div></article>').join(""):'<p class="portal-empty">Ingen parkering är registrerad på ditt boende.</p>';
+  refreshPortalLucide();
+}
+
 async function loadAccount() {
   const {data:{session},error:sessionError}=await client.auth.getSession();
   if(sessionError||!session){window.location.replace("login.html");return;}
   accountUser=session.user;
-  emailLabel.textContent=accountUser.email||"Inloggat konto";
-  document.querySelector("#profile-email").value=accountUser.email||"";
-  document.querySelector("#profile-name").value=accountUser.user_metadata?.display_name||"";
-  document.querySelector("#profile-phone").value=accountUser.user_metadata?.phone||"";
-  const [rolesRes,masterRes,boardRes]=await Promise.all([
+  if(accountUser.user_metadata?.must_change_password===true){
+    resetPanel.hidden=false;
+    resetPanel.querySelector("h2").textContent="Byt ditt tillfälliga lösenord";
+    const dashboard=document.querySelector(".account-dashboard");
+    Array.from(dashboard.children).forEach(node=>{if(node!==resetPanel)node.hidden=true;});
+    document.querySelector(".account-actions").hidden=true;
+    return;
+  }
+  const [rolesRes,masterRes,boardRes,portalRes]=await Promise.all([
     client.from("association_user_roles").select("role,is_active").eq("user_id",accountUser.id).eq("is_active",true),
     client.from("user_roles").select("role,is_active").eq("user_id",accountUser.id).eq("is_active",true).maybeSingle(),
-    client.from("board_access").select("is_active").eq("user_id",accountUser.id).maybeSingle()
+    client.from("board_access").select("is_active").eq("user_id",accountUser.id).maybeSingle(),
+    client.functions.invoke("admin-users",{body:{action:"portal_data"}})
   ]);
   if(rolesRes.error){status.textContent="Kontot är inloggat, men föreningsuppgifterna kunde inte hämtas just nu.";return;}
   accountRoles=rolesRes.data||[];
+  portalData=portalRes.error?null:portalRes.data;
+  if(portalData?.profile){
+    document.querySelector("#profile-name").value=portalData.profile.full_name||"";
+    document.querySelector("#profile-email").value=portalData.profile.email||"";
+    document.querySelector("#profile-phone").value=portalData.profile.phone||"";
+    emailLabel.textContent=portalData.profile.full_name||"Mitt konto";
+    renderPortalData(portalData);
+  }else{
+    document.querySelector("#profile-name").value=accountUser.user_metadata?.display_name||"";
+    document.querySelector("#profile-email").value="";
+    document.querySelector("#profile-phone").value=accountUser.user_metadata?.phone||"";
+    emailLabel.textContent=accountUser.user_metadata?.display_name||"Inloggat konto";
+    document.querySelector("#portal-housing-panel").hidden=true;
+    document.querySelector("#portal-membership-panel").hidden=true;
+    document.querySelector("#portal-parking-panel").hidden=true;
+  }
+  if(portalData?.roles){
+    ["tenant","member","board"].forEach(role=>{
+      if(portalData.roles[role]&&!accountRoles.some(item=>item.role===role))accountRoles.push({role});
+    });
+  }
   const isMaster=masterRes.data?.role==="master";
   isAssociationAdmin=isMaster||roleHas("association_admin");
   isNewsEditor=isAssociationAdmin||roleHas("news_editor");
@@ -218,10 +273,17 @@ document.querySelector("#portal-news-form").addEventListener("submit",async even
 document.querySelector("#profile-form").addEventListener("submit",async event=>{
   event.preventDefault();
   const form=event.currentTarget,values=new FormData(form),button=form.querySelector("button");
-  const display_name=String(values.get("display_name")||"").trim(),phone=String(values.get("phone")||"").trim();
-  if(!display_name)return;
+  const email=String(values.get("email")||"").trim(),phone=String(values.get("phone")||"").trim();
   button.disabled=true;setFeedback("profile-feedback","Sparar…");
-  const {data,error}=await client.auth.updateUser({data:{...accountUser.user_metadata,display_name,phone}});
+  if(portalData?.profile){
+    const {data,error}=await client.functions.invoke("admin-users",{body:{action:"portal_update_contact",email,phone}});
+    button.disabled=false;
+    if(error||data?.error){setFeedback("profile-feedback",data?.error||"Kontaktuppgifterna kunde inte sparas.",true);return;}
+    portalData.profile.email=email;portalData.profile.phone=phone;
+    setFeedback("profile-feedback","Dina kontaktuppgifter har uppdaterats i föreningens personregister.");
+    return;
+  }
+  const {data,error}=await client.auth.updateUser({data:{...accountUser.user_metadata,phone}});
   button.disabled=false;
   if(error){setFeedback("profile-feedback","Profilen kunde inte uppdateras.",true);return;}
   accountUser=data.user;setFeedback("profile-feedback","Dina uppgifter har sparats.");
@@ -240,10 +302,10 @@ logout.addEventListener("click",async()=>{
 if(new URLSearchParams(window.location.search).get("reset")==="1")resetPanel.hidden=false;
 resetForm.addEventListener("submit",async event=>{
   event.preventDefault();const password=document.querySelector("#new-password").value;
-  if(password.length<8)return message("Lösenordet behöver vara minst 8 tecken.",true);
-  const {error}=await client.auth.updateUser({password});
+  if(password.length<10)return message("Lösenordet behöver vara minst 10 tecken.",true);
+  const {data,error}=await client.auth.updateUser({password,data:{...accountUser?.user_metadata,must_change_password:false}});
   if(error)return message("Lösenordet kunde inte uppdateras. Öppna återställningslänken igen och försök på nytt.",true);
-  message("Ditt lösenord är uppdaterat.");resetForm.reset();resetPanel.hidden=true;
+  accountUser=data.user;message("Ditt lösenord är uppdaterat.");resetForm.reset();window.location.replace("konto.html");
 });
 client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||(!session&&event==="INITIAL_SESSION"))window.location.replace("login.html");});
 document.querySelector("#portal-header-bell")?.addEventListener("click",()=>document.querySelector("#portal-notifications")?.scrollIntoView({behavior:"smooth",block:"start"}));
