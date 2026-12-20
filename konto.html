@@ -47,7 +47,7 @@
           <label>Namn<input id="profile-name" name="display_name" maxlength="120" readonly></label>
           <label>E-postadress<input id="profile-email" name="email" type="email" maxlength="254" placeholder="namn@exempel.se"></label>
           <label>Telefonnummer<input id="profile-phone" name="phone" maxlength="40" placeholder="Ditt telefonnummer"></label>
-          <label id="profile-birth-date-field" hidden>Födelsedatum<input id="profile-birth-date" name="birth_date" type="date" autocomplete="bday"><small>Fyll i om föreningen saknar ditt födelsedatum.</small></label>
+          <label id="profile-birth-date-field" hidden>Födelsedatum<input id="profile-birth-date" name="birth_date" type="date" autocomplete="bday"><small id="profile-birth-summary">Fyll i om föreningen saknar ditt födelsedatum.</small></label>
           <div class="portal-form-actions"><span id="profile-feedback" role="status"></span><button class="button button-dark" type="submit">Spara profil <span class="icon-inline"><i data-lucide="arrow-right"></i></span></button></div>
         </form>
       </section>
@@ -99,7 +99,7 @@
   <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><span>En förening i Nyköping</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
   <script src="auth-client.js?v=20261216-auth1"></script>
-  <script src="konto.js?v=20261220-householdparking2"></script>
+  <script src="konto.js?v=20261220-birthdaygreetings1"></script>
   <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
 <script id="lucide-dom-ready">document.addEventListener("DOMContentLoaded",function(){window.lucide?.createIcons?.();});</script>
 </body>
