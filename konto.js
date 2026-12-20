@@ -49,8 +49,8 @@ function easterSunday(year) {
   return new Date(year,month-1,day);
 }
 function greetingFor(fullName,birthDate) {
-  const today=new Date(), name=String(fullName||"").trim().split(/\\s+/)[0], suffix=name?" "+name:"";
-  const month=today.getMonth()+1,day=today.getDate(),age=ageOnDate(birthDate,today);
+  const today=new Date(), name=String(fullName||"").trim().split(/\s+/)[0], suffix=name?" "+name:"";
+  const month=today.getMonth()+1,day=today.getDate();
   if(birthDate&&Number(birthDate.slice(5,7))===month&&Number(birthDate.slice(8,10))===day)return "Grattis på födelsedagen"+suffix+"!";
   if((month===12&&day>=24&&day<=26))return "God Jul"+suffix+"!";
   if((month===12&&day===31)||(month===1&&day===1))return "Gott nytt år"+suffix+"!";
