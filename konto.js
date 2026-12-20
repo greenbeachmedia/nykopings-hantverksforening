@@ -35,6 +35,42 @@ function escapeHtml(value="") {
 function dateTime(value) {
   return value?new Date(value).toLocaleString("sv-SE",{dateStyle:"medium",timeStyle:"short"}):"";
 }
+
+function ageOnDate(birthDate, today=new Date()) {
+  if(!birthDate)return null;
+  const [year,month,day]=String(birthDate).split("-").map(Number);
+  if(!year||!month||!day)return null;
+  let age=today.getFullYear()-year;
+  if(today.getMonth()+1<month||(today.getMonth()+1===month&&today.getDate()<day))age--;
+  return age>=0?age:null;
+}
+function easterSunday(year) {
+  const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;
+  return new Date(year,month-1,day);
+}
+function greetingFor(fullName,birthDate) {
+  const today=new Date(), name=String(fullName||"").trim().split(/\\s+/)[0], suffix=name?" "+name:"";
+  const month=today.getMonth()+1,day=today.getDate(),age=ageOnDate(birthDate,today);
+  if(birthDate&&Number(birthDate.slice(5,7))===month&&Number(birthDate.slice(8,10))===day)return "Grattis på födelsedagen"+suffix+"!";
+  if((month===12&&day>=24&&day<=26))return "God Jul"+suffix+"!";
+  if((month===12&&day===31)||(month===1&&day===1))return "Gott nytt år"+suffix+"!";
+  if(month===6&&day===6)return "Glad nationaldag"+suffix+"!";
+  const easter=easterSunday(today.getFullYear()), diff=Math.round((new Date(today.getFullYear(),today.getMonth(),today.getDate())-easter)/86400000);
+  if(diff>=-2&&diff<=1)return "Glad påsk"+suffix+"!";
+  const midsummerEve=new Date(today.getFullYear(),5,19);
+  while(midsummerEve.getDay()!==5)midsummerEve.setDate(midsummerEve.getDate()+1);
+  if((month===6&&day===midsummerEve.getDate())||(month===6&&day===midsummerEve.getDate()+1))return "Glad midsommar"+suffix+"!";
+  return "Välkommen"+suffix+"!";
+}
+function renderBirthSummary(birthDate) {
+  const node=document.querySelector("#profile-birth-summary");
+  if(!node)return;
+  const age=ageOnDate(birthDate);
+  if(!birthDate||age===null){node.textContent="Fyll i om föreningen saknar ditt födelsedatum.";return;}
+  const date=new Date(birthDate+"T12:00:00").toLocaleDateString("sv-SE",{day:"numeric",month:"long",year:"numeric"});
+  node.textContent=date+" · "+age+" år";
+}
+
 function roleHas(role) { return accountRoles.some(row=>row.role===role); }
 
 function renderPortalData(data) {
@@ -102,13 +138,13 @@ async function loadAccount() {
     document.querySelector("#profile-phone").value=portalData.profile.phone||"";
     document.querySelector("#profile-birth-date").value=portalData.profile.birth_date||"";
     document.querySelector("#profile-birth-date-field").hidden=false;
-    const fullName=portalData.profile.full_name||accountUser.user_metadata?.display_name||""; if(greeting)greeting.textContent="Välkommen"+(fullName.trim()?" "+fullName.trim().split(/\s+/)[0]:"")+"!";
+    const fullName=portalData.profile.full_name||accountUser.user_metadata?.display_name||""; if(greeting)greeting.textContent=greetingFor(fullName,portalData.profile.birth_date); renderBirthSummary(portalData.profile.birth_date);
     renderPortalData(portalData);
   }else{
     document.querySelector("#profile-name").value=accountUser.user_metadata?.display_name||"";
     document.querySelector("#profile-email").value="";
     document.querySelector("#profile-phone").value=accountUser.user_metadata?.phone||"";
-    const fullName=accountUser.user_metadata?.display_name||""; if(greeting)greeting.textContent="Välkommen"+(fullName.trim()?" "+fullName.trim().split(/\s+/)[0]:"")+"!";
+    const fullName=accountUser.user_metadata?.display_name||""; if(greeting)greeting.textContent=greetingFor(fullName,null);
     document.querySelector("#portal-housing-panel").hidden=true;
     document.querySelector("#portal-membership-panel").hidden=true;
     document.querySelector("#portal-parking-panel").hidden=true;
