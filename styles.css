@@ -572,3 +572,20 @@
 .portal-contact-identity label:last-child{grid-column:1/-1}
 .portal-contact-form .portal-form-actions{margin-top:2px}
 @media(max-width:600px){.portal-contact-identity{grid-template-columns:1fr}.portal-contact-identity label:last-child{grid-column:auto}}
+
+
+/* Mina sidor – förenings- och styrelsekontakter */
+.portal-board-directory{display:grid;gap:1.1rem;margin:1.2rem 0 1.5rem;padding:1.1rem;border:1px solid var(--line,#e6e1d8);border-radius:14px;background:rgba(255,255,255,.55)}
+.portal-association-contact{display:grid;gap:.3rem;padding-bottom:1rem;border-bottom:1px solid var(--line,#e6e1d8)}
+.portal-contact-kicker{font-size:.68rem;letter-spacing:.12em;font-weight:700;color:var(--muted,#777)}
+.portal-association-contact strong{font-size:1rem}
+.portal-association-contact a,.portal-board-contact-links a{color:var(--ink,#282722);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.portal-board-heading{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem;color:var(--muted,#777);font-size:.82rem}
+.portal-board-contacts{display:grid;gap:0}
+.portal-board-contact{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line,#e6e1d8)}
+.portal-board-contact:last-child{border-bottom:0;padding-bottom:0}
+.portal-board-contact>div:first-child{display:grid;gap:.2rem}
+.portal-board-contact>div:first-child strong{font-size:.92rem;font-weight:650}
+.portal-board-contact>div:first-child span,.portal-board-contact-links{font-size:.78rem;color:var(--muted,#777)}
+.portal-board-contact-links{display:grid;gap:.25rem;text-align:right}
+@media(max-width:600px){.portal-board-contact{display:grid;gap:.45rem}.portal-board-contact-links{text-align:left}}
