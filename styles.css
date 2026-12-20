@@ -532,3 +532,16 @@
 #profile-birth-summary{color:var(--forest);font-size:11px;font-weight:600}
 .portal-membership-card .portal-status-line{border:1px solid #e0e5db;border-radius:3px;background:#fff;font-size:12px}
 @media(max-width:600px){.account-main{padding:24px 12px 40px}.account-welcome{padding:21px 20px}.account-dashboard>.portal-panel{padding:17px 15px}}
+
+/* Mina sidor – nycklar och personliga tillträdesuppgifter */
+.account-dashboard .portal-housing-access{margin-top:12px;padding:11px 12px;border:1px solid #e3e7df;border-radius:4px;background:#fbfcf9}
+.portal-housing-access-heading{margin-bottom:7px;color:var(--forest);font-size:11px;font-weight:750;letter-spacing:.04em;text-transform:uppercase}
+.portal-access-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #e9ece6;font-size:11px}
+.portal-access-row:first-of-type{border-top:0}
+.portal-access-row>span:first-child{min-width:0;color:#40584a}
+.portal-access-row strong{font-weight:700}
+.portal-access-row small{display:block;margin-top:2px;color:#7a867d;font-size:10px}
+.portal-access-date{color:#7a867d;font-size:10px;text-align:right}
+.portal-access-reveal{flex:none;padding:5px 9px;border:1px solid #dce5d9;border-radius:3px;background:#edf3eb;color:#315d49;font:700 10px var(--sans);cursor:pointer}
+.portal-access-code-value{display:block;margin-top:5px;padding:6px 9px;border-radius:3px;background:#edf3eb;color:#20392f;font:750 15px ui-monospace,monospace;letter-spacing:.08em}
+@media(max-width:600px){.portal-access-row{align-items:flex-start}.portal-access-reveal{margin-left:auto}}
