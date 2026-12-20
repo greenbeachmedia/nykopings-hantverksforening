@@ -70,6 +70,15 @@
         <p id="contact-setup-note" class="account-contact-note">Kontaktformuläret aktiveras när föreningens Brevo-konto är anslutet.</p>
       </section>
       <form id="portal-task-form" hidden></form><form id="portal-news-form" hidden></form>
+      <section id="account-access-panel" class="portal-panel account-access-panel">
+        <div class="portal-panel-heading"><div><p class="eyebrow">KONTO</p><h2>Inloggningsuppgifter</h2><p>Dina uppgifter för att logga in på Mina sidor.</p></div></div>
+        <div class="account-login-username"><span>Användarnamn</span><strong id="account-login-username">Hämtar…</strong></div>
+        <form id="account-password-form" class="account-form">
+          <label for="account-new-password">Nytt lösenord</label><input id="account-new-password" type="password" minlength="10" autocomplete="new-password" required>
+          <label for="account-new-password-confirm">Upprepa nytt lösenord</label><input id="account-new-password-confirm" type="password" minlength="10" autocomplete="new-password" required>
+          <div class="portal-form-actions"><span id="account-password-feedback" class="account-feedback" role="status"></span><button class="button button-dark" type="submit">Byt lösenord <span class="icon-inline"><i data-lucide="lock-keyhole"></i></span></button></div>
+        </form>
+      </section>
       <section id="password-reset-panel" class="password-reset-panel" hidden>
         <h2>Välj ett nytt lösenord</h2><p class="account-lead">Av säkerhetsskäl behöver du byta ditt tillfälliga lösenord innan du kan fortsätta.</p>
         <form id="password-reset-form" class="account-form">
