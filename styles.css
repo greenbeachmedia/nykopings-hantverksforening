@@ -633,7 +633,7 @@
 .account-page .account-welcome h1{
   font:500 clamp(25px,3vw,30px)/1.16 var(--serif);
   letter-spacing:-.025em;
-  color:var(--forest);
+  color:#fff;
 }
 .account-page .account-welcome .account-lead{
   color:var(--muted);
@@ -718,3 +718,7 @@
 .portal-housing-status{display:grid;gap:3px;margin:11px 0 4px;padding:10px 12px;border:1px solid #eadfc9;border-radius:7px;background:#fbf6eb;color:#70572e;font-size:12px;line-height:1.5}
 .portal-housing-status strong{font-size:12px;color:#614a27}
 .portal-housing-status span{color:#796746}
+
+
+/* Säkerställ tydlig kontrast i välkomstytan på Mina sidor. */
+.account-page .account-welcome h1{color:#fff;}
