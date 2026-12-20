@@ -618,3 +618,98 @@
 .account-password-details .account-form{padding:0 1.1rem 1.1rem}
 .account-access-panel .account-login-username{margin:10px 0 0;padding:9px 12px}
 .account-access-panel .account-form label{margin-top:10px}
+
+
+/* Mina sidor – återknyt typografi och färger till föreningens grafiska profil.
+   HYRESADMIN:s kompakta kort- och formulärstruktur behålls. */
+.account-page{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--paper);
+}
+.account-page .account-main{
+  background:linear-gradient(135deg,var(--cream) 0%,var(--paper) 58%,#e9eee7 100%);
+}
+.account-page .account-welcome h1{
+  font:500 clamp(25px,3vw,30px)/1.16 var(--serif);
+  letter-spacing:-.025em;
+  color:var(--forest);
+}
+.account-page .account-welcome .account-lead{
+  color:var(--muted);
+  font-family:var(--sans);
+}
+.account-page .account-dashboard .portal-panel-heading h2,
+.account-page .account-access-heading h2,
+.account-page .password-reset-panel h2{
+  font:500 19px/1.25 var(--serif);
+  letter-spacing:-.015em;
+  color:var(--forest);
+}
+.account-page .portal-panel-heading .eyebrow,
+.account-page .account-access-heading .eyebrow{
+  color:#8a927f;
+}
+.account-page .account-dashboard>.portal-panel,
+.account-page .account-dashboard>section.portal-panel{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:4px;
+  box-shadow:0 3px 12px rgba(23,59,50,.035);
+}
+.account-page .portal-contact-toggle,
+.account-page .account-password-details{
+  border-color:var(--line);
+  border-radius:4px;
+  background:#fff;
+}
+.account-page .portal-contact-toggle>summary strong,
+.account-page .account-password-details>summary{
+  color:var(--forest);
+  font-family:var(--sans);
+}
+.account-page .portal-contact-toggle>summary small{
+  color:var(--muted);
+}
+.account-page .portal-housing-card,
+.account-page .portal-contact-identity,
+.account-page .account-login-username{
+  border-color:var(--line);
+  background:#fff;
+  border-radius:4px;
+}
+.account-page .portal-housing-badge,
+.account-page .account-role{
+  border-radius:3px;
+  border-color:#dfe5da;
+  background:#edf1e9;
+  color:var(--forest);
+}
+.account-page .portal-form input:not([type=checkbox]),
+.account-page .portal-form select,
+.account-page .portal-form textarea,
+.account-page .portal-contact-form input,
+.account-page .portal-contact-form select,
+.account-page .portal-contact-form textarea,
+.account-page .account-form input{
+  border-radius:2px;
+  border-color:#dfe4dc;
+  background:#fff;
+  color:var(--ink);
+  font-family:var(--sans);
+}
+.account-page .button-dark{
+  border-radius:0;
+  background:var(--forest);
+  color:#fff;
+  font-family:var(--sans);
+}
+.account-page .account-login-username strong,
+.account-page .portal-housing-address>strong{
+  color:var(--forest);
+}
+.account-page .site-header,
+.account-page .site-footer,
+.account-page .topline{
+  font-family:var(--sans);
+}
