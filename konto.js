@@ -120,7 +120,7 @@ async function loadAccount() {
   roleList.replaceChildren();
   if(isMaster){const item=document.createElement("span");item.className="account-role";item.textContent="Systemadministratör";roleList.append(item);}
   accountRoles.forEach(({role})=>{const item=document.createElement("span");item.className="account-role";item.textContent=roleLabel(role);roleList.append(item);});
-  status.textContent=accountRoles.length||isMaster?"Ditt konto är kopplat till föreningens medlemsportal.":"Ditt konto är aktivt, men ännu inte kopplat till en medlems- eller hyresgästroll. Kontakta föreningen så hjälper vi dig.";
+  status.textContent=accountRoles.length||isMaster?"":"Ditt konto är aktivt, men ännu inte kopplat till en medlems- eller hyresgästroll. Kontakta föreningen så hjälper vi dig."; status.hidden=Boolean(accountRoles.length||isMaster);
   document.querySelector("#portal-tasks-panel").hidden=!canManageTasks;
   document.querySelector("#portal-applications-panel").hidden=!isAssociationAdmin;
   document.querySelector("#portal-news-form").hidden=!isNewsEditor;
