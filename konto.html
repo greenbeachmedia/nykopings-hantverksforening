@@ -23,21 +23,13 @@
       <div class="account-welcome"><p class="eyebrow">MINA SIDOR</p>
       <h1 id="account-greeting">Välkommen!</h1>
       <p class="account-lead">Här hittar du dina uppgifter och din kontakt med föreningen.</p>
-      <div class="account-status-panel" hidden>
-        <span class="account-panel-label">INLOGGAD SOM</span>
-        <div id="account-roles" class="account-roles"></div>
-        <p id="account-status" class="account-status" role="status">Hämtar dina uppgifter …</p>
-      </div></div>
+      <p id="account-status" class="account-status" role="status" hidden></p></div>
       <section id="portal-housing-panel" class="portal-panel portal-housing-panel" hidden>
         <div class="portal-panel-heading"><div><p class="eyebrow">MITT BOENDE</p><h2>Mitt boende</h2><p>Uppgifter om din nuvarande bostad.</p></div></div>
         <div id="portal-housing" class="portal-list"><p>Hämtar boendeuppgifter …</p></div>
       </section>
-      <section id="portal-membership-panel" class="portal-panel" hidden>
-        <div class="portal-panel-heading"><div><p class="eyebrow">MITT MEDLEMSKAP</p><h2>Medlemskap</h2><p>Din relation till föreningen.</p></div></div>
-        <div id="portal-membership" class="portal-list"></div>
-      </section>
       <section class="portal-panel portal-person-card">
-        <div class="portal-panel-heading"><div><p class="eyebrow">MITT PERSONKORT</p><h2>Mina uppgifter</h2><p>Kontaktuppgifter och födelsedatum.</p></div></div>
+        <div class="portal-panel-heading"><div><p class="eyebrow">MITT PERSONKORT</p><h2>Mina uppgifter</h2><div id="account-roles" class="account-roles" aria-label="Dina roller i föreningen"></div><p>Kontaktuppgifter och födelsedatum.</p></div></div>
         <form id="profile-form" class="portal-form">
           <label>Namn<input id="profile-name" name="display_name" maxlength="120" readonly></label>
           <label>E-postadress<input id="profile-email" name="email" type="email" maxlength="254" placeholder="namn@exempel.se"></label>
