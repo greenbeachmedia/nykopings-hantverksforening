@@ -309,6 +309,7 @@ resetForm.addEventListener("submit",async event=>{
   if(error)return message("Lösenordet kunde inte uppdateras. Öppna återställningslänken igen och försök på nytt.",true);
   const completed=await client.functions.invoke("admin-users",{body:{action:"complete_first_login"}});
   if(completed.error||completed.data?.error)return message("Lösenordet är ändrat, men kontot kunde inte slutföra första inloggningen. Kontakta föreningen.",true);
+  await client.auth.refreshSession();
   message("Ditt lösenord är uppdaterat.");resetForm.reset();window.location.replace("konto.html");
 });
 client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||(!session&&event==="INITIAL_SESSION"))window.location.replace("login.html");});
