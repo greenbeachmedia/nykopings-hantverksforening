@@ -50,7 +50,7 @@ function renderPortalData(data) {
   parkingPanel.hidden=false;
   const housing=data.housing||[];
   housingHost.innerHTML=housing.length?housing.map(item=>{
-    const address=[item.street_address,item.apartment_number?"lgh "+item.apartment_number:""].filter(Boolean).join(" ");
+    const address=[item.street_address].filter(Boolean).join(" ");
     const rooms=Number(item.rooms)===1?"1 rum med kokvrå":(item.rooms?String(item.rooms).replace(".",",")+" rum och kök":"Rum ej angivet");
     const storage=(item.storage||[]).map(s=>escapeHtml((s.storage_type||"Förråd")+" "+(s.storage_number||""))).join(", ");
     return '<article class="portal-housing-card"><strong>'+escapeHtml(address||"Adress saknas")+'</strong><p>'+escapeHtml([item.postal_code,item.city].filter(Boolean).join(" "))+'</p><div class="portal-housing-meta">'+(item.area_sqm?'<span>'+escapeHtml(String(item.area_sqm).replace(".",","))+' m²</span>':'')+'<span>'+escapeHtml(rooms)+'</span></div><small>Inflyttad '+(item.move_in_date?new Date(item.move_in_date+"T12:00:00").toLocaleDateString("sv-SE"):"—")+'</small>'+(storage?'<small>Förråd: '+storage+'</small>':'')+'</article>';
