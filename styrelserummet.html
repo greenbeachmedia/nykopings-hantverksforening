@@ -57,7 +57,22 @@
         <label class="boardroom-form-wide">Beskrivning<textarea name="description" rows="2" placeholder="Förberedelser eller information"></textarea></label>
         <div class="portal-form-actions boardroom-form-wide"><span id="board-calendar-feedback" role="status"></span><button id="board-calendar-cancel" class="button button-outline" type="button" hidden>Avbryt redigering</button><button class="button button-dark" type="submit">Spara aktivitet</button></div>
       </form>
+      <div class="boardroom-calendar-controls"><button id="board-calendar-prev" type="button" aria-label="Föregående månad">‹</button><strong id="board-calendar-month">Kalender</strong><button id="board-calendar-next" type="button" aria-label="Nästa månad">›</button><button id="board-calendar-today" type="button">Idag</button></div>
+      <div class="boardroom-calendar-grid-wrap"><div id="board-calendar-grid" class="boardroom-calendar-grid"></div></div>
+      <h3 class="boardroom-upcoming-heading">Kommande aktiviteter</h3>
       <div id="board-calendar-list" class="boardroom-portal-list"><p class="portal-empty">Hämtar kalender …</p></div>
+      <div id="board-calendar-modal" class="boardroom-calendar-modal" hidden>
+        <div class="boardroom-calendar-modal-backdrop" data-calendar-modal-close></div>
+        <section class="boardroom-calendar-dialog" role="dialog" aria-modal="true" aria-labelledby="board-calendar-modal-title">
+          <button type="button" class="boardroom-calendar-modal-close" data-calendar-modal-close aria-label="Stäng">×</button>
+          <p id="board-calendar-modal-kind" class="eyebrow">KALENDER</p>
+          <h3 id="board-calendar-modal-title"></h3>
+          <p id="board-calendar-modal-date" class="boardroom-calendar-modal-date"></p>
+          <p id="board-calendar-modal-location"></p>
+          <p id="board-calendar-modal-description"></p>
+          <div class="boardroom-row-actions"><button id="board-calendar-modal-edit" type="button">Ändra aktivitet</button><button id="board-calendar-modal-delete" type="button">Ta bort aktivitet</button></div>
+        </section>
+      </div>
     </section>
     <section id="boardroom-documents" class="portal-panel">
       <div class="portal-panel-heading"><div><p class="eyebrow">GEMENSAMT ARKIV</p><h2>Styrelsens dokument</h2><p>Protokoll, underlag och andra interna dokument.</p></div></div>
