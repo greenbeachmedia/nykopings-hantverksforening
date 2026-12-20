@@ -1,5 +1,6 @@
 const client=window.nhfSupabase;
 let boardUser=null,isMaster=false,isAssociationAdmin=false,boardMembers=[],yearItems=[],associationEvents=[],tasks=[],documents=[],notices=[],boardChannel=null;
+let calendarYear=new Date().getFullYear(),calendarMonth=new Date().getMonth(),activeCalendarItem=null;
 const $=selector=>document.querySelector(selector);
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
 const dateLabel=value=>value?new Date(value+"T12:00:00").toLocaleDateString("sv-SE",{day:"numeric",month:"long",year:"numeric"}):"";
@@ -88,7 +89,55 @@ async function loadCalendar(){
   }).join(""):'<p class="portal-empty">Inga kommande händelser är inlagda.</p>';
   $("#board-calendar-list").querySelectorAll("[data-edit-calendar]").forEach(b=>b.addEventListener("click",()=>editCalendarItem(b.dataset.editCalendar)));
   $("#board-calendar-list").querySelectorAll("[data-delete-calendar]").forEach(b=>b.addEventListener("click",()=>deleteCalendarItem(b.dataset.deleteCalendar)));
+  renderCalendarGrid();
 }
+function calendarItemsForGrid(){
+  return [
+    ...yearItems.map(x=>({...x,source:"plan",calendar_start:x.start_date,calendar_end:x.end_date||x.start_date})),
+    ...associationEvents.map(x=>({...x,source:"event",calendar_start:String(x.starts_at).slice(0,10),calendar_end:String(x.ends_at||x.starts_at).slice(0,10),start_time:String(x.starts_at).slice(11,16),location:x.location,description:x.summary||x.description||""}))
+  ];
+}
+function renderCalendarGrid(){
+  const host=$("#board-calendar-grid");if(!host)return;
+  const monthStart=new Date(calendarYear,calendarMonth,1),days=new Date(calendarYear,calendarMonth+1,0).getDate(),offset=(monthStart.getDay()+6)%7;
+  $("#board-calendar-month").textContent=monthStart.toLocaleDateString("sv-SE",{month:"long",year:"numeric"});
+  const weekdayNames=["Mån","Tis","Ons","Tor","Fre","Lör","Sön"];
+  const cells=weekdayNames.map(day=>'<div class="boardroom-calendar-weekday">'+day+'</div>');
+  for(let n=0;n<offset;n++)cells.push('<div class="boardroom-calendar-day is-empty"></div>');
+  const today=new Date(),todayKey=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+  const items=calendarItemsForGrid();
+  for(let day=1;day<=days;day++){
+    const date=calendarYear+"-"+String(calendarMonth+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+    const events=items.filter(x=>x.calendar_start<=date&&x.calendar_end>=date);
+    cells.push('<div class="boardroom-calendar-day '+(date===todayKey?"is-today ":"")+(events.length?"has-events":"")+'"><span class="boardroom-calendar-day-number">'+day+'</span>'+events.slice(0,3).map(x=>'<button type="button" class="boardroom-calendar-chip '+(x.source==="event"?"is-public-event":"is-board-event")+'" data-calendar-open="'+escapeHtml(x.id)+'" data-calendar-source="'+x.source+'">'+escapeHtml(x.title)+'</button>').join("")+(events.length>3?'<small>+'+(events.length-3)+' till</small>':"")+'</div>');
+  }
+  host.innerHTML=cells.join("");
+  host.querySelectorAll("[data-calendar-open]").forEach(button=>button.addEventListener("click",()=>openCalendarItem(button.dataset.calendarSource,button.dataset.calendarOpen)));
+}
+function openCalendarItem(source,id){
+  const item=source==="event"?associationEvents.find(x=>x.id===id):yearItems.find(x=>x.id===id);
+  if(!item)return;
+  activeCalendarItem={source,id};
+  const isEvent=source==="event";
+  const start=isEvent?new Date(item.starts_at):new Date(item.start_date+"T12:00:00");
+  const end=isEvent?new Date(item.ends_at||item.starts_at):new Date((item.end_date||item.start_date)+"T12:00:00");
+  $("#board-calendar-modal-kind").textContent=isEvent?"FÖRENINGSEVENEMANG":"STYRELSEAKTIVITET";
+  $("#board-calendar-modal-title").textContent=item.title||"";
+  $("#board-calendar-modal-date").textContent=start.toLocaleDateString("sv-SE",{day:"numeric",month:"long",year:"numeric"})+(end.toDateString()!==start.toDateString()?" – "+end.toLocaleDateString("sv-SE",{day:"numeric",month:"long",year:"numeric"}):"")+(item.start_time?" · "+String(item.start_time).slice(0,5):"");
+  $("#board-calendar-modal-location").textContent=item.location||"";
+  $("#board-calendar-modal-description").textContent=item.description||item.summary||"";
+  $("#board-calendar-modal-edit").hidden=isEvent;
+  $("#board-calendar-modal-delete").hidden=isEvent;
+  $("#board-calendar-modal").hidden=false;
+}
+function closeCalendarModal(){ $("#board-calendar-modal").hidden=true;activeCalendarItem=null; }
+$("#board-calendar-modal").addEventListener("click",event=>{if(event.target.hasAttribute("data-calendar-modal-close"))closeCalendarModal();});
+$("#board-calendar-modal-edit").addEventListener("click",()=>{if(activeCalendarItem?.source==="plan"){const id=activeCalendarItem.id;closeCalendarModal();editCalendarItem(id);}});
+$("#board-calendar-modal-delete").addEventListener("click",()=>{if(activeCalendarItem?.source==="plan"){const id=activeCalendarItem.id;closeCalendarModal();deleteCalendarItem(id);}});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeCalendarModal();});
+$("#board-calendar-prev").addEventListener("click",()=>{calendarMonth--;if(calendarMonth<0){calendarMonth=11;calendarYear--;}renderCalendarGrid();});
+$("#board-calendar-next").addEventListener("click",()=>{calendarMonth++;if(calendarMonth>11){calendarMonth=0;calendarYear++;}renderCalendarGrid();});
+$("#board-calendar-today").addEventListener("click",()=>{calendarYear=new Date().getFullYear();calendarMonth=new Date().getMonth();renderCalendarGrid();});
 function editCalendarItem(id){
   const item=yearItems.find(x=>x.id===id),form=$("#board-calendar-form");if(!item)return;
   form.elements.id.value=item.id;form.elements.title.value=item.title;form.elements.start_date.value=item.start_date;form.elements.end_date.value=item.end_date||"";
