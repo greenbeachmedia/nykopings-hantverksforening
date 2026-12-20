@@ -424,3 +424,22 @@
 .portal-modal-form{display:grid;gap:9px}.portal-modal-form label{margin-top:5px;color:#4b5c50;font-size:11px;font-weight:700}.portal-modal-form input{width:100%;height:46px;padding:0 13px;border:1px solid #dce2d9;border-radius:7px;background:#fff;color:var(--ink);font:13px var(--sans)}.portal-modal-form .button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:9px;min-height:47px;border:0;cursor:pointer}.portal-modal-form .button .lucide{width:16px;height:16px}
 .portal-modal-forgot{display:inline-block;margin-top:12px;color:var(--forest);font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:3px}body.portal-login-open{overflow:hidden}
 @media(max-width:800px){.main-nav .nav-login-trigger,.main-nav .portal-user-menu{width:100%;margin-top:10px}.main-nav .nav-login-trigger{min-height:44px}.main-nav .portal-user-trigger{justify-content:center;width:100%;min-height:44px}.portal-user-dropdown{left:0;right:0;top:calc(100% + 5px)}.portal-login-modal{padding:12px}.portal-login-dialog{padding:28px 22px}}
+
+
+/* Mina sidor – HYRESADMIN-inspirerad kortdesign */
+.account-main{display:block;padding:48px 20px 72px}
+.account-dashboard{width:min(100%,1040px);margin:0 auto;padding:0;background:transparent;border:0;box-shadow:none}
+.account-welcome{padding:30px 34px 26px;background:#fff;border:1px solid #e1e6df;border-radius:13px;box-shadow:0 5px 18px rgba(25,54,42,.045);margin-bottom:20px}
+.account-welcome h1{font:650 clamp(29px,4vw,38px)/1.15 var(--sans);letter-spacing:-.04em;margin:8px 0}
+.account-welcome .account-lead{font-size:13px;margin:0 0 20px}
+.account-status-panel{padding:15px 17px;border:1px solid #e6ebe4;border-radius:9px;background:#f8faf7}
+.account-panel-label{font-size:9px;letter-spacing:.11em;font-weight:800;color:#78877b}
+.account-roles{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}
+.account-role{display:inline-flex;align-items:center;min-height:25px;padding:4px 9px;border:1px solid #dce6dc;border-radius:6px;background:#edf4ed;color:#315d49;font:750 10px var(--sans);letter-spacing:.035em}
+.account-status{font-size:11px;color:#778279;margin:10px 0 0}
+.account-dashboard>.portal-panel,.account-dashboard>section.portal-panel{padding:22px 24px;border:1px solid #e1e6df;border-radius:12px;box-shadow:0 4px 16px rgba(25,54,42,.035)}
+.account-dashboard .portal-panel-heading h2{font:650 19px var(--sans);letter-spacing:-.02em}
+.account-dashboard .portal-panel-heading .eyebrow{font-size:9px;letter-spacing:.11em}
+.account-dashboard .portal-form input:not([type=checkbox]),.account-dashboard .portal-form select,.account-dashboard .portal-form textarea{border-radius:7px;background:#fbfcfa}
+.account-actions{margin-top:22px;padding:0 4px}
+@media(max-width:600px){.account-main{padding:24px 14px 48px}.account-welcome{padding:23px 20px}.account-dashboard>.portal-panel,.account-dashboard>section.portal-panel{padding:18px}.account-dashboard .portal-panel-heading h2{font-size:18px}}
