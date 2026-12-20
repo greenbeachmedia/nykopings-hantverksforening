@@ -28,7 +28,7 @@
         <div id="account-roles" class="account-roles"></div>
         <p id="account-status" class="account-status" role="status">Hämtar dina uppgifter …</p>
       </div></div>
-      <section id="portal-housing-panel" class="portal-panel" hidden>
+      <section id="portal-housing-panel" class="portal-panel portal-housing-panel" hidden>
         <div class="portal-panel-heading"><div><p class="eyebrow">MITT BOENDE</p><h2>Mitt boende</h2><p>Uppgifter om din nuvarande bostad.</p></div></div>
         <div id="portal-housing" class="portal-list"><p>Hämtar boendeuppgifter …</p></div>
       </section>
@@ -36,7 +36,7 @@
         <div class="portal-panel-heading"><div><p class="eyebrow">MITT MEDLEMSKAP</p><h2>Medlemskap</h2><p>Din relation till föreningen.</p></div></div>
         <div id="portal-membership" class="portal-list"></div>
       </section>
-      <section class="portal-panel">
+      <section class="portal-panel portal-person-card">
         <div class="portal-panel-heading"><div><p class="eyebrow">MITT PERSONKORT</p><h2>Mina uppgifter</h2><p>Kontaktuppgifter och födelsedatum.</p></div></div>
         <form id="profile-form" class="portal-form">
           <label>Namn<input id="profile-name" name="display_name" maxlength="120" readonly></label>
@@ -46,6 +46,7 @@
           <div class="portal-form-actions"><span id="profile-feedback" role="status"></span><button class="button button-dark" type="submit">Spara profil <span class="icon-inline"><i data-lucide="arrow-right"></i></span></button></div>
         </form>
       </section>
+      <form id="portal-task-form" hidden></form><form id="portal-news-form" hidden></form>
       <section id="password-reset-panel" class="password-reset-panel" hidden>
         <h2>Välj ett nytt lösenord</h2><p class="account-lead">Av säkerhetsskäl behöver du byta ditt tillfälliga lösenord innan du kan fortsätta.</p>
         <form id="password-reset-form" class="account-form">
