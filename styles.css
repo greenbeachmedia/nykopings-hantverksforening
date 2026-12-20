@@ -549,8 +549,8 @@
 /* Mina sidor – förklaring av roller och kontaktvägar */
 .account-role-guide{margin-top:20px;padding-top:14px;border-top:1px solid #e8ebe5}
 .account-guide-title{margin:0 0 9px;color:var(--forest);font-size:11px;font-weight:750;letter-spacing:.04em}
-.account-role-guide-row{display:flex;align-items:center;gap:10px;padding:5px 0;color:#69766d;font-size:11px;line-height:1.45}
-.account-role-guide-row .account-role{flex:none;min-width:82px;text-align:center}
+.account-role-guide-row{display:flex;align-items:center;gap:12px;padding:5px 0;color:#69766d;font-size:11px;line-height:1.4}
+.account-role-guide-row .account-role{flex:0 0 90px;justify-content:center;text-align:center}
 .account-contact-panel{margin-top:14px}
 .account-contact-links{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .account-contact-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid #e3e7df;border-radius:4px;background:#fbfcf9;color:var(--forest);text-decoration:none}
