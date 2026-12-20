@@ -16,4 +16,46 @@ if (menuButton && navigation) {
 const year = document.querySelector("#year");
 if (year) year.textContent = new Date().getFullYear();
 
-document.addEventListener("DOMContentLoaded", () => window.lucide?.createIcons?.());
+
+const portalClient = window.nhfSupabase || null;
+const portalModal = document.querySelector("#portal-login-modal");
+const portalTrigger = document.querySelector("#portal-auth-trigger");
+const portalForm = document.querySelector("#portal-modal-login-form");
+const portalFeedback = document.querySelector("#portal-modal-feedback");
+const portalSubmit = document.querySelector("#portal-modal-submit");
+let portalSession = null;
+function portalMessage(message,isError=false){if(!portalFeedback)return;portalFeedback.textContent=message;portalFeedback.classList.toggle("is-error",isError);}
+function closePortalLogin(){if(!portalModal)return;portalModal.hidden=true;document.body.classList.remove("portal-login-open");}
+function openPortalLogin(){if(!portalModal)return;portalModal.hidden=false;document.body.classList.add("portal-login-open");portalMessage("");window.setTimeout(()=>document.querySelector("#portal-modal-username")?.focus(),40);}
+function renderPortalNav(session){
+  if(!navigation||!portalTrigger)return;
+  portalSession=session||null;
+  if(!session?.user){navigation.querySelector(".portal-user-menu")?.remove();const current=navigation.querySelector("#portal-auth-trigger");if(current)current.textContent="Logga in";return;}
+  const user=session.user,displayName=user.user_metadata?.display_name||user.email?.split("@")[0]||"Mitt konto",firstName=String(displayName).trim().split(/\s+/)[0]||"Mitt konto";
+  navigation.querySelector("#portal-auth-trigger")?.remove();
+  let menu=navigation.querySelector(".portal-user-menu");
+  if(!menu){
+    menu=document.createElement("div");menu.className="portal-user-menu";
+    menu.innerHTML='<button type="button" class="portal-user-trigger" id="portal-user-trigger" aria-expanded="false"><i data-lucide="user-round"></i><span></span><i data-lucide="chevron-down"></i></button><div class="portal-user-dropdown" id="portal-user-dropdown" hidden><a href="konto.html"><i data-lucide="layout-dashboard"></i> Mina sidor</a><button type="button" id="portal-user-logout"><i data-lucide="log-out"></i> Logga ut</button></div>';
+    navigation.insertBefore(menu,navigation.querySelector(".nav-cta"));
+    menu.querySelector("#portal-user-trigger").addEventListener("click",()=>{const dropdown=menu.querySelector("#portal-user-dropdown"),open=dropdown.hidden;dropdown.hidden=!open;menu.querySelector("#portal-user-trigger").setAttribute("aria-expanded",String(open));});
+    menu.querySelector("#portal-user-logout").addEventListener("click",async()=>{const {error}=await portalClient.auth.signOut();if(!error)renderPortalNav(null);});
+  }
+  menu.querySelector(".portal-user-trigger span").textContent=firstName;window.lucide?.createIcons?.();
+}
+document.querySelectorAll("[data-close-portal-login]").forEach(button=>button.addEventListener("click",closePortalLogin));
+portalTrigger?.addEventListener("click",()=>portalSession?window.location.assign("konto.html"):openPortalLogin());
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closePortalLogin();});
+portalForm?.addEventListener("submit",async event=>{
+  event.preventDefault();if(!portalClient)return portalMessage("Inloggningen är inte tillgänglig just nu.",true);
+  const values=new FormData(portalForm),identity=String(values.get("identity")||"").trim(),password=String(values.get("password")||"");if(!identity||!password)return;
+  portalSubmit.disabled=true;portalMessage("Loggar in …");let session=null,error=null;
+  if(identity.includes("@")){const result=await portalClient.auth.signInWithPassword({email:identity,password});session=result.data?.session||null;error=result.error;}
+  else{const result=await portalClient.functions.invoke("username-login",{body:{username:identity.toLowerCase(),password}});error=result.error||(result.data?.error?new Error(result.data.error):null);session=result.data?.session||null;if(!error&&session){const saved=await portalClient.auth.setSession({access_token:session.access_token,refresh_token:session.refresh_token});error=saved.error;}}
+  portalSubmit.disabled=false;if(error||!session)return portalMessage("Det gick inte att logga in. Kontrollera användarnamn och lösenord.",true);
+  if(session.user?.app_metadata?.portal_disabled===true){await portalClient.auth.signOut();return portalMessage("Kontot är inaktiverat. Kontakta föreningen.",true);}
+  if(session.user?.app_metadata?.must_change_password===true){window.location.assign("konto.html");return;}
+  closePortalLogin();portalForm.reset();renderPortalNav(session);
+});
+if(portalClient){portalClient.auth.getSession().then(({data})=>renderPortalNav(data?.session||null));portalClient.auth.onAuthStateChange((_event,session)=>renderPortalNav(session));}
+document.addEventListener("DOMContentLoaded",()=>window.lucide?.createIcons?.());
