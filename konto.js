@@ -330,6 +330,8 @@ document.querySelector("#profile-form").addEventListener("submit",async event=>{
     button.disabled=false;
     if(error||data?.error){setFeedback("profile-feedback",data?.error||"Kontaktuppgifterna kunde inte sparas.",true);return;}
     portalData.profile.email=email;portalData.profile.phone=phone;portalData.profile.birth_date=birthDate||null;
+    renderBirthSummary(portalData.profile.birth_date);
+    if(greeting)greeting.textContent=greetingFor(portalData.profile.full_name||accountUser.user_metadata?.display_name||"",portalData.profile.birth_date);
     setFeedback("profile-feedback","Dina kontaktuppgifter har uppdaterats i föreningens personregister.");
     return;
   }
