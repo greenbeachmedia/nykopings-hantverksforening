@@ -76,25 +76,23 @@ function roleHas(role) { return accountRoles.some(row=>row.role===role); }
 function renderPortalData(data) {
   if (!data) return;
   const housingPanel=document.querySelector("#portal-housing-panel");
-  const membershipPanel=document.querySelector("#portal-membership-panel");
   const housingHost=document.querySelector("#portal-housing");
-  const membershipHost=document.querySelector("#portal-membership");
   const housing=data.housing||[], parking=data.parking||[];
   housingPanel.hidden=!housing.length;
-  membershipPanel.hidden=!data.roles?.member;
   const money=value=>Number(value||0).toLocaleString("sv-SE",{maximumFractionDigits:0})+" kr";
   housingHost.innerHTML=housing.length?housing.map(item=>{
     const rooms=Number(item.rooms)===1?"1 rum med kokvrå":(item.rooms?String(item.rooms).replace(".",",")+" rum och kök":"Rum ej angivet");
     const storage=(item.storage||[]).map(s=>escapeHtml((s.storage_type||"Förråd")+" "+(s.storage_number||""))).join(", ");
     const residents=(item.co_residents||[]).map(escapeHtml).join(", ");
-    const assignedParking=Array.isArray(item.parking)?item.parking:parking.filter(p=>p.apartment_id===item.apartment_id);
+    const itemParking=Array.isArray(item.parking)?item.parking:[];
+    const assignedParking=Array.from(new Map([...itemParking,...parking.filter(p=>p.apartment_id===item.apartment_id||(!p.apartment_id&&p.tenant_id&&[data.profile?.full_name,...(item.co_residents||[])].includes(p.assigned_to)))].map(p=>[p.tenant_id||p.parking_number,p])).values());
     const parkingFee=assignedParking.reduce((sum,p)=>sum+Number(p.monthly_fee||0),0);
     const rent=Number(item.ordinary_rent||0),discount=Number(item.discount_amount||0),total=Math.max(0,rent-discount+parkingFee);
     const parkingRows=assignedParking.map(p=>"<div><span>"+escapeHtml(({parking:"Parkering",garage:"Garage",carport:"Carport"})[p.space_type]||"Parkering")+" "+escapeHtml(p.parking_number||"")+(p.assigned_to?" · "+escapeHtml(p.assigned_to):"")+"</span><strong>"+money(p.monthly_fee)+"</strong></div>").join("");
     return '<article class="portal-housing-card"><div class="portal-housing-address"><strong>'+escapeHtml(item.street_address||"Adress saknas")+'</strong><span>'+escapeHtml([item.postal_code,item.city].filter(Boolean).join(" "))+'</span></div><div class="portal-housing-meta">'+(item.area_sqm?'<span class="portal-housing-badge">'+escapeHtml(String(item.area_sqm).replace(".",","))+' m²</span>':"")+'<span class="portal-housing-badge">'+escapeHtml(rooms)+'</span><span class="portal-housing-movein">Inflyttad '+(item.move_in_date?new Date(item.move_in_date+"T12:00:00").toLocaleDateString("sv-SE"):"—")+'</span></div>'+(residents?'<div class="portal-housing-detail"><span>Bor tillsammans med</span><strong>'+residents+'</strong></div>':"")+'<div class="portal-housing-rent"><div><span>Grundhyra</span><strong>'+money(rent)+'</strong></div>'+(discount?'<div><span>Hyresrabatt</span><strong>− '+money(discount)+'</strong></div>':"")+parkingRows+'<div class="portal-housing-total"><span>Totalt per månad</span><strong>'+money(total)+'</strong></div></div>'+(storage?'<div class="portal-housing-detail"><span>Förråd</span><strong>'+storage+'</strong></div>':"")+'</article>';
   }).join(""):'<p class="portal-empty">Inget aktivt boende finns registrerat på ditt personkort.</p>';
   const roles=data.roles||{};
-  membershipHost.innerHTML=roles.member?'<div class="portal-status-line"><span class="portal-status-dot is-active"></span><strong>Aktivt medlemskap</strong></div>'+(roles.member_since?'<div class="portal-housing-detail"><span>Medlem sedan</span><strong>'+new Date(roles.member_since+"T12:00:00").toLocaleDateString("sv-SE")+'</strong></div>':"")+(roles.board?'<div class="portal-housing-detail"><span>Styrelseuppdrag</span><strong>'+escapeHtml((roles.board_positions||[]).join(", ")||"Aktivt")+'</strong></div>':""):"";
+  if(roleList){const badges=[];if(roles.member)badges.push("MEDLEM");if(roles.tenant)badges.push("HYRESGÄST");if(roles.board)badges.push("STYRELSE");roleList.innerHTML=badges.map(label=>'<span class="account-role">'+label+'</span>').join("");roleList.hidden=!badges.length;}
   refreshPortalLucide();
 }
 async function loadAccount() {
