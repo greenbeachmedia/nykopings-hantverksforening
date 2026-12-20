@@ -713,3 +713,8 @@
 .account-page .topline{
   font-family:var(--sans);
 }
+
+/* Boendestatus och uppsägning på Mina sidor. */
+.portal-housing-status{display:grid;gap:3px;margin:11px 0 4px;padding:10px 12px;border:1px solid #eadfc9;border-radius:7px;background:#fbf6eb;color:#70572e;font-size:12px;line-height:1.5}
+.portal-housing-status strong{font-size:12px;color:#614a27}
+.portal-housing-status span{color:#796746}
