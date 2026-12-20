@@ -372,3 +372,29 @@
  .boardroom-portal-nav{gap:5px}
  .boardroom-portal-nav a{padding:7px 9px;font-size:11px}
 }
+
+
+/* Styrelserummets månadsöversikt */
+.boardroom-calendar-controls{display:flex;align-items:center;gap:10px;margin:18px 0 10px}
+.boardroom-calendar-controls strong{flex:1;text-align:center;text-transform:capitalize;color:#2b4335;font-size:15px}
+.boardroom-calendar-controls button{padding:7px 11px;border:1px solid #e0e7de;border-radius:8px;background:#fff;color:#405849;font-size:12px}
+.boardroom-calendar-grid-wrap{overflow-x:auto;border:1px solid #e5eae3;border-radius:12px;background:#fff}
+.boardroom-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(88px,1fr));min-width:616px}
+.boardroom-calendar-weekday{padding:9px 7px;text-align:center;background:#f4f7f2;color:#758177;font-size:10px;font-weight:750;text-transform:uppercase}
+.boardroom-calendar-day{min-height:94px;padding:7px;border-top:1px solid #edf0eb;border-right:1px solid #edf0eb;background:#fff}
+.boardroom-calendar-day.is-empty{background:#fafbf9}
+.boardroom-calendar-day.is-today{background:#f4f8f2}
+.boardroom-calendar-day-number{display:block;margin-bottom:5px;color:#516456;font-size:11px;font-weight:750}
+.boardroom-calendar-chip{display:block;width:100%;margin:3px 0;padding:4px 5px;overflow:hidden;border:0;border-left:3px solid #537d61;border-radius:4px;background:#edf3ec;color:#334d3c;text-align:left;text-overflow:ellipsis;white-space:nowrap;font-size:9px}
+.boardroom-calendar-chip.is-public-event{border-left-color:#b38b58;background:#f7f1e8;color:#715633}
+.boardroom-calendar-day>small{display:block;margin-top:3px;color:#879188;font-size:9px}
+.boardroom-upcoming-heading{margin:22px 0 10px;color:#344a3a;font-size:14px}
+.boardroom-calendar-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px}
+.boardroom-calendar-modal[hidden]{display:none}
+.boardroom-calendar-modal-backdrop{position:absolute;inset:0;background:rgba(16,30,22,.55)}
+.boardroom-calendar-dialog{position:relative;width:min(100%,480px);padding:26px;border-radius:16px;background:#fff;box-shadow:0 20px 70px rgba(0,0,0,.2)}
+.boardroom-calendar-modal-close{position:absolute;right:13px;top:10px;border:0;background:transparent;color:#53645a;font-size:26px}
+.boardroom-calendar-dialog h3{margin:5px 25px 8px 0;color:#233c2e;font-size:21px}
+.boardroom-calendar-modal-date{color:#55715c;font-size:13px;font-weight:700}
+.boardroom-calendar-dialog p:not(.eyebrow){color:#647268;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.boardroom-calendar-dialog .boardroom-row-actions{margin-top:16px}
