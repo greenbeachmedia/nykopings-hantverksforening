@@ -49,19 +49,22 @@ function renderPortalData(data) {
   membershipPanel.hidden=false;
   parkingPanel.hidden=false;
   const housing=data.housing||[];
+  const parking=data.parking||[];
   housingHost.innerHTML=housing.length?housing.map(item=>{
-    const address=[item.street_address].filter(Boolean).join(" ");
+    const address=item.street_address||"Adress saknas";
     const rooms=Number(item.rooms)===1?"1 rum med kokvrå":(item.rooms?String(item.rooms).replace(".",",")+" rum och kök":"Rum ej angivet");
     const storage=(item.storage||[]).map(s=>escapeHtml((s.storage_type||"Förråd")+" "+(s.storage_number||""))).join(", ");
-    return '<article class="portal-housing-card"><strong>'+escapeHtml(address||"Adress saknas")+'</strong><p>'+escapeHtml([item.postal_code,item.city].filter(Boolean).join(" "))+'</p><div class="portal-housing-meta">'+(item.area_sqm?'<span>'+escapeHtml(String(item.area_sqm).replace(".",","))+' m²</span>':'')+'<span>'+escapeHtml(rooms)+'</span></div><small>Inflyttad '+(item.move_in_date?new Date(item.move_in_date+"T12:00:00").toLocaleDateString("sv-SE"):"—")+'</small>'+(storage?'<small>Förråd: '+storage+'</small>':'')+'</article>';
+    const residents=(item.co_residents||[]).map(escapeHtml).join(", ");
+    const apartmentParking=parking.map(p=>'<span>'+escapeHtml(p.parking_number)+' · '+escapeHtml(({parking:"Parkering",garage:"Garage",carport:"Carport"})[p.space_type]||"Parkering")+'</span>').join("");
+    return '<article class="portal-housing-card"><div class="portal-housing-address"><strong>'+escapeHtml(address)+'</strong><span>'+escapeHtml([item.postal_code,item.city].filter(Boolean).join(" "))+'</span></div><div class="portal-housing-meta">'+(item.area_sqm?'<span>'+escapeHtml(String(item.area_sqm).replace(".",","))+' m²</span>':'')+'<span>'+escapeHtml(rooms)+'</span><span>Inflyttad '+(item.move_in_date?new Date(item.move_in_date+"T12:00:00").toLocaleDateString("sv-SE"):"—")+'</span></div>'+(residents?'<div class="portal-housing-detail"><span>Bor tillsammans med</span><strong>'+residents+'</strong></div>':'')+(apartmentParking?'<div class="portal-housing-detail"><span>Parkering</span><strong>'+apartmentParking+'</strong></div>':'')+(storage?'<div class="portal-housing-detail"><span>Förråd</span><strong>'+storage+'</strong></div>':'')+'</article>';
   }).join(""):'<p class="portal-empty">Inget aktivt boende finns registrerat på ditt personkort.</p>';
   const roles=data.roles||{};
   membershipHost.innerHTML=roles.member
     ?'<div class="portal-status-line"><span class="portal-status-dot is-active"></span><strong>Du är medlem i föreningen.</strong></div>'
     :'<div class="portal-status-line"><span class="portal-status-dot"></span><strong>Du är inte registrerad som medlem.</strong></div>';
   if(roles.board)membershipHost.innerHTML+='<p>Du har även ett aktivt styrelseuppdrag'+((roles.board_positions||[]).length?': '+escapeHtml(roles.board_positions.join(", ")):"")+'.</p>';
-  const parking=data.parking||[];
-  parkingHost.innerHTML=parking.length?parking.map(item=>'<article class="portal-housing-card"><strong>'+escapeHtml(item.parking_number)+'</strong><p>'+escapeHtml(({parking:"Parkeringsplats",garage:"Garage",carport:"Carport"})[item.space_type]||"Parkering")+'</p>'+(item.location_description?'<small>'+escapeHtml(item.location_description)+'</small>':'')+'<div class="portal-housing-meta"><span>'+Number(item.monthly_fee||0).toLocaleString("sv-SE")+' kr/mån</span></div></article>').join(""):'<p class="portal-empty">Ingen parkering är registrerad på ditt boende.</p>';
+  parkingPanel.hidden=true;
+  parkingHost.replaceChildren();
   refreshPortalLucide();
 }
 
