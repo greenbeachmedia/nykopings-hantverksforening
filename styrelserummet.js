@@ -12,6 +12,8 @@ async function bootBoardroom(){
   if(error||!session){window.location.replace("login.html");return;}
   boardUser=session.user;
   if(boardUser.app_metadata?.must_change_password===true){window.location.replace("konto.html");return;}
+  try{await client.functions.invoke("admin-users",{body:{action:"sync_my_board_access"}});}catch(error){console.warn("Styrelseåtkomsten kunde inte synkroniseras",error);}
+  try{await client.functions.invoke("admin-users",{body:{action:"portal_data"}});}catch(error){console.warn("Personrollerna kunde inte synkroniseras",error);}
   const [roles,master,access]=await Promise.all([
     client.from("association_user_roles").select("role,is_active").eq("user_id",boardUser.id).eq("is_active",true),
     client.from("user_roles").select("role,is_active").eq("user_id",boardUser.id).eq("is_active",true).maybeSingle(),
