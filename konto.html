@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261220-badges2">
+  <link rel="stylesheet" href="styles.css?v=20261220-contact1">
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body class="account-page">
@@ -41,11 +41,28 @@
       </section>
       <section class="portal-panel account-contact-panel">
         <div class="portal-panel-heading"><div><p class="eyebrow">KONTAKT</p><h2>Föreningen & styrelsen</h2><p>Hör av dig om du har frågor eller behöver hjälp.</p></div></div>
-        <div class="account-contact-links">
-          <a class="account-contact-link" href="mailto:nykfabrikhantverksforening@gmail.com?subject=Kontakt%20med%20f%C3%B6reningen"><span><strong>Kontakta föreningen</strong><small>Allmänna frågor och ärenden</small></span><i data-lucide="mail"></i></a>
-          <a class="account-contact-link" href="mailto:nykfabrikhantverksforening@gmail.com?subject=Kontakt%20med%20styrelsen"><span><strong>Kontakta styrelsen</strong><small>Frågor som rör styrelsens arbete</small></span><i data-lucide="users"></i></a>
-        </div>
-        <p class="account-contact-note">Båda kontaktvägarna går till föreningens gemensamma e-postadress.</p>
+        <form id="portal-contact-form" class="portal-contact-form">
+          <div class="portal-contact-identity">
+            <p class="account-guide-title">Dina uppgifter</p>
+            <label>Namn<input id="contact-name" type="text" readonly></label>
+            <label>E-post<input id="contact-email" type="email" readonly></label>
+            <label>Adress<input id="contact-address" type="text" readonly></label>
+          </div>
+          <label for="contact-subject">Vem vill du kontakta?</label>
+          <select id="contact-subject" name="subject" required>
+            <option value="Föreningen">Föreningen – allmän fråga</option>
+            <option value="Styrelsen">Styrelsen – fråga till styrelsen</option>
+            <option value="Felanmälan">Felanmälan</option>
+            <option value="Övrigt">Övrigt</option>
+          </select>
+          <label for="contact-message">Meddelande</label>
+          <textarea id="contact-message" name="message" rows="5" minlength="10" maxlength="5000" placeholder="Skriv ditt meddelande här…" required></textarea>
+          <div class="portal-form-actions">
+            <span id="contact-feedback" role="status"></span>
+            <button class="button button-dark" type="submit">Skicka meddelande <span class="icon-inline"><i data-lucide="send"></i></span></button>
+          </div>
+        </form>
+        <p class="account-contact-note">Meddelandet skickas direkt till föreningens gemensamma e-postadress. Dina personuppgifter hämtas från ditt inloggade konto.</p>
       </section>
       <form id="portal-task-form" hidden></form><form id="portal-news-form" hidden></form>
       <section id="password-reset-panel" class="password-reset-panel" hidden>
@@ -65,7 +82,7 @@
   <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><span>En förening i Nyköping</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
   <script src="auth-client.js?v=20261216-auth1"></script>
-  <script src="konto.js?v=20261220-badges2"></script>
+  <script src="konto.js?v=20261220-contact1"></script>
   <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
 <script id="lucide-dom-ready">document.addEventListener("DOMContentLoaded",function(){window.lucide?.createIcons?.();});</script>
 </body>
