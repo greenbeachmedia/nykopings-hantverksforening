@@ -85,7 +85,8 @@ function renderPortalData(data) {
     const storage=(item.storage||[]).map(s=>escapeHtml((s.storage_type||"Förråd")+" "+(s.storage_number||""))).join(", ");
     const residents=(item.co_residents||[]).map(escapeHtml).join(", ");
     const itemParking=Array.isArray(item.parking)?item.parking:[];
-    const assignedParking=Array.from(new Map([...itemParking,...parking.filter(p=>p.apartment_id===item.apartment_id||(!p.apartment_id&&p.tenant_id&&[data.profile?.full_name,...(item.co_residents||[])].includes(p.assigned_to)))].map(p=>[p.tenant_id||p.parking_number,p])).values());
+    const residentIds=new Set([data.profile?.id,...(item.co_resident_ids||[])].filter(Boolean));
+    const assignedParking=Array.from(new Map([...itemParking,...parking.filter(p=>p.apartment_id===item.apartment_id||(!p.apartment_id&&p.tenant_id&&residentIds.has(p.tenant_id)))].map(p=>[p.id||[p.tenant_id,p.parking_number].join("-"),p])).values());
     const parkingFee=assignedParking.reduce((sum,p)=>sum+Number(p.monthly_fee||0),0);
     const rent=Number(item.ordinary_rent||0),discount=Number(item.discount_amount||0),total=Math.max(0,rent-discount+parkingFee);
     const parkingRows=assignedParking.map(p=>"<div><span>"+escapeHtml(({parking:"Parkering",garage:"Garage",carport:"Carport"})[p.space_type]||"Parkering")+" "+escapeHtml(p.parking_number||"")+(p.assigned_to?" · "+escapeHtml(p.assigned_to):"")+"</span><strong>"+money(p.monthly_fee)+"</strong></div>").join("");
