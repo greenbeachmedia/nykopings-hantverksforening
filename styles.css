@@ -545,3 +545,18 @@
 .portal-access-reveal{flex:none;padding:5px 9px;border:1px solid #dce5d9;border-radius:3px;background:#edf3eb;color:#315d49;font:700 10px var(--sans);cursor:pointer}
 .portal-access-code-value{display:block;margin-top:5px;padding:6px 9px;border-radius:3px;background:#edf3eb;color:#20392f;font:750 15px ui-monospace,monospace;letter-spacing:.08em}
 @media(max-width:600px){.portal-access-row{align-items:flex-start}.portal-access-reveal{margin-left:auto}}
+
+/* Mina sidor – förklaring av roller och kontaktvägar */
+.account-role-guide{margin-top:20px;padding-top:14px;border-top:1px solid #e8ebe5}
+.account-guide-title{margin:0 0 9px;color:var(--forest);font-size:11px;font-weight:750;letter-spacing:.04em}
+.account-role-guide-row{display:flex;align-items:center;gap:10px;padding:5px 0;color:#69766d;font-size:11px;line-height:1.45}
+.account-role-guide-row .account-role{flex:none;min-width:82px;text-align:center}
+.account-contact-panel{margin-top:14px}
+.account-contact-links{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.account-contact-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid #e3e7df;border-radius:4px;background:#fbfcf9;color:var(--forest);text-decoration:none}
+.account-contact-link strong{display:block;font-size:12px;font-weight:700}
+.account-contact-link small{display:block;margin-top:3px;color:#7a867d;font-size:10px}
+.account-contact-link i{width:17px;height:17px;flex:none;color:#67806d}
+.account-contact-link:hover{border-color:#b9c9b8;background:#f5f8f3}
+.account-contact-note{margin:9px 0 0;color:#89928b;font-size:10px;line-height:1.5}
+@media(max-width:600px){.account-contact-links{grid-template-columns:1fr}.account-role-guide-row{align-items:flex-start}}
