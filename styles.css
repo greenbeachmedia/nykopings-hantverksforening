@@ -302,3 +302,15 @@
  .brand-logo{height:43px;max-width:142px}
  .brand-name{font-size:8px;max-width:120px}
 }
+
+
+/* Mina sidor – boende, medlemskap och parkering */
+.portal-housing-card{padding:16px 18px;border:1px solid #e6e9e2;border-radius:12px;background:#fff;margin:0 0 10px}
+.portal-housing-card>strong{display:block;color:#20392f;font-size:15px;font-weight:700}
+.portal-housing-card>p{margin:5px 0 10px;color:#718077;font-size:13px}
+.portal-housing-card>small{display:block;margin-top:7px;color:#68756d;font-size:12px}
+.portal-housing-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:9px 0;color:#315d49;font-size:13px;font-weight:650}
+.portal-status-line{display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid #e6e9e2;border-radius:10px;background:#fbfcfa;color:#293d32}
+.portal-status-dot{width:9px;height:9px;border-radius:50%;background:#aeb8af;flex:0 0 9px}
+.portal-status-dot.is-active{background:#3f8b61}
+.portal-empty{padding:14px 0;color:#78837b;font-size:13px}
