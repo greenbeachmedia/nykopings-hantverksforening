@@ -110,6 +110,8 @@ async function loadAccount() {
   isAssociationAdmin=isMaster||roleHas("association_admin");
   isNewsEditor=isAssociationAdmin||roleHas("news_editor");
   canManageTasks=isAssociationAdmin||roleHas("board")||Boolean(boardRes.data?.is_active);
+  const boardroomLink=document.querySelector("#portal-boardroom-link");
+  if(boardroomLink)boardroomLink.hidden=!canManageTasks;
   roleList.replaceChildren();
   if(isMaster){const item=document.createElement("span");item.className="account-role";item.textContent="Systemadministratör";roleList.append(item);}
   accountRoles.forEach(({role})=>{const item=document.createElement("span");item.className="account-role";item.textContent=roleLabel(role);roleList.append(item);});
