@@ -4,6 +4,7 @@ let calendarYear=new Date().getFullYear(),calendarMonth=new Date().getMonth(),ac
 const $=selector=>document.querySelector(selector);
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
 const dateLabel=value=>value?new Date(value+"T12:00:00").toLocaleDateString("sv-SE",{day:"numeric",month:"long",year:"numeric"}):"";
+const localDateKey=(date=new Date())=>date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
 const setFeedback=(id,text,error=false)=>{const node=$("#"+id);if(node){node.textContent=text;node.classList.toggle("is-error",error);}};
 const refreshIcons=()=>window.lucide?.createIcons?.();
 
@@ -34,7 +35,7 @@ async function bootBoardroom(){
     .subscribe();
 }
 async function loadBoardroom(){
-  const today=new Date().toISOString().slice(0,10);
+  const today=localDateKey();
   const [members,peopleResult,assignmentsResult]=await Promise.all([
     client.from("board_access").select("user_id,display_name").eq("is_active",true),
     client.from("tenants").select("id,full_name,email,phone"),
@@ -109,7 +110,7 @@ async function loadCalendar(){
   if(plans.error){$("#board-calendar-list").innerHTML='<p class="portal-empty">Kalendern kunde inte hämtas.</p>';return;}
   yearItems=plans.data||[];
   associationEvents=events.error?[]:(events.data||[]);
-  const today=new Date().toISOString().slice(0,10);
+  const today=localDateKey();
   const upcomingPlans=yearItems.filter(x=>(x.end_date||x.start_date)>=today);
   const upcomingEvents=associationEvents.filter(x=>String(x.starts_at||"").slice(0,10)>=today);
   const rows=[
