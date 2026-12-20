@@ -140,6 +140,12 @@ async function loadAccount() {
   document.querySelector("#contact-email").value=data.profile.email||accountUser.email||"";
   const contactAddress=(data.housing||[]).map(home=>[home.street_address,home.apartment_number?"lgh "+home.apartment_number:"",home.postal_code,home.city].filter(Boolean).join(" ")).join("; ");
   document.querySelector("#contact-address").value=contactAddress||"Ingen aktiv bostadsadress registrerad";
+  const contactStatus=await client.functions.invoke("admin-users",{body:{action:"portal_contact_status"}});
+  const contactButton=document.querySelector("#portal-contact-form button[type=submit]");
+  const contactNote=document.querySelector("#contact-setup-note");
+  const contactReady=!contactStatus.error&&contactStatus.data?.configured===true;
+  if(contactButton)contactButton.disabled=!contactReady;
+  if(contactNote)contactNote.textContent=contactReady?"Meddelandet skickas direkt till föreningens gemensamma e-postadress. Dina personuppgifter hämtas från ditt inloggade konto.":"Kontaktformuläret aktiveras när föreningens Brevo-konto är anslutet.";
   document.querySelector("#profile-birth-date").value=data.profile.birth_date||"";
   document.querySelector("#profile-birth-date-field").hidden=false;
   if(greeting)greeting.textContent=greetingFor(data.profile.full_name||accountUser.user_metadata?.display_name||"",data.profile.birth_date);
@@ -305,7 +311,8 @@ document.querySelector("#portal-contact-form").addEventListener("submit",async e
   const {data,error}=await client.functions.invoke("admin-users",{body:{action:"portal_contact",subject,message:messageText}});
   button.disabled=false;
   if(error||data?.error){setFeedback("contact-feedback",data?.error||"Meddelandet kunde inte skickas just nu.",true);return;}
-  form.reset();
+  form.elements.message.value="";
+  form.elements.subject.value="Föreningen";
   setFeedback("contact-feedback","Tack! Ditt meddelande har skickats till föreningen.");
 });
 
