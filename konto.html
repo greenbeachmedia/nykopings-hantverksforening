@@ -23,26 +23,21 @@
       <div class="account-welcome"><p class="eyebrow">MINA SIDOR</p>
       <h1 id="account-greeting">Välkommen!</h1>
       <p class="account-lead">Här hittar du dina uppgifter och din kontakt med föreningen.</p>
-      <div class="account-status-panel">
+      <div class="account-status-panel" hidden>
         <span class="account-panel-label">INLOGGAD SOM</span>
         <div id="account-roles" class="account-roles"></div>
         <p id="account-status" class="account-status" role="status">Hämtar dina uppgifter …</p>
       </div></div>
-      <a id="portal-boardroom-link" class="portal-boardroom-link" href="styrelserummet.html" hidden><span><i data-lucide="landmark"></i></span><span><strong>Öppna Styrelserummet</strong><small>Styrelsens uppgifter, kalender och dokument</small></span><i data-lucide="arrow-up-right"></i></a>
       <section id="portal-housing-panel" class="portal-panel" hidden>
         <div class="portal-panel-heading"><div><p class="eyebrow">MITT BOENDE</p><h2>Mitt boende</h2><p>Uppgifter om din nuvarande bostad.</p></div></div>
         <div id="portal-housing" class="portal-list"><p>Hämtar boendeuppgifter …</p></div>
       </section>
       <section id="portal-membership-panel" class="portal-panel" hidden>
-        <div class="portal-panel-heading"><div><p class="eyebrow">MEDLEMSKAP</p><h2>Min relation till föreningen</h2><p>Din medlemsstatus visas här.</p></div></div>
+        <div class="portal-panel-heading"><div><p class="eyebrow">MITT MEDLEMSKAP</p><h2>Medlemskap</h2><p>Din relation till föreningen.</p></div></div>
         <div id="portal-membership" class="portal-list"></div>
       </section>
-      <section id="portal-parking-panel" class="portal-panel" hidden>
-        <div class="portal-panel-heading"><div><p class="eyebrow">MINA UTRYMMEN</p><h2>Parkering</h2><p>Parkeringar som hör till din lägenhet.</p></div></div>
-        <div id="portal-parking" class="portal-list"></div>
-      </section>
       <section class="portal-panel">
-        <div class="portal-panel-heading"><div><p class="eyebrow">PERSONLIGT KONTO</p><h2>Min profil</h2><p>Håll dina kontaktuppgifter aktuella.</p></div></div>
+        <div class="portal-panel-heading"><div><p class="eyebrow">MITT PERSONKORT</p><h2>Mina uppgifter</h2><p>Kontaktuppgifter och födelsedatum.</p></div></div>
         <form id="profile-form" class="portal-form">
           <label>Namn<input id="profile-name" name="display_name" maxlength="120" readonly></label>
           <label>E-postadress<input id="profile-email" name="email" type="email" maxlength="254" placeholder="namn@exempel.se"></label>
@@ -50,37 +45,6 @@
           <label id="profile-birth-date-field" hidden>Födelsedatum<input id="profile-birth-date" name="birth_date" type="date" autocomplete="bday"><small id="profile-birth-summary">Fyll i om föreningen saknar ditt födelsedatum.</small></label>
           <div class="portal-form-actions"><span id="profile-feedback" role="status"></span><button class="button button-dark" type="submit">Spara profil <span class="icon-inline"><i data-lucide="arrow-right"></i></span></button></div>
         </form>
-      </section>
-      <section class="portal-panel">
-        <div class="portal-panel-heading"><div><p class="eyebrow">HÅLL DIG UPPDATERAD</p><h2>Notiser <span id="portal-notification-count" class="portal-count" hidden></span></h2><p>Notiser och uppgifter delas med HYRESADMIN.</p></div></div>
-        <div id="portal-notifications" class="portal-list"><p>Hämtar notiser …</p></div>
-      </section>
-      <section id="portal-tasks-panel" class="portal-panel" hidden>
-        <div class="portal-panel-heading"><div><p class="eyebrow">GEMENSAMT ARBETE</p><h2>Att göra</h2><p>Samma uppgifter som visas i HYRESADMIN och Styrelserummet.</p></div></div>
-        <form id="portal-task-form" class="portal-form portal-task-form">
-          <label>Ny uppgift<input name="title" maxlength="180" required placeholder="Vad behöver göras?"></label>
-          <label>Klart senast<input name="due_date" type="date"></label>
-          <label class="portal-wide">Beskrivning<textarea name="description" rows="2" placeholder="Valfri beskrivning"></textarea></label>
-          <label class="portal-check"><input name="assign_to_me" type="checkbox" checked> Tilldela mig</label>
-          <div class="portal-form-actions portal-wide"><span id="portal-task-feedback" role="status"></span><button class="button button-dark" type="submit">Lägg till uppgift <span><i data-lucide="plus"></i></span></button></div>
-        </form>
-        <div id="portal-tasks" class="portal-list"><p>Hämtar uppgifter …</p></div>
-      </section>
-      <section id="portal-applications-panel" class="portal-panel" hidden>
-        <div class="portal-panel-heading"><div><p class="eyebrow">FÖRENINGSADMINISTRATION</p><h2>Medlemsansökningar</h2><p>Granska ansökningar och följ betalningsstatus. Samma lista som i HYRESADMIN.</p></div></div>
-        <div id="portal-applications" class="portal-list"><p>Hämtar ansökningar …</p></div>
-      </section>
-      <section id="portal-news-panel" class="portal-panel">
-        <div class="portal-panel-heading"><div><p class="eyebrow">FÖRENINGENS INFORMATION</p><h2 id="portal-news-heading">Nyheter från föreningen</h2><p id="portal-news-description">Senaste informationen från föreningen.</p></div></div>
-        <form id="portal-news-form" class="portal-form portal-news-form" hidden>
-          <label>Rubrik<input name="title" maxlength="180" required placeholder="Nyhetens rubrik"></label>
-          <label>Visas för<select name="audience"><option value="public">Alla – offentlig webbplats</option><option value="members">Endast medlemmar</option><option value="tenants">Endast hyresgäster</option><option value="members_and_tenants">Medlemmar och hyresgäster</option></select></label>
-          <label class="portal-wide">Sammanfattning<textarea name="summary" rows="2" maxlength="500" placeholder="Kort sammanfattning"></textarea></label>
-          <label class="portal-wide">Innehåll<textarea name="body" rows="5" required placeholder="Skriv nyheten …"></textarea></label>
-          <label>Status<select name="status"><option value="draft">Spara som utkast</option><option value="published">Publicera direkt</option></select></label>
-          <div class="portal-form-actions portal-wide"><span id="portal-news-feedback" role="status"></span><button class="button button-dark" type="submit">Spara nyhet <span><i data-lucide="arrow-right"></i></span></button></div>
-        </form>
-        <div id="portal-news" class="portal-list"><p>Hämtar nyheter …</p></div>
       </section>
       <section id="password-reset-panel" class="password-reset-panel" hidden>
         <h2>Välj ett nytt lösenord</h2><p class="account-lead">Av säkerhetsskäl behöver du byta ditt tillfälliga lösenord innan du kan fortsätta.</p>
@@ -99,7 +63,7 @@
   <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><span>En förening i Nyköping</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
   <script src="auth-client.js?v=20261216-auth1"></script>
-  <script src="konto.js?v=20261220-birthdaygreetings1"></script>
+  <script src="konto.js?v=20261220-personkort3"></script>
   <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
 <script id="lucide-dom-ready">document.addEventListener("DOMContentLoaded",function(){window.lucide?.createIcons?.();});</script>
 </body>
