@@ -398,3 +398,17 @@
 .boardroom-calendar-modal-date{color:#55715c;font-size:13px;font-weight:700}
 .boardroom-calendar-dialog p:not(.eyebrow){color:#647268;font-size:13px;line-height:1.6;white-space:pre-wrap}
 .boardroom-calendar-dialog .boardroom-row-actions{margin-top:16px}
+
+
+/* Styrelserummets interna kontaktregister */
+.boardroom-roster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.boardroom-roster-card{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid #e6ebe4;border-radius:11px;background:#fff}
+.boardroom-roster-avatar{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:50%;background:#eef3ec;color:#4b6a51}
+.boardroom-roster-copy{min-width:0;display:grid;gap:4px}
+.boardroom-roster-copy>strong{color:#2c4233;font-size:13px}
+.boardroom-roster-copy>span{color:#55715c;font-size:11px;font-weight:700}
+.boardroom-roster-contact{display:grid;gap:5px;margin-top:5px}
+.boardroom-roster-contact a{display:flex;align-items:center;gap:6px;color:#68776c;text-decoration:none;font-size:11px;overflow-wrap:anywhere}
+.boardroom-roster-contact a svg{width:13px;height:13px;flex:0 0 13px}
+.boardroom-roster-contact small{color:#849087;font-size:10px}
+@media(max-width:650px){.boardroom-roster-grid{grid-template-columns:1fr}}
