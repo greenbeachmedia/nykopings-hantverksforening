@@ -304,7 +304,9 @@ logout.addEventListener("click",async()=>{
 if(new URLSearchParams(window.location.search).get("reset")==="1")resetPanel.hidden=false;
 resetForm.addEventListener("submit",async event=>{
   event.preventDefault();const password=document.querySelector("#new-password").value;
+  const confirmation=document.querySelector("#new-password-confirm").value;
   if(password.length<10)return message("Lösenordet behöver vara minst 10 tecken.",true);
+  if(password!==confirmation)return message("Lösenorden stämmer inte överens.",true);
   const {error}=await client.auth.updateUser({password});
   if(error)return message("Lösenordet kunde inte uppdateras. Öppna återställningslänken igen och försök på nytt.",true);
   const completed=await client.functions.invoke("admin-users",{body:{action:"complete_first_login"}});
