@@ -42,7 +42,10 @@ async function loadBoardroom(){
 async function loadTasks(){
   const {data,error}=await client.from("work_tasks").select("*").order("status").order("due_date",{ascending:true,nullsFirst:false}).order("created_at",{ascending:false});
   if(error){$("#board-task-list").innerHTML='<p class="portal-empty">Uppgifterna kunde inte hämtas.</p>';return;}
-  tasks=data||[];
+  tasks=(data||[]).sort((a,b)=>{
+    if(a.status!==b.status)return a.status==="open"?-1:1;
+    return String(a.due_date||"9999-12-31").localeCompare(String(b.due_date||"9999-12-31"));
+  });
   const open=tasks.filter(x=>x.status==="open");
   $("#board-stat-open").textContent=String(open.length);
   $("#board-task-list").innerHTML=tasks.length?tasks.map(x=>{
@@ -123,7 +126,8 @@ function openCalendarItem(source,id){
   const end=isEvent?new Date(item.ends_at||item.starts_at):new Date((item.end_date||item.start_date)+"T12:00:00");
   $("#board-calendar-modal-kind").textContent=isEvent?"FÖRENINGSEVENEMANG":"STYRELSEAKTIVITET";
   $("#board-calendar-modal-title").textContent=item.title||"";
-  $("#board-calendar-modal-date").textContent=start.toLocaleDateString("sv-SE",{day:"numeric",month:"long",year:"numeric"})+(end.toDateString()!==start.toDateString()?" – "+end.toLocaleDateString("sv-SE",{day:"numeric",month:"long",year:"numeric"}):"")+(item.start_time?" · "+String(item.start_time).slice(0,5):"");
+  const eventTime=isEvent?start.toLocaleTimeString("sv-SE",{hour:"2-digit",minute:"2-digit"}):String(item.start_time||"").slice(0,5);
+  $("#board-calendar-modal-date").textContent=start.toLocaleDateString("sv-SE",{day:"numeric",month:"long",year:"numeric"})+(end.toDateString()!==start.toDateString()?" – "+end.toLocaleDateString("sv-SE",{day:"numeric",month:"long",year:"numeric"}):"")+(eventTime?" · "+eventTime:"");
   $("#board-calendar-modal-location").textContent=item.location||"";
   $("#board-calendar-modal-description").textContent=item.description||item.summary||"";
   $("#board-calendar-modal-edit").hidden=isEvent;
@@ -204,9 +208,10 @@ $("#board-document-form").addEventListener("submit",async event=>{
 });
 async function downloadDocument(id){
   const doc=documents.find(x=>x.id===id);if(!doc)return;
+  const popup=window.open("about:blank","_blank");
   const {data,error}=await client.storage.from("board-documents").createSignedUrl(doc.storage_path,300);
-  if(error){setFeedback("board-document-feedback","Dokumentet kunde inte öppnas.",true);return;}
-  window.open(data.signedUrl,"_blank","noopener");
+  if(error){popup?.close();setFeedback("board-document-feedback","Dokumentet kunde inte öppnas.",true);return;}
+  if(popup)popup.location.href=data.signedUrl;else window.location.href=data.signedUrl;
 }
 async function deleteDocument(id){
   const doc=documents.find(x=>x.id===id);if(!doc||(!isMaster&&doc.uploaded_by!==boardUser.id))return;
