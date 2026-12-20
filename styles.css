@@ -560,3 +560,15 @@
 .account-contact-link:hover{border-color:#b9c9b8;background:#f5f8f3}
 .account-contact-note{margin:9px 0 0;color:#89928b;font-size:10px;line-height:1.5}
 @media(max-width:600px){.account-contact-links{grid-template-columns:1fr}.account-role-guide-row{align-items:flex-start}}
+
+/* Mina sidor – kontaktformulär */
+.portal-contact-form{display:grid;gap:11px;margin-top:12px}
+.portal-contact-form label{display:grid;gap:5px;color:#526357;font-size:11px;font-weight:650}
+.portal-contact-form input,.portal-contact-form select,.portal-contact-form textarea{width:100%;box-sizing:border-box;padding:10px 11px;border:1px solid #dfe5dc;border-radius:4px;background:#fff;color:var(--forest);font:inherit;font-size:12px}
+.portal-contact-form input[readonly]{background:#f7f9f5;color:#68756b}
+.portal-contact-form textarea{min-height:110px;resize:vertical;line-height:1.55}
+.portal-contact-identity{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px;border:1px solid #e6ebe3;border-radius:4px;background:#fafbf8}
+.portal-contact-identity .account-guide-title{grid-column:1/-1;margin:0}
+.portal-contact-identity label:last-child{grid-column:1/-1}
+.portal-contact-form .portal-form-actions{margin-top:2px}
+@media(max-width:600px){.portal-contact-identity{grid-template-columns:1fr}.portal-contact-identity label:last-child{grid-column:auto}}
