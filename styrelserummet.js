@@ -1,5 +1,5 @@
 const client=window.nhfSupabase;
-let boardUser=null,isMaster=false,isAssociationAdmin=false,boardMembers=[],yearItems=[],associationEvents=[],tasks=[],documents=[],notices=[],boardChannel=null;
+let boardUser=null,isMaster=false,isAssociationAdmin=false,boardMembers=[],boardRoster=[],yearItems=[],associationEvents=[],tasks=[],documents=[],notices=[],boardChannel=null;
 let calendarYear=new Date().getFullYear(),calendarMonth=new Date().getMonth(),activeCalendarItem=null;
 const $=selector=>document.querySelector(selector);
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
@@ -34,13 +34,37 @@ async function bootBoardroom(){
     .subscribe();
 }
 async function loadBoardroom(){
-  const [members]=await Promise.all([client.from("board_access").select("user_id,display_name").eq("is_active",true)]);
+  const today=new Date().toISOString().slice(0,10);
+  const [members,peopleResult,assignmentsResult]=await Promise.all([
+    client.from("board_access").select("user_id,display_name").eq("is_active",true),
+    client.from("tenants").select("id,full_name,email,phone"),
+    client.from("board_assignments").select("tenant_id,position_title,start_date,end_date").lte("start_date",today)
+  ]);
   boardMembers=members.data||[];
+  const peopleById=new Map((peopleResult.data||[]).map(person=>[person.id,person]));
+  const unique=new Map();
+  (assignmentsResult.data||[]).filter(row=>!row.end_date||row.end_date>=today).forEach(row=>{
+    const person=peopleById.get(row.tenant_id);if(!person)return;
+    const item=unique.get(person.id)||{person,roles:[]};
+    if(row.position_title&&!item.roles.includes(row.position_title))item.roles.push(row.position_title);
+    unique.set(person.id,item);
+  });
+  const order=["Ordförande","Vice ordförande","Kassör","Sekreterare","Ledamot"];
+  boardRoster=[...unique.values()].sort((a,b)=>{
+    const rank=x=>Math.min(...x.roles.map(role=>{const index=order.indexOf(role);return index<0?order.length:index;}));
+    return rank(a)-rank(b)||String(a.person.full_name||"").localeCompare(String(b.person.full_name||""),"sv");
+  });
+  renderBoardRoster();
   ["#board-task-assignee","#board-calendar-assignee"].forEach(selector=>{
     const select=$(selector);if(!select)return;
     select.innerHTML='<option value="">Inte tilldelad</option><option value="board">Styrelsen · alla med STYRELSE-roll</option>'+boardMembers.map(x=>'<option value="'+escapeHtml(x.user_id)+'">'+escapeHtml(x.display_name||"Styrelsemedlem")+'</option>').join("");
   });
   await Promise.all([loadTasks(),loadCalendar(),loadDocuments(),loadNotices()]);
+}
+function renderBoardRoster(){
+  const host=$("#boardroom-roster-list");if(!host)return;
+  host.innerHTML=boardRoster.length?boardRoster.map(({person,roles})=>'<article class="boardroom-roster-card"><div class="boardroom-roster-avatar"><i data-lucide="user-round"></i></div><div class="boardroom-roster-copy"><strong>'+escapeHtml(person.full_name||"Namnlös person")+'</strong><span>'+escapeHtml(roles.join(" · "))+'</span><div class="boardroom-roster-contact">'+(person.email?'<a href="mailto:'+escapeHtml(person.email)+'"><i data-lucide="mail"></i>'+escapeHtml(person.email)+'</a>':'')+(person.phone?'<a href="tel:'+escapeHtml(person.phone.replace(/[^+\\d]/g,""))+'"><i data-lucide="phone"></i>'+escapeHtml(person.phone)+'</a>':'')+(!person.email&&!person.phone?'<small>Inga kontaktuppgifter registrerade.</small>':'')+'</div></div></article>').join(""):'<p class="portal-empty">Inga aktiva styrelseuppdrag finns registrerade.</p>';
+  refreshIcons();
 }
 async function loadTasks(){
   const {data,error}=await client.from("work_tasks").select("*").order("status").order("due_date",{ascending:true,nullsFirst:false}).order("created_at",{ascending:false});
