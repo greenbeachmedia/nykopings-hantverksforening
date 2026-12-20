@@ -22,23 +22,23 @@
     <section class="account-card">
       <p class="eyebrow">MEDLEMSPORTAL</p>
       <h1>Välkommen tillbaka.</h1>
-      <p class="account-lead">Logga in med samma e-postadress och lösenord som du använder i HYRESADMIN.</p>
+      <p class="account-lead">Logga in med ditt personliga användarnamn och lösenord.</p>
       <form id="login-form" class="account-form">
-        <label for="login-email">E-postadress</label>
-        <input id="login-email" type="email" autocomplete="username" required placeholder="namn@exempel.se">
+        <label for="login-username">Användarnamn eller e-postadress</label>
+        <input id="login-username" type="text" autocomplete="username" required placeholder="toej0001">
         <label for="login-password">Lösenord</label>
         <input id="login-password" type="password" autocomplete="current-password" required placeholder="Ditt lösenord">
         <button id="login-submit" class="button button-dark" type="submit">Logga in <span class="icon-inline"><i data-lucide="arrow-right"></i></span></button>
         <p id="login-feedback" class="account-feedback" role="status" aria-live="polite"></p>
       </form>
       <button id="forgot-password" class="account-text-button" type="button">Glömt lösenordet?</button>
-      <p class="account-footnote">Har du inget konto ännu? Kontakta föreningen. Konton delas ut av föreningen och kan inte skapas fritt här.</p>
+      <p class="account-footnote">Har du inget konto ännu? Kontakta föreningen. Inloggningsuppgifter delas ut av föreningen. Kontakta oss om du behöver hjälp.</p>
     </section>
   </main>
   <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><span>En förening i Nyköping</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
   <script src="auth-client.js?v=20261216-auth1"></script>
-  <script src="login.js?v=20261216-auth1"></script>
+  <script src="login.js?v=20261220-username1"></script>
   <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
 <script id="lucide-dom-ready">document.addEventListener("DOMContentLoaded",function(){window.lucide?.createIcons?.();});</script>
 </body>
