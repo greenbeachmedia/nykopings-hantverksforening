@@ -426,6 +426,50 @@
 @media(max-width:800px){.main-nav .nav-login-trigger,.main-nav .portal-user-menu{width:100%;margin-top:10px}.main-nav .nav-login-trigger{min-height:44px}.main-nav .portal-user-trigger{justify-content:center;width:100%;min-height:44px}.portal-user-dropdown{left:0;right:0;top:calc(100% + 5px)}.portal-login-modal{padding:12px}.portal-login-dialog{padding:28px 22px}}
 
 
+/* Mina sidor – kompakt informationsvy */
+.account-main{display:block;padding:28px 18px 42px}
+.account-dashboard{width:min(100%,760px);margin:0 auto}
+.account-welcome{padding:0 2px 12px;margin:0 0 8px;background:transparent;border:0;border-bottom:1px solid #e1e6df;border-radius:0;box-shadow:none}
+.account-welcome h1{font:650 25px/1.15 var(--sans);margin:3px 0 5px}
+.account-welcome .account-lead{font-size:11px;margin:0 0 9px;line-height:1.45}
+.account-status-panel{padding:0;border:0;background:transparent}
+.account-panel-label{display:none}
+.account-roles{gap:5px;margin-top:5px}
+.account-role{min-height:21px;padding:3px 7px;font-size:9px}
+.account-status{font-size:10px;margin:5px 0 0}
+.account-dashboard>.portal-panel,.account-dashboard>section.portal-panel{margin-top:9px;padding:13px 15px;border:1px solid #e4e9e2;border-radius:9px;box-shadow:none}
+.account-dashboard .portal-panel-heading{margin-bottom:9px}
+.account-dashboard .portal-panel-heading h2{font:650 15px/1.25 var(--sans);margin:2px 0}
+.account-dashboard .portal-panel-heading .eyebrow{font-size:8px;letter-spacing:.1em;margin:0}
+.account-dashboard .portal-panel-heading p:not(.eyebrow){display:none}
+.account-dashboard .portal-form{gap:9px}
+.account-dashboard .portal-form label{gap:4px;font-size:10px}
+.account-dashboard .portal-form input:not([type=checkbox]),.account-dashboard .portal-form select,.account-dashboard .portal-form textarea{min-height:36px;padding:8px 10px;font-size:11px}
+.account-dashboard .portal-list{gap:7px}
+.account-dashboard .portal-housing-card{padding:0;border:0;border-radius:0;background:transparent;margin:0}
+.account-dashboard .portal-housing-address{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.account-dashboard .portal-housing-address>strong{font-size:13px}
+.account-dashboard .portal-housing-address>span{font-size:10px;color:#718077}
+.account-dashboard .portal-housing-meta{gap:6px 14px;margin:7px 0;font-size:10px}
+.account-dashboard .portal-housing-detail{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:5px;font-size:10px}
+.account-dashboard .portal-housing-detail>span{color:#7a867d}
+.account-dashboard .portal-housing-detail>strong{font-weight:600;color:#40584a}
+.account-dashboard .portal-status-line{padding:8px 10px;font-size:11px}
+.account-dashboard .portal-status-line+.portal-status-line{margin-top:5px}
+.account-dashboard .portal-notification,.account-dashboard .portal-task,.account-dashboard .portal-application,.account-dashboard .portal-news-item{padding:9px}
+.account-dashboard .portal-form-actions{gap:8px}
+.account-dashboard .portal-form-actions .button{width:auto;min-height:35px;padding:8px 12px;font-size:10px}
+.account-actions{margin-top:14px;padding:0 2px}
+@media(max-width:600px){
+ .account-main{padding:18px 11px 30px}
+ .account-welcome{padding:0 2px 10px}
+ .account-welcome h1{font-size:22px}
+ .account-dashboard>.portal-panel,.account-dashboard>section.portal-panel{padding:11px 12px}
+ .account-dashboard .portal-form{grid-template-columns:1fr}
+ .account-dashboard .portal-wide{grid-column:auto}
+ .account-dashboard .portal-form-actions{grid-column:auto}
+}
+
 /* Mina sidor – HYRESADMIN-inspirerad kortdesign */
 .account-main{display:block;padding:48px 20px 72px}
 .account-dashboard{width:min(100%,1040px);margin:0 auto;padding:0;background:transparent;border:0;box-shadow:none}
