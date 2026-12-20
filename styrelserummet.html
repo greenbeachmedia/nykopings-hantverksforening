@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Styrelserummet – Nyköpings Fabriks- och Hantverksförening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261220-boardroom1">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body class="account-page boardroom-portal-page">
+  <div class="topline"><div class="container topline-inner"><span>NYKÖPING · SÖDERMANLAND</span><span>Internt arbetsrum</span></div></div>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/fabriklogo_black.png" alt="" aria-hidden="true"><span class="brand-name">Nyköpings Fabriks-<br>&amp; Hantverksförening</span></a>
+    <nav class="main-nav account-nav"><a href="konto.html">Mina sidor</a><a href="index.html">Föreningens webbplats</a></nav>
+  </div></header>
+  <main class="account-main boardroom-main">
+    <div class="boardroom-portal-head">
+      <div><p class="eyebrow">INTERNT ARBETSRUM · STYRELSEN</p><h1>Styrelserummet.</h1><p>Styrelsens gemensamma arbetsyta för uppgifter, kalender, dokument och intern information.</p></div>
+      <div class="boardroom-portal-user"><span id="boardroom-user">Kontrollerar behörighet …</span><button id="boardroom-logout" class="account-text-button" type="button">Logga ut</button></div>
+    </div>
+    <nav class="boardroom-portal-nav" aria-label="Styrelserummets delar">
+      <a href="#boardroom-overview">Översikt</a><a href="#boardroom-tasks">Uppgifter</a><a href="#boardroom-calendar">Kalender</a><a href="#boardroom-documents">Dokument</a><a href="#boardroom-notices">Information</a>
+    </nav>
+    <section id="boardroom-overview" class="boardroom-portal-stats">
+      <article><span>Öppna uppgifter</span><strong id="board-stat-open">—</strong></article>
+      <article><span>Kommande aktiviteter</span><strong id="board-stat-calendar">—</strong></article>
+      <article><span>Dokument i arkivet</span><strong id="board-stat-documents">—</strong></article>
+    </section>
+    <section id="boardroom-tasks" class="portal-panel">
+      <div class="portal-panel-heading"><div><p class="eyebrow">ATT FÖLJA UPP</p><h2>Styrelsens uppgifter</h2><p>Fördela ansvar och följ upp vad som återstår.</p></div></div>
+      <form id="board-task-form" class="portal-form boardroom-portal-form">
+        <label>Uppgift<input name="title" maxlength="180" required placeholder="Vad behöver göras?"></label>
+        <label>Ansvarig<select name="assigned_to" id="board-task-assignee"><option value="">Inte tilldelad</option><option value="board">Styrelsen · alla med STYRELSE-roll</option></select></label>
+        <label>Klart senast<input name="due_date" type="date"></label>
+        <label>Beskrivning<textarea name="description" rows="2" placeholder="Mer information (valfritt)"></textarea></label>
+        <div class="portal-form-actions"><span id="board-task-feedback" role="status"></span><button class="button button-dark" type="submit">Lägg till uppgift</button></div>
+      </form>
+      <div id="board-task-list" class="boardroom-portal-list"><p class="portal-empty">Hämtar uppgifter …</p></div>
+    </section>
+    <section id="boardroom-calendar" class="portal-panel">
+      <div class="portal-panel-heading"><div><p class="eyebrow">ÅRSHJULET</p><h2>Kalender och planering</h2><p>Styrelsens egna aktiviteter och föreningens publicerade evenemang.</p></div><button id="board-calendar-export" class="button button-outline" type="button">Exportera .ics</button></div>
+      <form id="board-calendar-form" class="portal-form boardroom-portal-form">
+        <input type="hidden" name="id">
+        <label>Aktivitet<input name="title" maxlength="180" required placeholder="Ex. Styrelsemöte"></label>
+        <label>Startdatum<input name="start_date" type="date" required></label>
+        <label>Slutdatum<input name="end_date" type="date"></label>
+        <label>Starttid<input name="start_time" type="time"></label>
+        <label>Sluttid<input name="end_time" type="time"></label>
+        <label>Plats<input name="location" maxlength="180" placeholder="Plats (valfritt)"></label>
+        <label>Kategori<select name="category"><option value="styrelse">Styrelse</option><option value="mote">Möte</option><option value="ekonomi">Ekonomi</option><option value="forening">Förening</option><option value="ovrigt">Övrigt</option></select></label>
+        <label>Ansvarig<select name="assigned_to" id="board-calendar-assignee"><option value="">Inte tilldelad</option><option value="board">Styrelsen · alla med STYRELSE-roll</option></select></label>
+        <label class="boardroom-form-wide">Beskrivning<textarea name="description" rows="2" placeholder="Förberedelser eller information"></textarea></label>
+        <div class="portal-form-actions boardroom-form-wide"><span id="board-calendar-feedback" role="status"></span><button id="board-calendar-cancel" class="button button-outline" type="button" hidden>Avbryt redigering</button><button class="button button-dark" type="submit">Spara aktivitet</button></div>
+      </form>
+      <div id="board-calendar-list" class="boardroom-portal-list"><p class="portal-empty">Hämtar kalender …</p></div>
+    </section>
+    <section id="boardroom-documents" class="portal-panel">
+      <div class="portal-panel-heading"><div><p class="eyebrow">GEMENSAMT ARKIV</p><h2>Styrelsens dokument</h2><p>Protokoll, underlag och andra interna dokument.</p></div></div>
+      <form id="board-document-form" class="portal-form boardroom-portal-form">
+        <label>Dokumentets namn<input name="title" maxlength="180" placeholder="Ex. Styrelsemöte december 2026" required></label>
+        <label>Kategori<select name="category"><option value="protokoll">Protokoll</option><option value="underlag">Mötesunderlag</option><option value="ekonomi">Ekonomi</option><option value="avtal">Avtal</option><option value="ovrigt">Övrigt</option></select></label>
+        <label class="boardroom-form-wide">Beskrivning<textarea name="description" rows="2" placeholder="Kort beskrivning (valfritt)"></textarea></label>
+        <label class="boardroom-form-wide">Välj fil<input name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" required></label>
+        <div class="portal-form-actions boardroom-form-wide"><span id="board-document-feedback" role="status"></span><button class="button button-dark" type="submit">Ladda upp dokument</button></div>
+      </form>
+      <div id="board-document-list" class="boardroom-portal-list"><p class="portal-empty">Hämtar dokument …</p></div>
+    </section>
+    <section id="boardroom-notices" class="portal-panel">
+      <div class="portal-panel-heading"><div><p class="eyebrow">INTERN INFORMATION</p><h2>Nytt från styrelsen</h2><p>Meddelanden som är tillgängliga för styrelsen.</p></div></div>
+      <form id="board-notice-form" class="portal-form boardroom-portal-form">
+        <label>Rubrik<input name="title" maxlength="120" required placeholder="Rubrik"></label>
+        <label class="boardroom-form-wide">Meddelande<textarea name="body" rows="3" required placeholder="Skriv ett internt meddelande …"></textarea></label>
+        <div class="portal-form-actions boardroom-form-wide"><span id="board-notice-feedback" role="status"></span><button class="button button-dark" type="submit">Publicera meddelande</button></div>
+      </form>
+      <div id="board-notice-list" class="boardroom-portal-list"><p class="portal-empty">Hämtar information …</p></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><span>Styrelserummet · Internt</span></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+  <script src="auth-client.js?v=20261216-auth1"></script>
+  <script src="styrelserummet.js?v=20261220-boardroom1"></script>
+  <script>document.querySelector("#year").textContent=new Date().getFullYear();document.addEventListener("DOMContentLoaded",()=>window.lucide?.createIcons?.());</script>
+</body>
+</html>
