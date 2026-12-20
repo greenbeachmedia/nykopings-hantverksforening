@@ -78,10 +78,9 @@ async function loadAccount() {
     document.querySelector(".account-actions").hidden=true;
     return;
   }
-  const [rolesRes,masterRes,boardRes,portalRes]=await Promise.all([
+  const [rolesRes,masterRes,portalRes]=await Promise.all([
     client.from("association_user_roles").select("role,is_active").eq("user_id",accountUser.id).eq("is_active",true),
     client.from("user_roles").select("role,is_active").eq("user_id",accountUser.id).eq("is_active",true).maybeSingle(),
-    client.from("board_access").select("is_active").eq("user_id",accountUser.id).maybeSingle(),
     client.functions.invoke("admin-users",{body:{action:"portal_data"}})
   ]);
   if(rolesRes.error){status.textContent="Kontot är inloggat, men föreningsuppgifterna kunde inte hämtas just nu.";return;}
@@ -115,7 +114,7 @@ async function loadAccount() {
   const isMaster=masterRes.data?.role==="master";
   isAssociationAdmin=isMaster||roleHas("association_admin");
   isNewsEditor=isAssociationAdmin||roleHas("news_editor");
-  canManageTasks=isAssociationAdmin||roleHas("board")||Boolean(boardRes.data?.is_active);
+  canManageTasks=isAssociationAdmin||roleHas("board");
   const boardroomLink=document.querySelector("#portal-boardroom-link");
   if(boardroomLink)boardroomLink.hidden=!canManageTasks;
   roleList.replaceChildren();
