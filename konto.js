@@ -69,6 +69,7 @@ async function loadAccount() {
   const {data:{session},error:sessionError}=await client.auth.getSession();
   if(sessionError||!session){window.location.replace("login.html");return;}
   accountUser=session.user;
+  if(accountUser.app_metadata?.portal_disabled===true){await client.auth.signOut();window.location.replace("login.html");return;}
   if(accountUser.app_metadata?.must_change_password===true){
     resetPanel.hidden=false;
     resetPanel.querySelector("h2").textContent="Byt ditt tillfälliga lösenord";
