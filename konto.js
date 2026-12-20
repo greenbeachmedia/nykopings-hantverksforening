@@ -77,101 +77,51 @@ function renderPortalData(data) {
   if (!data) return;
   const housingPanel=document.querySelector("#portal-housing-panel");
   const membershipPanel=document.querySelector("#portal-membership-panel");
-  const parkingPanel=document.querySelector("#portal-parking-panel");
   const housingHost=document.querySelector("#portal-housing");
   const membershipHost=document.querySelector("#portal-membership");
-  const parkingHost=document.querySelector("#portal-parking");
-  housingPanel.hidden=false;
-  membershipPanel.hidden=false;
-  parkingPanel.hidden=false;
-  const housing=data.housing||[];
-  const parking=data.parking||[];
+  const housing=data.housing||[], parking=data.parking||[];
+  housingPanel.hidden=!housing.length;
+  membershipPanel.hidden=!data.roles?.member;
+  const money=value=>Number(value||0).toLocaleString("sv-SE",{maximumFractionDigits:0})+" kr";
   housingHost.innerHTML=housing.length?housing.map(item=>{
-    const address=item.street_address||"Adress saknas";
     const rooms=Number(item.rooms)===1?"1 rum med kokvrå":(item.rooms?String(item.rooms).replace(".",",")+" rum och kök":"Rum ej angivet");
     const storage=(item.storage||[]).map(s=>escapeHtml((s.storage_type||"Förråd")+" "+(s.storage_number||""))).join(", ");
     const residents=(item.co_residents||[]).map(escapeHtml).join(", ");
-    const apartmentParking=(item.parking||parking.filter(p=>p.apartment_id===item.apartment_id)).map(p=>'<span>'+escapeHtml(({parking:"Parkering",garage:"Garage",carport:"Carport"})[p.space_type]||"Parkering")+' '+escapeHtml(p.parking_number)+(p.assigned_to?' · '+escapeHtml(p.assigned_to):'')+' · '+Number(p.monthly_fee||0).toLocaleString("sv-SE")+' kr/mån</span>').join("");
-    const rent=Number(item.ordinary_rent||0),discount=Number(item.discount_amount||0),parkingFee=Number(item.parking_fee||0),total=Number(item.total_monthly||Math.max(0,rent-discount+parkingFee));
-    const money=value=>Number(value||0).toLocaleString("sv-SE",{maximumFractionDigits:0})+" kr";
-    return '<article class="portal-housing-card"><div class="portal-housing-address"><strong>'+escapeHtml(address)+'</strong><span>'+escapeHtml([item.postal_code,item.city].filter(Boolean).join(" "))+'</span></div><div class="portal-housing-meta">'+(item.area_sqm?'<span class="portal-housing-badge">'+escapeHtml(String(item.area_sqm).replace(".",","))+' m²</span>':'')+'<span class="portal-housing-badge">'+escapeHtml(rooms)+'</span><span class="portal-housing-movein">Inflyttad '+(item.move_in_date?new Date(item.move_in_date+"T12:00:00").toLocaleDateString("sv-SE"):"—")+'</span></div>'+(residents?'<div class="portal-housing-detail"><span>Bor tillsammans med</span><strong>'+residents+'</strong></div>':'')+'<div class="portal-housing-rent"><div><span>Grundhyra</span><strong>'+money(rent)+'</strong></div>'+(discount?'<div><span>Hyresrabatt</span><strong>− '+money(discount)+'</strong></div>':'')+(apartmentParking?'<div><span>Parkering</span><strong>'+money(parkingFee)+'</strong></div>':'')+'<div class="portal-housing-total"><span>Totalt per månad</span><strong>'+money(total)+'</strong></div></div>'+(apartmentParking?'<div class="portal-housing-detail"><span>Parkering</span><strong>'+apartmentParking+'</strong></div>':'')+(storage?'<div class="portal-housing-detail"><span>Förråd</span><strong>'+storage+'</strong></div>':'')+'</article>';
+    const assignedParking=Array.isArray(item.parking)?item.parking:parking.filter(p=>p.apartment_id===item.apartment_id);
+    const parkingFee=assignedParking.reduce((sum,p)=>sum+Number(p.monthly_fee||0),0);
+    const rent=Number(item.ordinary_rent||0),discount=Number(item.discount_amount||0),total=Math.max(0,rent-discount+parkingFee);
+    const parkingRows=assignedParking.map(p=>"<div><span>"+escapeHtml(({parking:"Parkering",garage:"Garage",carport:"Carport"})[p.space_type]||"Parkering")+" "+escapeHtml(p.parking_number||"")+(p.assigned_to?" · "+escapeHtml(p.assigned_to):"")+"</span><strong>"+money(p.monthly_fee)+"</strong></div>").join("");
+    return '<article class="portal-housing-card"><div class="portal-housing-address"><strong>'+escapeHtml(item.street_address||"Adress saknas")+'</strong><span>'+escapeHtml([item.postal_code,item.city].filter(Boolean).join(" "))+'</span></div><div class="portal-housing-meta">'+(item.area_sqm?'<span class="portal-housing-badge">'+escapeHtml(String(item.area_sqm).replace(".",","))+' m²</span>':"")+'<span class="portal-housing-badge">'+escapeHtml(rooms)+'</span><span class="portal-housing-movein">Inflyttad '+(item.move_in_date?new Date(item.move_in_date+"T12:00:00").toLocaleDateString("sv-SE"):"—")+'</span></div>'+(residents?'<div class="portal-housing-detail"><span>Bor tillsammans med</span><strong>'+residents+'</strong></div>':"")+'<div class="portal-housing-rent"><div><span>Grundhyra</span><strong>'+money(rent)+'</strong></div>'+(discount?'<div><span>Hyresrabatt</span><strong>− '+money(discount)+'</strong></div>':"")+parkingRows+'<div class="portal-housing-total"><span>Totalt per månad</span><strong>'+money(total)+'</strong></div></div>'+(storage?'<div class="portal-housing-detail"><span>Förråd</span><strong>'+storage+'</strong></div>':"")+'</article>';
   }).join(""):'<p class="portal-empty">Inget aktivt boende finns registrerat på ditt personkort.</p>';
   const roles=data.roles||{};
-  membershipHost.innerHTML=roles.member
-    ?'<div class="portal-status-line"><span class="portal-status-dot is-active"></span><strong>Du är medlem i föreningen.</strong></div>'
-    :'<div class="portal-status-line"><span class="portal-status-dot"></span><strong>Du är inte registrerad som medlem.</strong></div>';
-  if(roles.board)membershipHost.innerHTML+='<p>Du har även ett aktivt styrelseuppdrag'+((roles.board_positions||[]).length?': '+escapeHtml(roles.board_positions.join(", ")):"")+'.</p>';
-  parkingPanel.hidden=true;
-  parkingHost.replaceChildren();
+  membershipHost.innerHTML=roles.member?'<div class="portal-status-line"><span class="portal-status-dot is-active"></span><strong>Aktivt medlemskap</strong></div>'+(roles.member_since?'<div class="portal-housing-detail"><span>Medlem sedan</span><strong>'+new Date(roles.member_since+"T12:00:00").toLocaleDateString("sv-SE")+'</strong></div>':"")+(roles.board?'<div class="portal-housing-detail"><span>Styrelseuppdrag</span><strong>'+escapeHtml((roles.board_positions||[]).join(", ")||"Aktivt")+'</strong></div>':""):"";
   refreshPortalLucide();
 }
-
 async function loadAccount() {
   const {data:{session},error:sessionError}=await client.auth.getSession();
   if(sessionError||!session){window.location.replace("login.html");return;}
   accountUser=session.user;
   if(accountUser.app_metadata?.portal_disabled===true){await client.auth.signOut();window.location.replace("login.html");return;}
   if(accountUser.app_metadata?.must_change_password===true){
-    resetPanel.hidden=false;
-    resetPanel.querySelector("h2").textContent="Byt ditt tillfälliga lösenord";
+    resetPanel.hidden=false;resetPanel.querySelector("h2").textContent="Byt ditt tillfälliga lösenord";
     const dashboard=document.querySelector(".account-dashboard");
     Array.from(dashboard.children).forEach(node=>{if(node!==resetPanel)node.hidden=true;});
-    document.querySelector(".account-actions").hidden=true;
-    return;
+    document.querySelector(".account-actions").hidden=true;return;
   }
-  const [rolesRes,masterRes,portalRes]=await Promise.all([
-    client.from("association_user_roles").select("role,is_active").eq("user_id",accountUser.id).eq("is_active",true),
-    client.from("user_roles").select("role,is_active").eq("user_id",accountUser.id).eq("is_active",true).maybeSingle(),
-    client.functions.invoke("admin-users",{body:{action:"portal_data"}})
-  ]);
-  if(rolesRes.error){status.textContent="Kontot är inloggat, men föreningsuppgifterna kunde inte hämtas just nu.";return;}
-  portalData=portalRes.error?null:portalRes.data;
-  if(portalData?.roles){
-    accountRoles=(rolesRes.data||[]).filter(item=>!["tenant","member","board"].includes(item.role));
-  }else{
-    const refreshedRoles=await client.from("association_user_roles").select("role,is_active").eq("user_id",accountUser.id).eq("is_active",true);
-    accountRoles=refreshedRoles.data||rolesRes.data||[];
-  }
-  if(portalData?.profile){
-    document.querySelector("#profile-name").value=portalData.profile.full_name||"";
-    document.querySelector("#profile-email").value=portalData.profile.email||"";
-    document.querySelector("#profile-phone").value=portalData.profile.phone||"";
-    document.querySelector("#profile-birth-date").value=portalData.profile.birth_date||"";
-    document.querySelector("#profile-birth-date-field").hidden=false;
-    const fullName=portalData.profile.full_name||accountUser.user_metadata?.display_name||""; if(greeting)greeting.textContent=greetingFor(fullName,portalData.profile.birth_date); renderBirthSummary(portalData.profile.birth_date);
-    renderPortalData(portalData);
-  }else{
-    document.querySelector("#profile-name").value=accountUser.user_metadata?.display_name||"";
-    document.querySelector("#profile-email").value="";
-    document.querySelector("#profile-phone").value=accountUser.user_metadata?.phone||"";
-    const fullName=accountUser.user_metadata?.display_name||""; if(greeting)greeting.textContent=greetingFor(fullName,null);
-    document.querySelector("#portal-housing-panel").hidden=true;
-    document.querySelector("#portal-membership-panel").hidden=true;
-    document.querySelector("#portal-parking-panel").hidden=true;
-  }
-  if(portalData?.roles){
-    ["tenant","member","board"].forEach(role=>{
-      if(portalData.roles[role])accountRoles.push({role,is_active:true});
-    });
-  }
-  const isMaster=masterRes.data?.role==="master";
-  isAssociationAdmin=isMaster||roleHas("association_admin");
-  isNewsEditor=isAssociationAdmin||roleHas("news_editor");
-  canManageTasks=isAssociationAdmin||roleHas("board");
-  const boardroomLink=document.querySelector("#portal-boardroom-link");
-  if(boardroomLink)boardroomLink.hidden=!canManageTasks;
-  roleList.replaceChildren();
-  if(isMaster){const item=document.createElement("span");item.className="account-role";item.textContent="Systemadministratör";roleList.append(item);}
-  accountRoles.forEach(({role})=>{if(isMaster&&role==="association_admin")return;const item=document.createElement("span");item.className="account-role";item.textContent=roleLabel(role);roleList.append(item);});
-  status.textContent=accountRoles.length||isMaster?"":"Ditt konto är aktivt, men ännu inte kopplat till en medlems- eller hyresgästroll. Kontakta föreningen så hjälper vi dig."; status.hidden=Boolean(accountRoles.length||isMaster);
-  document.querySelector("#portal-tasks-panel").hidden=!canManageTasks;
-  document.querySelector("#portal-applications-panel").hidden=!isAssociationAdmin;
-  document.querySelector("#portal-news-form").hidden=!isNewsEditor;
-  if(isNewsEditor){document.querySelector("#portal-news-heading").textContent="Hantera nyheter";document.querySelector("#portal-news-description").textContent="Skapa nyheter och följ publiceringsstatus direkt här.";}
-  await Promise.all([loadNotifications(),loadNews(),canManageTasks?loadTasks():Promise.resolve(),isAssociationAdmin?loadApplications():Promise.resolve()]);
-  subscribePortalRealtime();
+  const {data,error}=await client.functions.invoke("admin-users",{body:{action:"portal_data"}});
+  if(error||data?.error){status.textContent=data?.error||"Dina föreningsuppgifter kunde inte hämtas just nu.";return;}
+  portalData=data;
+  if(!data.profile){status.textContent="Ditt konto är inte kopplat till ett personkort. Kontakta föreningen.";return;}
+  document.querySelector("#profile-name").value=data.profile.full_name||"";
+  document.querySelector("#profile-email").value=data.profile.email||"";
+  document.querySelector("#profile-phone").value=data.profile.phone||"";
+  document.querySelector("#profile-birth-date").value=data.profile.birth_date||"";
+  document.querySelector("#profile-birth-date-field").hidden=false;
+  if(greeting)greeting.textContent=greetingFor(data.profile.full_name||accountUser.user_metadata?.display_name||"",data.profile.birth_date);
+  renderBirthSummary(data.profile.birth_date);renderPortalData(data);
+  document.querySelector(".account-status-panel")?.setAttribute("hidden","");
+  status.hidden=true;
 }
-
 async function loadNotifications() {
   const host=document.querySelector("#portal-notifications");
   const count=document.querySelector("#portal-notification-count");
