@@ -140,6 +140,17 @@ async function loadAccount() {
   document.querySelector("#contact-email").value=data.profile.email||accountUser.email||"";
   const contactAddress=(data.housing||[]).map(home=>[home.street_address,home.apartment_number?"lgh "+home.apartment_number:"",home.postal_code,home.city].filter(Boolean).join(" ")).join("; ");
   document.querySelector("#contact-address").value=contactAddress||"Ingen aktiv bostadsadress registrerad";
+  const boardHost=document.querySelector("#portal-board-contacts");
+  const boardContacts=Array.isArray(data.board_contacts)?data.board_contacts:[];
+  if(boardHost){
+    boardHost.innerHTML=boardContacts.length?boardContacts.map(person=>{
+      const positions=(person.positions||[]).map(escapeHtml).join(" · ");
+      const email=person.email?'<a href="mailto:'+escapeHtml(person.email)+'">'+escapeHtml(person.email)+'</a>':"";
+      const phone=person.phone?'<a href="tel:'+escapeHtml(String(person.phone).replace(/[^+\\d]/g,""))+'">'+escapeHtml(person.phone)+'</a>':"";
+      return '<article class="portal-board-contact"><div><strong>'+escapeHtml(person.name||"")+'</strong><span>'+positions+'</span></div><div class="portal-board-contact-links">'+email+phone+'</div></article>';
+    }).join(""):'<p class="portal-empty">Styrelsens kontaktuppgifter kunde inte hämtas just nu.</p>';
+  }
+
   const contactStatus=await client.functions.invoke("admin-users",{body:{action:"portal_contact_status"}});
   const contactButton=document.querySelector("#portal-contact-form button[type=submit]");
   const contactNote=document.querySelector("#contact-setup-note");
