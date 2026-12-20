@@ -132,6 +132,8 @@ async function loadAccount() {
   const {data,error}=await client.functions.invoke("admin-users",{body:{action:"portal_data"}});
   if(error||data?.error){status.textContent=data?.error||"Dina föreningsuppgifter kunde inte hämtas just nu.";return;}
   portalData=data;
+  const usernameNode=document.querySelector("#account-login-username");
+  if(usernameNode)usernameNode.textContent=accountUser.app_metadata?.login_username||"Inget användarnamn tilldelat";
   if(!data.profile){status.textContent="Ditt konto är inte kopplat till ett personkort. Kontakta föreningen.";return;}
   document.querySelector("#profile-name").value=data.profile.full_name||"";
   document.querySelector("#profile-email").value=data.profile.email||"";
@@ -359,6 +361,17 @@ logout.addEventListener("click",async()=>{
   window.location.replace("login.html");
 });
 if(new URLSearchParams(window.location.search).get("reset")==="1")resetPanel.hidden=false;
+document.querySelector("#account-password-form")?.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const form=event.currentTarget,button=form.querySelector("button[type=submit]"),password=document.querySelector("#account-new-password").value,confirmation=document.querySelector("#account-new-password-confirm").value,feedback=document.querySelector("#account-password-feedback");
+  if(password.length<10){feedback.textContent="Lösenordet behöver vara minst 10 tecken.";feedback.classList.add("is-error");return;}
+  if(password!==confirmation){feedback.textContent="Lösenorden stämmer inte överens.";feedback.classList.add("is-error");return;}
+  button.disabled=true;feedback.classList.remove("is-error");feedback.textContent="Uppdaterar lösenord…";
+  const {error}=await client.auth.updateUser({password});
+  button.disabled=false;
+  if(error){feedback.textContent="Lösenordet kunde inte uppdateras. Försök igen.";feedback.classList.add("is-error");return;}
+  form.reset();feedback.textContent="Ditt lösenord har uppdaterats.";
+});
 resetForm.addEventListener("submit",async event=>{
   event.preventDefault();const password=document.querySelector("#new-password").value;
   const confirmation=document.querySelector("#new-password-confirm").value;
