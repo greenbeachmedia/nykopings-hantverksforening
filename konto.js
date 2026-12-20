@@ -69,7 +69,7 @@ async function loadAccount() {
   const {data:{session},error:sessionError}=await client.auth.getSession();
   if(sessionError||!session){window.location.replace("login.html");return;}
   accountUser=session.user;
-  if(accountUser.user_metadata?.must_change_password===true){
+  if(accountUser.app_metadata?.must_change_password===true){
     resetPanel.hidden=false;
     resetPanel.querySelector("h2").textContent="Byt ditt tillfälliga lösenord";
     const dashboard=document.querySelector(".account-dashboard");
@@ -303,9 +303,11 @@ if(new URLSearchParams(window.location.search).get("reset")==="1")resetPanel.hid
 resetForm.addEventListener("submit",async event=>{
   event.preventDefault();const password=document.querySelector("#new-password").value;
   if(password.length<10)return message("Lösenordet behöver vara minst 10 tecken.",true);
-  const {data,error}=await client.auth.updateUser({password,data:{...accountUser?.user_metadata,must_change_password:false}});
+  const {error}=await client.auth.updateUser({password});
   if(error)return message("Lösenordet kunde inte uppdateras. Öppna återställningslänken igen och försök på nytt.",true);
-  accountUser=data.user;message("Ditt lösenord är uppdaterat.");resetForm.reset();window.location.replace("konto.html");
+  const completed=await client.functions.invoke("admin-users",{body:{action:"complete_first_login"}});
+  if(completed.error||completed.data?.error)return message("Lösenordet är ändrat, men kontot kunde inte slutföra första inloggningen. Kontakta föreningen.",true);
+  message("Ditt lösenord är uppdaterat.");resetForm.reset();window.location.replace("konto.html");
 });
 client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||(!session&&event==="INITIAL_SESSION"))window.location.replace("login.html");});
 document.querySelector("#portal-header-bell")?.addEventListener("click",()=>document.querySelector("#portal-notifications")?.scrollIntoView({behavior:"smooth",block:"start"}));
