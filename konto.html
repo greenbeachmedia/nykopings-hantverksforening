@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261220-account-access1">
+  <link rel="stylesheet" href="styles.css?v=20261220-compact-panels2">
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body class="account-page">
@@ -41,12 +41,10 @@
       </section>
       <section class="portal-panel account-contact-panel">
         <div class="portal-panel-heading"><div><p class="eyebrow">KONTAKT</p><h2>Föreningen & styrelsen</h2><p>Hör av dig om du har frågor eller behöver hjälp.</p></div></div>
-        <div class="portal-board-directory">
-          <div class="portal-association-contact"><span class="portal-contact-kicker">FÖRENINGSKONTAKT</span><strong>Nyköpings Fabriks- och Hantverksförening</strong><a href="mailto:nykfabrikhantverksforening@gmail.com">nykfabrikhantverksforening@gmail.com</a></div>
-          <div class="portal-board-heading"><span class="portal-contact-kicker">STYRELSEN</span><span>Aktuella uppdrag och kontaktuppgifter</span></div>
-          <div id="portal-board-contacts" class="portal-board-contacts"><p class="portal-empty">Hämtar styrelsens kontaktuppgifter …</p></div>
-        </div>
-        <form id="portal-contact-form" class="portal-contact-form">
+        <div class="portal-contact-accordions">
+          <details class="portal-contact-toggle">
+            <summary><span><strong>Skicka meddelande</strong><small>Kontakta föreningen eller styrelsen</small></span><i data-lucide="chevron-down"></i></summary>
+            <form id="portal-contact-form" class="portal-contact-form">
           <div class="portal-contact-identity">
             <p class="account-guide-title">Dina uppgifter</p>
             <label>Namn<input id="contact-name" type="text" readonly></label>
@@ -66,18 +64,31 @@
             <span id="contact-feedback" role="status"></span>
             <button class="button button-dark" type="submit">Skicka meddelande <span class="icon-inline"><i data-lucide="send"></i></span></button>
           </div>
-        </form>
-        <p id="contact-setup-note" class="account-contact-note">Kontaktformuläret aktiveras när föreningens Brevo-konto är anslutet.</p>
+            </form>
+            <p id="contact-setup-note" class="account-contact-note">Kontaktformuläret aktiveras när föreningens Brevo-konto är anslutet.</p>
+          </details>
+          <details class="portal-contact-toggle">
+            <summary><span><strong>Styrelsens kontaktuppgifter</strong><small>Se aktuella uppdrag och kontaktvägar</small></span><i data-lucide="chevron-down"></i></summary>
+            <div class="portal-board-directory">
+              <div class="portal-association-contact"><span class="portal-contact-kicker">FÖRENINGSKONTAKT</span><strong>Nyköpings Fabriks- och Hantverksförening</strong><a href="mailto:nykfabrikhantverksforening@gmail.com">nykfabrikhantverksforening@gmail.com</a></div>
+              <div class="portal-board-heading"><span class="portal-contact-kicker">STYRELSEN</span><span>Aktuella uppdrag och kontaktuppgifter</span></div>
+              <div id="portal-board-contacts" class="portal-board-contacts"><p class="portal-empty">Hämtar styrelsens kontaktuppgifter …</p></div>
+            </div>
+          </details>
+        </div>
       </section>
       <form id="portal-task-form" hidden></form><form id="portal-news-form" hidden></form>
       <section id="account-access-panel" class="portal-panel account-access-panel">
-        <div class="portal-panel-heading"><div><p class="eyebrow">KONTO</p><h2>Inloggningsuppgifter</h2><p>Dina uppgifter för att logga in på Mina sidor.</p></div></div>
+        <div class="account-access-heading"><div><p class="eyebrow">KONTO</p><h2>Inloggning</h2></div></div>
         <div class="account-login-username"><span>Användarnamn</span><strong id="account-login-username">Hämtar…</strong></div>
-        <form id="account-password-form" class="account-form">
-          <label for="account-new-password">Nytt lösenord</label><input id="account-new-password" type="password" minlength="10" autocomplete="new-password" required>
-          <label for="account-new-password-confirm">Upprepa nytt lösenord</label><input id="account-new-password-confirm" type="password" minlength="10" autocomplete="new-password" required>
-          <div class="portal-form-actions"><span id="account-password-feedback" class="account-feedback" role="status"></span><button class="button button-dark" type="submit">Byt lösenord <span class="icon-inline"><i data-lucide="lock-keyhole"></i></span></button></div>
-        </form>
+        <details class="account-password-details">
+          <summary>Hantera lösenord</summary>
+          <form id="account-password-form" class="account-form">
+            <label for="account-new-password">Nytt lösenord</label><input id="account-new-password" type="password" minlength="10" autocomplete="new-password" required>
+            <label for="account-new-password-confirm">Upprepa nytt lösenord</label><input id="account-new-password-confirm" type="password" minlength="10" autocomplete="new-password" required>
+            <div class="portal-form-actions"><span id="account-password-feedback" class="account-feedback" role="status"></span><button class="button button-dark" type="submit">Byt lösenord <span class="icon-inline"><i data-lucide="lock-keyhole"></i></span></button></div>
+          </form>
+        </details>
       </section>
       <section id="password-reset-panel" class="password-reset-panel" hidden>
         <h2>Välj ett nytt lösenord</h2><p class="account-lead">Av säkerhetsskäl behöver du byta ditt tillfälliga lösenord innan du kan fortsätta.</p>
@@ -96,7 +107,7 @@
   <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><span>En förening i Nyköping</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
   <script src="auth-client.js?v=20261216-auth1"></script>
-  <script src="konto.js?v=20261220-account-access1"></script>
+  <script src="konto.js?v=20261220-compact-panels2"></script>
   <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
 <script id="lucide-dom-ready">document.addEventListener("DOMContentLoaded",function(){window.lucide?.createIcons?.();});</script>
 </body>
