@@ -84,7 +84,13 @@ async function loadTasks(){
 }
 async function toggleTask(id){
   const task=tasks.find(x=>x.id===id);if(!task)return;
-  const {error}=await client.from("work_tasks").update({status:task.status==="completed"?"open":"completed"}).eq("id",id);
+  const completing=task.status!=="completed";
+  const {error}=await client.from("work_tasks").update({
+    status:completing?"completed":"open",
+    completed_by:completing?boardUser.id:null,
+    completed_at:completing?new Date().toISOString():null,
+    completed_by_name:completing?(boardUser.user_metadata?.display_name||null):null
+  }).eq("id",id);
   if(error){setFeedback("board-task-feedback","Du kan bara ändra uppgifter du ansvarar för eller har skapat.",true);return;}
   await loadTasks();
 }
