@@ -748,3 +748,15 @@
 .portal-local-rental-fee span{color:#77847a}
 .portal-local-rental-fee strong{color:#294735;text-align:right}
 @media(max-width:600px){.portal-access-row.portal-unique-key-row{display:grid;gap:7px}.portal-unique-key-row .portal-access-date{text-align:left}.portal-local-rental-fee{align-items:flex-start;flex-direction:column}}
+
+/* Mina sidor – nyckeluppgifter visas i en stängd utfällbar sektion. */
+.portal-keys-toggle{margin-top:12px;border:1px solid #e3e8e0;border-radius:4px;background:#fff;overflow:hidden}
+.portal-keys-toggle>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;cursor:pointer;list-style:none}
+.portal-keys-toggle>summary::-webkit-details-marker{display:none}
+.portal-keys-toggle>summary>span{display:grid;gap:3px}
+.portal-keys-toggle>summary strong{font-size:12px;font-weight:700;color:#294735}
+.portal-keys-toggle>summary small{font-size:10px;color:#77847a}
+.portal-keys-toggle>summary>i{width:15px;height:15px;color:#77847a;transition:transform .18s}
+.portal-keys-toggle[open]>summary>i{transform:rotate(180deg)}
+.portal-keys-content{padding:0 10px 10px}
+.portal-keys-content .portal-unique-key-row:first-child{margin-top:0}
