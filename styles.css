@@ -728,3 +728,23 @@
 .portal-housing-parking>span{flex:0 0 90px;color:#718077}
 .portal-housing-parking>strong{color:#294735;text-align:right;font-weight:700}
 .portal-access-empty{margin:0;color:#7a867d;font-size:11px;line-height:1.5}
+
+/* Mina sidor – en separat rad per fysiskt nyckelobjekt och egen lokalöversikt. */
+.portal-unique-key-summary{padding:9px 11px;margin:0 0 7px;border:1px solid #dfe7dc;border-radius:4px;background:#f2f6ef;color:#405d45;font-size:11px;font-weight:700}
+.portal-access-row.portal-unique-key-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid #e5e9e2;border-radius:4px;background:#fff;margin-top:6px}
+.portal-unique-key-info{display:grid;gap:4px;min-width:0}
+.portal-unique-key-info>strong{font-size:12px;color:#294735}
+.portal-unique-key-info>span{font-size:11px;color:#46584b;overflow-wrap:anywhere}
+.portal-unique-key-info>small{font-size:10px;color:#879188}
+.portal-unique-key-row .portal-access-date{flex:none;text-align:right;font-size:10px;color:#7c887e}
+.portal-local-rental-card{padding:15px;border:1px solid #e2e7df;border-radius:4px;background:#fff}
+.portal-local-rental-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.portal-local-rental-heading>div{display:grid;gap:4px}
+.portal-local-rental-heading strong{font-size:14px;color:#294735}
+.portal-local-rental-heading span:not(.portal-local-rental-type){font-size:11px;color:#77847a}
+.portal-local-rental-type{padding:4px 8px;border-radius:3px;background:#edf1e9;color:#45634b;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.portal-local-rental-meta{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:12px;color:#77847a;font-size:10px}
+.portal-local-rental-fee{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid #edf0eb;font-size:11px}
+.portal-local-rental-fee span{color:#77847a}
+.portal-local-rental-fee strong{color:#294735;text-align:right}
+@media(max-width:600px){.portal-access-row.portal-unique-key-row{display:grid;gap:7px}.portal-unique-key-row .portal-access-date{text-align:left}.portal-local-rental-fee{align-items:flex-start;flex-direction:column}}
