@@ -1,7 +1,7 @@
 const refreshPortalLucide = () => window.lucide?.createIcons?.();
 const client = window.nhfSupabase;
 let editingNewsId = null;
-const emailLabel = document.querySelector("#account-email");
+const greeting = document.querySelector("#account-greeting");
 const roleList = document.querySelector("#account-roles");
 const status = document.querySelector("#account-status");
 const logout = document.querySelector("#logout-button");
@@ -95,13 +95,13 @@ async function loadAccount() {
     document.querySelector("#profile-name").value=portalData.profile.full_name||"";
     document.querySelector("#profile-email").value=portalData.profile.email||"";
     document.querySelector("#profile-phone").value=portalData.profile.phone||"";
-    emailLabel.textContent=portalData.profile.full_name||"Mitt konto";
+    const fullName=portalData.profile.full_name||accountUser.user_metadata?.display_name||""; if(greeting)greeting.textContent="Välkommen"+(fullName.trim()?" "+fullName.trim().split(/\s+/)[0]:"")+"!";
     renderPortalData(portalData);
   }else{
     document.querySelector("#profile-name").value=accountUser.user_metadata?.display_name||"";
     document.querySelector("#profile-email").value="";
     document.querySelector("#profile-phone").value=accountUser.user_metadata?.phone||"";
-    emailLabel.textContent=accountUser.user_metadata?.display_name||"Inloggat konto";
+    const fullName=accountUser.user_metadata?.display_name||""; if(greeting)greeting.textContent="Välkommen"+(fullName.trim()?" "+fullName.trim().split(/\s+/)[0]:"")+"!";
     document.querySelector("#portal-housing-panel").hidden=true;
     document.querySelector("#portal-membership-panel").hidden=true;
     document.querySelector("#portal-parking-panel").hidden=true;
