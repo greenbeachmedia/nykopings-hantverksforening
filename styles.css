@@ -760,3 +760,55 @@
 .portal-keys-toggle[open]>summary>i{transform:rotate(180deg)}
 .portal-keys-content{padding:0 10px 10px}
 .portal-keys-content .portal-unique-key-row:first-child{margin-top:0}
+
+
+/* Mina sidor – tydligare innehållsytor och jämnare kortlayout */
+.account-page .account-main{padding:42px 20px 68px}
+.account-page .account-dashboard{width:min(100%,860px);display:grid;gap:14px}
+.account-page .account-welcome{margin:0 0 2px;padding:27px 30px;border-radius:12px}
+.account-page .account-dashboard>.portal-panel,
+.account-page .account-dashboard>section.portal-panel{
+  margin:0;padding:23px 25px;border:1px solid #e1e7df;border-radius:10px;
+  background:#fff;box-shadow:0 3px 14px rgba(23,59,50,.045)
+}
+.account-page .portal-panel-heading{margin-bottom:15px}
+.account-page .portal-panel-heading h2{margin:3px 0 5px}
+.account-page .portal-panel-heading p:not(.eyebrow){display:block;margin:0;color:#778279;font-size:11px}
+.account-page .portal-housing-card{padding:17px 18px;border:1px solid #e1e7df;border-radius:8px;background:#fbfcf9}
+.account-page .portal-housing-rent{margin-top:13px;padding:12px 14px;border:1px solid #e8ebe4;border-radius:7px;background:#f6f7f2}
+.account-page .portal-housing-parking{padding:11px 13px;border-radius:7px;background:#fbfcfa}
+.account-page .portal-keys-toggle{margin-top:13px;border:1px solid #e1e7df;border-radius:8px;background:#fbfcf9}
+.account-page .portal-keys-toggle>summary{padding:13px 15px}
+.account-page .portal-keys-content{padding:0 13px 13px}
+.account-page .portal-unique-key-row{border-radius:7px;background:#fff}
+.account-page .portal-unique-key-summary{border-radius:7px}
+.account-page .portal-person-card .portal-form{gap:14px 16px}
+.account-page .portal-person-card .portal-form label{gap:6px;font-size:11px}
+.account-page .portal-person-card .portal-form input:not([type=checkbox]){min-height:42px;padding:10px 12px;border-radius:6px;background:#fbfcfa}
+.account-page .portal-person-card .portal-form-actions{padding-top:5px}
+.account-page .account-role-guide{margin-top:15px;padding:13px 15px;border:1px solid #e5e9e2;border-radius:8px;background:#f8faf6}
+.account-page .account-role-guide-row{display:flex;align-items:center;gap:10px;padding:7px 0}
+.account-page .account-role-guide-row+ .account-role-guide-row{border-top:1px solid #e8ece6}
+.account-page .account-contact-panel .portal-contact-accordions{margin-top:0;gap:10px}
+.account-page .portal-contact-toggle,
+.account-page .account-password-details{border:1px solid #e1e7df;border-radius:8px;background:#fbfcf9}
+.account-page .portal-contact-toggle>summary,
+.account-page .account-password-details>summary{padding:14px 16px}
+.account-page .portal-contact-toggle .portal-contact-form{padding:0 16px 16px}
+.account-page .portal-contact-toggle .portal-board-directory{margin:0 16px 16px;padding:14px;border-radius:8px;background:#fff}
+.account-page .portal-contact-identity{padding:14px;border-radius:7px;background:#f8faf6}
+.account-page .account-access-panel .account-login-username{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:12px 14px;border:1px solid #e1e7df;border-radius:7px;background:#fbfcf9}
+.account-page .account-access-panel .account-password-details{margin-top:10px}
+.account-page .account-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 4px 0}
+@media(max-width:600px){
+ .account-page .account-main{padding:24px 12px 42px}
+ .account-page .account-dashboard{gap:11px}
+ .account-page .account-welcome{padding:22px 19px}
+ .account-page .account-dashboard>.portal-panel,
+ .account-page .account-dashboard>section.portal-panel{padding:17px 15px}
+ .account-page .account-person-card .portal-form{grid-template-columns:1fr}
+ .account-page .portal-contact-toggle>summary,
+ .account-page .account-password-details>summary{padding:12px 13px}
+ .account-page .account-actions{align-items:flex-start;flex-direction:column}
+ .account-page .account-access-panel .account-login-username{align-items:flex-start;flex-direction:column;gap:3px}
+}
