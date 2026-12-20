@@ -95,6 +95,8 @@ async function loadAccount() {
     document.querySelector("#profile-name").value=portalData.profile.full_name||"";
     document.querySelector("#profile-email").value=portalData.profile.email||"";
     document.querySelector("#profile-phone").value=portalData.profile.phone||"";
+    document.querySelector("#profile-birth-date").value=portalData.profile.birth_date||"";
+    document.querySelector("#profile-birth-date-field").hidden=false;
     const fullName=portalData.profile.full_name||accountUser.user_metadata?.display_name||""; if(greeting)greeting.textContent="Välkommen"+(fullName.trim()?" "+fullName.trim().split(/\s+/)[0]:"")+"!";
     renderPortalData(portalData);
   }else{
@@ -280,13 +282,13 @@ document.querySelector("#portal-news-form").addEventListener("submit",async even
 document.querySelector("#profile-form").addEventListener("submit",async event=>{
   event.preventDefault();
   const form=event.currentTarget,values=new FormData(form),button=form.querySelector("button");
-  const email=String(values.get("email")||"").trim(),phone=String(values.get("phone")||"").trim();
+  const email=String(values.get("email")||"").trim(),phone=String(values.get("phone")||"").trim(),birthDate=String(values.get("birth_date")||"").trim();
   button.disabled=true;setFeedback("profile-feedback","Sparar…");
   if(portalData?.profile){
-    const {data,error}=await client.functions.invoke("admin-users",{body:{action:"portal_update_contact",email,phone}});
+    const {data,error}=await client.functions.invoke("admin-users",{body:{action:"portal_update_contact",email,phone,birth_date:birthDate}});
     button.disabled=false;
     if(error||data?.error){setFeedback("profile-feedback",data?.error||"Kontaktuppgifterna kunde inte sparas.",true);return;}
-    portalData.profile.email=email;portalData.profile.phone=phone;
+    portalData.profile.email=email;portalData.profile.phone=phone;portalData.profile.birth_date=birthDate||null;
     setFeedback("profile-feedback","Dina kontaktuppgifter har uppdaterats i föreningens personregister.");
     return;
   }
