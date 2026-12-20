@@ -136,6 +136,10 @@ async function loadAccount() {
   document.querySelector("#profile-name").value=data.profile.full_name||"";
   document.querySelector("#profile-email").value=data.profile.email||"";
   document.querySelector("#profile-phone").value=data.profile.phone||"";
+  document.querySelector("#contact-name").value=data.profile.full_name||"";
+  document.querySelector("#contact-email").value=data.profile.email||accountUser.email||"";
+  const contactAddress=(data.housing||[]).map(home=>[home.street_address,home.apartment_number?"lgh "+home.apartment_number:"",home.postal_code,home.city].filter(Boolean).join(" ")).join("; ");
+  document.querySelector("#contact-address").value=contactAddress||"Ingen aktiv bostadsadress registrerad";
   document.querySelector("#profile-birth-date").value=data.profile.birth_date||"";
   document.querySelector("#profile-birth-date-field").hidden=false;
   if(greeting)greeting.textContent=greetingFor(data.profile.full_name||accountUser.user_metadata?.display_name||"",data.profile.birth_date);
@@ -289,6 +293,20 @@ document.querySelector("#portal-news-form").addEventListener("submit",async even
   button.disabled=false;
   if(error){setFeedback("portal-news-feedback","Nyheten kunde inte sparas. Kontrollera behörigheten.",true);return;}
   form.reset();editingNewsId=null;form.querySelector("button[type=\"submit\"]").innerHTML='Spara nyhet <i data-lucide="arrow-right"></i>'; refreshPortalLucide();setFeedback("portal-news-feedback","Nyheten har sparats.");await loadNews();
+});
+
+document.querySelector("#portal-contact-form").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const form=event.currentTarget,button=form.querySelector('button[type="submit"]');
+  const subject=String(form.elements.subject.value||"").trim();
+  const messageText=String(form.elements.message.value||"").trim();
+  if(messageText.length<10){setFeedback("contact-feedback","Skriv ett meddelande på minst 10 tecken.",true);return;}
+  button.disabled=true;setFeedback("contact-feedback","Skickar meddelandet…");
+  const {data,error}=await client.functions.invoke("admin-users",{body:{action:"portal_contact",subject,message:messageText}});
+  button.disabled=false;
+  if(error||data?.error){setFeedback("contact-feedback",data?.error||"Meddelandet kunde inte skickas just nu.",true);return;}
+  form.reset();
+  setFeedback("contact-feedback","Tack! Ditt meddelande har skickats till föreningen.");
 });
 
 document.querySelector("#profile-form").addEventListener("submit",async event=>{
