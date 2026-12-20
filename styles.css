@@ -598,3 +598,23 @@
 .account-access-panel .account-form{max-width:520px}
 .account-access-panel .account-form label{margin-top:10px}
 .account-access-panel .account-form input{width:100%}
+
+/* Mina sidor: kompakta utfällbara kontakt- och kontosektioner */
+.portal-contact-accordions{display:grid;gap:.7rem;margin-top:1rem}
+.portal-contact-toggle,.account-password-details{border:1px solid var(--line,#e6e1d8);border-radius:12px;background:rgba(255,255,255,.55);overflow:hidden}
+.portal-contact-toggle>summary,.account-password-details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.1rem;cursor:pointer}
+.portal-contact-toggle>summary::-webkit-details-marker,.account-password-details>summary::-webkit-details-marker{display:none}
+.portal-contact-toggle>summary span{display:grid;gap:.2rem}
+.portal-contact-toggle>summary strong{font-size:.92rem;font-weight:650}
+.portal-contact-toggle>summary small{font-size:.78rem;color:var(--muted,#777)}
+.portal-contact-toggle>summary>i{color:var(--muted,#777);transition:transform .2s}
+.portal-contact-toggle[open]>summary>i{transform:rotate(180deg)}
+.portal-contact-toggle .portal-contact-form{padding:0 1.1rem 1.1rem}
+.portal-contact-toggle .portal-board-directory{margin:0 1.1rem 1.1rem;padding:1rem}
+.account-access-panel{padding-bottom:1.2rem}
+.account-access-heading h2{margin:0}
+.account-password-details{margin-top:.6rem}
+.account-password-details>summary{font-size:.84rem;font-weight:600}
+.account-password-details .account-form{padding:0 1.1rem 1.1rem}
+.account-access-panel .account-login-username{margin:10px 0 0;padding:9px 12px}
+.account-access-panel .account-form label{margin-top:10px}
