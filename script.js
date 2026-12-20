@@ -29,7 +29,14 @@ function openPortalLogin(){if(!portalModal)return;portalModal.hidden=false;docum
 function renderPortalNav(session){
   if(!navigation)return;
   portalSession=session||null;
-  if(!session?.user){navigation.querySelector(".portal-user-menu")?.remove();const current=navigation.querySelector("#portal-auth-trigger");if(current)current.textContent="Logga in";return;}
+  if(!session?.user){
+    navigation.querySelector(".portal-user-menu")?.remove();
+    if(!navigation.querySelector("#portal-auth-trigger")){
+      const button=document.createElement("button");button.type="button";button.id="portal-auth-trigger";button.className="nav-login-trigger";button.textContent="Logga in";
+      navigation.insertBefore(button,navigation.querySelector(".nav-cta"));
+    }
+    return;
+  }
   const user=session.user,displayName=user.user_metadata?.display_name||user.email?.split("@")[0]||"Mitt konto",firstName=String(displayName).trim().split(/\s+/)[0]||"Mitt konto";
   navigation.querySelector("#portal-auth-trigger")?.remove();
   let menu=navigation.querySelector(".portal-user-menu");
