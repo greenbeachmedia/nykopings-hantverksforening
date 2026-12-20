@@ -589,3 +589,12 @@
 .portal-board-contact>div:first-child span,.portal-board-contact-links{font-size:.78rem;color:var(--muted,#777)}
 .portal-board-contact-links{display:grid;gap:.25rem;text-align:right}
 @media(max-width:600px){.portal-board-contact{display:grid;gap:.45rem}.portal-board-contact-links{text-align:left}}
+
+/* Mina sidor: kompakt och nedtonad kontoinformation */
+.account-access-panel{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.account-login-username{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px;margin:12px 0 18px;background:rgba(23,59,50,.045);border:1px solid var(--line);border-radius:8px;font-size:13px}
+.account-login-username span{color:var(--muted)}
+.account-login-username strong{font-weight:700;letter-spacing:.04em}
+.account-access-panel .account-form{max-width:520px}
+.account-access-panel .account-form label{margin-top:10px}
+.account-access-panel .account-form input{width:100%}
