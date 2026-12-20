@@ -19,7 +19,6 @@ if (year) year.textContent = new Date().getFullYear();
 
 const portalClient = window.nhfSupabase || null;
 const portalModal = document.querySelector("#portal-login-modal");
-const portalTrigger = document.querySelector("#portal-auth-trigger");
 const portalForm = document.querySelector("#portal-modal-login-form");
 const portalFeedback = document.querySelector("#portal-modal-feedback");
 const portalSubmit = document.querySelector("#portal-modal-submit");
@@ -28,7 +27,7 @@ function portalMessage(message,isError=false){if(!portalFeedback)return;portalFe
 function closePortalLogin(){if(!portalModal)return;portalModal.hidden=true;document.body.classList.remove("portal-login-open");}
 function openPortalLogin(){if(!portalModal)return;portalModal.hidden=false;document.body.classList.add("portal-login-open");portalMessage("");window.setTimeout(()=>document.querySelector("#portal-modal-username")?.focus(),40);}
 function renderPortalNav(session){
-  if(!navigation||!portalTrigger)return;
+  if(!navigation)return;
   portalSession=session||null;
   if(!session?.user){navigation.querySelector(".portal-user-menu")?.remove();const current=navigation.querySelector("#portal-auth-trigger");if(current)current.textContent="Logga in";return;}
   const user=session.user,displayName=user.user_metadata?.display_name||user.email?.split("@")[0]||"Mitt konto",firstName=String(displayName).trim().split(/\s+/)[0]||"Mitt konto";
@@ -44,7 +43,7 @@ function renderPortalNav(session){
   menu.querySelector(".portal-user-trigger span").textContent=firstName;window.lucide?.createIcons?.();
 }
 document.querySelectorAll("[data-close-portal-login]").forEach(button=>button.addEventListener("click",closePortalLogin));
-portalTrigger?.addEventListener("click",()=>portalSession?window.location.assign("konto.html"):openPortalLogin());
+navigation?.addEventListener("click",event=>{if(event.target.closest("#portal-auth-trigger")){if(portalSession)window.location.assign("konto.html");else openPortalLogin();}});
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closePortalLogin();});
 portalForm?.addEventListener("submit",async event=>{
   event.preventDefault();if(!portalClient)return portalMessage("Inloggningen är inte tillgänglig just nu.",true);
