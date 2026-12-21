@@ -48,7 +48,9 @@ function newsText(row) {
 }
 
 function renderText(row, mode = "full") {
-  const value = newsText(row);
+  const value = mode === "excerpt"
+    ? String(row.summary || row.body || "").trim()
+    : newsText(row);
   if (!value) return "";
   const text = mode === "excerpt" && value.length > 300
     ? value.slice(0, 297).trimEnd() + "…"
