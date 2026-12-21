@@ -90,20 +90,22 @@ async function loadAssociationNews() {
   }
   if (isArchive) {
     const requestedId = decodeURIComponent(location.hash.replace(/^#news-/, ""));
-    const selected = requestedId ? rows.find(row => String(row.id) === requestedId) : null;
-    const visibleRows = selected ? [selected] : rows;
-    host.classList.toggle("archive-news-detail-mode", Boolean(selected));
-    host.innerHTML = visibleRows.map(row => {
-      const isImageNews = Boolean(row.image_url && !String(row.body || "").trim() && !String(row.summary || "").trim());
-      const isPdf = /\.pdf(?:$|[?#])/i.test(String(row.image_url || ""));
-      const image = row.image_url ? (isPdf ? '<div class="association-news-pdf-preview"><span>PDF · AFFISCH</span><iframe src="' + newsEscape(row.image_url) + '#toolbar=0&navpanes=0' + '" title="' + newsEscape(row.title) + '" loading="lazy"></iframe><a href="' + newsEscape(row.image_url) + '" target="_blank" rel="noopener">Öppna PDF i full storlek ↗</a></div>' : '<img class="association-news-image' + (isImageNews ? ' association-news-image-poster' : '') + '" src="' + newsEscape(row.image_url) + '" alt="' + newsEscape(row.image_caption || row.title) + '" loading="lazy">') : "";
-      const audience = row.audience === "public" ? "" : '<span class="news-audience-label">För inloggade</span>';
-      const text = String(row.body || row.summary || "").trim();
-      const content = '<div class="archive-news-content">' + (selected ? '<a class="news-back-link" href="nyheter.html">← Alla nyheter</a>' : '') + '<time>' + newsEscape(newsDate(row.published_at)) + '</time>' + audience + '<h2>' + (selected ? newsEscape(row.title) : '<a class="archive-news-title-link" href="#news-' + encodeURIComponent(row.id) + '">' + newsEscape(row.title) + '</a>') + '</h2>' + (text ? '<p>' + newsEscape(text) + '</p>' : '') + eventMarkup(row,eventById) + '</div>';
-      const clickableImage = image && !isPdf ? (selected ? '<a class="archive-news-image-link" href="' + newsEscape(row.image_url) + '" target="_blank" rel="noopener" aria-label="Öppna originalbilden">' + image + '</a>' : '<a class="archive-news-image-link" href="#news-' + encodeURIComponent(row.id) + '" aria-label="Öppna nyheten: ' + newsEscape(row.title) + '">' + image + '</a>') : image;
-      return '<article class="archive-news-card' + (isImageNews ? ' archive-news-card-poster' : '') + (selected ? ' archive-news-card-single' : '') + '" id="news-' + newsEscape(row.id) + '">' + content + clickableImage + '<div class="archive-news-comments">' + commentsMarkup(row,comments) + '</div></article>';
-    }).join("");
-    if (selected) window.scrollTo({top:0,behavior:"instant"});
+    const selected = rows.find(row => String(row.id) === requestedId) || rows[0];
+    const otherRows = rows.filter(row => row.id !== selected.id);
+    host.classList.add("archive-news-detail-mode");
+    const isImageNews = Boolean(selected.image_url && !String(selected.body || "").trim() && !String(selected.summary || "").trim());
+    const isPdf = /\\.pdf(?:$|[?#])/i.test(String(selected.image_url || ""));
+    const image = selected.image_url ? (isPdf
+      ? '<div class="association-news-pdf-preview"><span>PDF · AFFISCH</span><iframe src="' + newsEscape(selected.image_url) + '#toolbar=0&navpanes=0" title="' + newsEscape(selected.title) + '" loading="lazy"></iframe><a href="' + newsEscape(selected.image_url) + '" target="_blank" rel="noopener">Öppna PDF i full storlek ↗</a></div>'
+      : '<a class="archive-news-image-link" href="' + newsEscape(selected.image_url) + '" target="_blank" rel="noopener" aria-label="Öppna originalbilden"><img class="association-news-image' + (isImageNews ? ' association-news-image-poster' : '') + '" src="' + newsEscape(selected.image_url) + '" alt="' + newsEscape(selected.image_caption || selected.title) + '" loading="eager"></a>') : "";
+    const audience = selected.audience === "public" ? "" : '<span class="news-audience-label">För inloggade</span>';
+    const fullText = String(selected.body || selected.summary || "").trim();
+    const textMarkup = fullText ? '<div class="archive-news-fulltext">' + fullText.split(/\\n\\s*\\n/).map(part => '<p>' + newsEscape(part).replace(/\\n/g,"<br>") + '</p>').join("") + '</div>' : "";
+    const article = '<article class="archive-news-card archive-news-card-single' + (isImageNews ? ' archive-news-card-poster' : '') + '" id="news-' + newsEscape(selected.id) + '"><div class="archive-news-content"><time>' + newsEscape(newsDate(selected.published_at)) + '</time>' + audience + '<h2>' + newsEscape(selected.title) + '</h2>' + textMarkup + eventMarkup(selected,eventById) + '</div>' + image + '<div class="archive-news-comments">' + commentsMarkup(selected,comments) + '</div></article>';
+    const ticker = '<aside class="news-latest archive-news-ticker" aria-label="Fler nyheter"><div class="news-latest-heading"><span>FLER NYHETER</span><span>' + String(otherRows.length).padStart(2,"0") + '</span></div>' + (otherRows.length ? otherRows.map((row,index) => '<a class="news-ticker-item' + (row.image_url ? ' has-image' : '') + '" href="#news-' + encodeURIComponent(row.id) + '"><span class="news-ticker-number">' + String(index+1).padStart(2,"0") + '</span>' + (row.image_url ? (/\\.pdf(?:$|[?#])/i.test(String(row.image_url)) ? '<span class="news-ticker-thumb news-ticker-thumb-pdf">PDF</span>' : '<img class="news-ticker-thumb" src="' + newsEscape(row.image_url) + '" alt="" loading="lazy">') : '') + '<span class="news-ticker-copy"><time>' + newsEscape(newsDate(row.published_at)) + '</time><strong>' + newsEscape(row.title) + '</strong></span><i data-lucide="arrow-up-right"></i></a>').join("") : '<p class="news-ticker-empty">Fler nyheter publiceras här.</p>') + '</aside>';
+    host.innerHTML = '<div class="archive-news-layout"><div class="archive-news-active">' + article + '</div>' + ticker + '</div>';
+    if (requestedId) window.scrollTo({top:0,behavior:"instant"});
+
   } else {
     const [featured,...latest] = rows;
     const isImageNews = Boolean(featured.image_url && !String(featured.body || "").trim() && !String(featured.summary || "").trim());
