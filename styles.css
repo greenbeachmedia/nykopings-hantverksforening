@@ -1013,3 +1013,66 @@
  .archive-news-card-single .archive-news-content{padding:23px 20px 20px}
  .association-news-pdf-preview{aspect-ratio:1/1}
 }
+
+
+/* Slutlig gemensam layout för alla nyhetskort och kommentarspartier */
+.archive-news-card,
+.archive-news-card-poster,
+.archive-news-card-single{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  overflow:hidden;
+  border:1px solid #e6e5dc;
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 8px 26px rgba(23,59,50,.05);
+}
+.archive-news-content,
+.archive-news-card-poster .archive-news-content,
+.archive-news-card-single .archive-news-content{
+  box-sizing:border-box;
+  width:100%;
+  padding:30px 36px 26px;
+}
+.archive-news-content .news-back-link{margin:0 0 22px}
+.archive-news-content time{display:block;margin:0 0 8px}
+.archive-news-content h2{margin:8px 0 14px}
+.archive-news-content>p{max-width:780px;margin:0;line-height:1.85}
+.archive-news-image-link{
+  display:block;
+  width:100%;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:#e8e7dc;
+}
+.archive-news-card .association-news-image,
+.archive-news-card-single .association-news-image,
+.archive-news-card-poster .association-news-image-poster,
+.archive-news-card-single .association-news-image-poster{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  max-height:none;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  object-position:center;
+}
+.archive-news-comments{
+  box-sizing:border-box;
+  width:100%;
+  padding:24px 36px 30px;
+  border-top:1px solid #e9e7df;
+}
+.archive-news-comments .news-comments{margin:0;padding:0;border:0}
+.archive-news-comments .news-comments-heading{margin:0}
+.archive-news-comments .news-comment-form{margin-top:16px}
+.archive-news-comments .news-comment-list{margin:16px 0}
+.archive-news-comments .news-comments-empty{margin:14px 0}
+@media(max-width:800px){
+  .archive-news-content,
+  .archive-news-card-poster .archive-news-content,
+  .archive-news-card-single .archive-news-content{padding:23px 21px 21px}
+  .archive-news-comments{padding:20px 21px 24px}
+}
