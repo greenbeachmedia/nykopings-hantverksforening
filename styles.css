@@ -1101,3 +1101,132 @@
   .archive-news-content time{margin-bottom:10px;font-size:12px}
   .archive-news-content .news-back-link{margin-bottom:20px}
 }
+
+
+/* REN OCH LAGOM NYHETSLAYOUT – sista gemensamma regler */
+.archive-news-list{display:grid;gap:22px}
+.archive-news-card:not(.archive-news-card-single){
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 220px;
+  grid-template-areas:"content image" "comments comments";
+  align-items:center;
+  gap:0 24px;
+  padding:22px 24px;
+}
+.archive-news-card:not(.archive-news-card-single) .archive-news-content{
+  grid-area:content;
+  padding:8px 0;
+  min-width:0;
+}
+.archive-news-card:not(.archive-news-card-single) .archive-news-image-link,
+.archive-news-card:not(.archive-news-card-single)>.association-news-pdf-preview{
+  grid-area:image;
+  width:220px;
+  height:220px;
+  max-width:100%;
+  aspect-ratio:1/1;
+  justify-self:end;
+  overflow:hidden;
+  border-radius:6px;
+}
+.archive-news-card:not(.archive-news-card-single) .association-news-image,
+.archive-news-card:not(.archive-news-card-single) .association-news-image-poster{
+  display:block;
+  width:100%;
+  height:100%;
+  max-height:none;
+  min-height:0;
+  aspect-ratio:1/1;
+  object-fit:cover;
+}
+.archive-news-card:not(.archive-news-card-single)>.association-news-pdf-preview{
+  display:flex;
+  flex-direction:column;
+  padding:10px;
+}
+.archive-news-card:not(.archive-news-card-single)>.association-news-pdf-preview iframe{
+  flex:1;
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+.archive-news-card:not(.archive-news-card-single) .archive-news-comments{
+  grid-area:comments;
+  width:100%;
+  margin-top:18px;
+  padding:18px 0 0;
+}
+.archive-news-card-single{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  padding:0;
+}
+.archive-news-detail-mode{width:min(100%,900px);margin-inline:auto}
+.archive-news-card-single .archive-news-content{
+  padding:28px 34px 20px;
+}
+.archive-news-card-single .archive-news-image-link,
+.archive-news-card-single>.association-news-pdf-preview{
+  display:block;
+  width:min(100% - 68px,460px);
+  height:auto;
+  aspect-ratio:1/1;
+  margin:0 auto 26px;
+  overflow:hidden;
+  border-radius:6px;
+}
+.archive-news-card-single .association-news-image,
+.archive-news-card-single .association-news-image-poster{
+  display:block;
+  width:100%;
+  height:100%;
+  max-height:none;
+  min-height:0;
+  aspect-ratio:1/1;
+  object-fit:cover;
+}
+.archive-news-card-single>.association-news-pdf-preview{
+  display:flex;
+  flex-direction:column;
+  height:auto;
+  min-height:0;
+  aspect-ratio:1/1;
+  padding:14px;
+}
+.archive-news-card-single>.association-news-pdf-preview iframe{
+  flex:1;
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+.archive-news-card-single .archive-news-comments{
+  padding:22px 34px 28px;
+}
+.archive-news-content time{display:block;margin:0 0 9px}
+.archive-news-content h2{margin:0 0 13px}
+@media(max-width:700px){
+  .archive-news-card:not(.archive-news-card-single){
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"content" "image" "comments";
+    gap:14px;
+    padding:19px;
+  }
+  .archive-news-card:not(.archive-news-card-single) .archive-news-image-link,
+  .archive-news-card:not(.archive-news-card-single)>.association-news-pdf-preview{
+    width:min(100%,280px);
+    height:auto;
+    aspect-ratio:1/1;
+    justify-self:start;
+  }
+  .archive-news-card:not(.archive-news-card-single) .archive-news-comments{margin-top:4px;padding-top:16px}
+  .archive-news-card-single .archive-news-content{padding:22px 20px 16px}
+  .archive-news-card-single .archive-news-image-link,
+  .archive-news-card-single>.association-news-pdf-preview{
+    width:calc(100% - 40px);
+    max-width:380px;
+    margin-bottom:20px;
+  }
+  .archive-news-card-single .archive-news-comments{padding:18px 20px 22px}
+}
