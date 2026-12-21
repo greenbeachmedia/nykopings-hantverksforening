@@ -875,6 +875,7 @@
 .archive-news-list{display:block;min-width:0;padding-bottom:90px}
 .archive-news-list.archive-news-detail-mode{width:min(1160px,calc(100% - 56px));max-width:1160px;margin-inline:auto}
 .archive-news-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start;width:100%;min-width:0}
+.archive-news-layout.single-news{grid-template-columns:minmax(0,1fr)}
 .archive-news-active{min-width:0}
 .archive-news-active .news-card{width:100%}
 .archive-news-ticker{position:sticky;top:112px}
