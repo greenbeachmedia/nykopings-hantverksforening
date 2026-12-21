@@ -872,3 +872,16 @@
 .news-comment-form button .lucide{width:14px;height:14px}
 .news-comment-feedback{margin:0;color:#8a655d;font-size:10px}
 .news-audience-label{display:inline-block;margin-top:9px;padding:4px 7px;background:#f1eee5;color:#7a6a4b;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+
+/* Bildnyheter – affischen är innehållet och ska alltid visas i sin helhet. */
+.news-feature-image-poster{height:auto;aspect-ratio:auto;object-fit:contain;max-height:820px;background:#f2f0e9}
+.news-featured-poster .news-feature-content{padding-top:20px}
+.archive-news-card-poster{display:flex;flex-direction:column}
+.archive-news-card-poster .association-news-image-poster{display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;object-fit:contain;background:#f2f0e9}
+.archive-news-card-poster .archive-news-content{padding:22px 26px}
+.archive-news-card-poster .archive-news-content h2{margin-bottom:0}
+@media(max-width:800px){
+ .news-feature-image-poster{max-height:none}
+ .archive-news-card-poster .archive-news-content{padding:18px}
+}
