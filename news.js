@@ -101,7 +101,7 @@ async function loadAssociationNews() {
       const text = String(row.body || row.summary || "").trim();
       const content = '<div class="archive-news-content">' + (selected ? '<a class="news-back-link" href="nyheter.html">← Alla nyheter</a>' : '') + '<time>' + newsEscape(newsDate(row.published_at)) + '</time>' + audience + '<h2>' + (selected ? newsEscape(row.title) : '<a class="archive-news-title-link" href="#news-' + encodeURIComponent(row.id) + '">' + newsEscape(row.title) + '</a>') + '</h2>' + (text ? '<p>' + newsEscape(text) + '</p>' : '') + eventMarkup(row,eventById) + '</div>';
       const clickableImage = image && !isPdf ? (selected ? '<a class="archive-news-image-link" href="' + newsEscape(row.image_url) + '" target="_blank" rel="noopener" aria-label="Öppna originalbilden">' + image + '</a>' : '<a class="archive-news-image-link" href="#news-' + encodeURIComponent(row.id) + '" aria-label="Öppna nyheten: ' + newsEscape(row.title) + '">' + image + '</a>') : image;
-      return '<article class="archive-news-card' + (isImageNews ? ' archive-news-card-poster' : '') + (selected ? ' archive-news-card-single' : '') + '" id="news-' + newsEscape(row.id) + '">' + content + clickableImage + commentsMarkup(row,comments) + '</article>';
+      return '<article class="archive-news-card' + (isImageNews ? ' archive-news-card-poster' : '') + (selected ? ' archive-news-card-single' : '') + '" id="news-' + newsEscape(row.id) + '">' + content + clickableImage + '<div class="archive-news-comments">' + commentsMarkup(row,comments) + '</div></article>';
     }).join("");
     if (selected) window.scrollTo({top:0,behavior:"instant"});
   } else {
