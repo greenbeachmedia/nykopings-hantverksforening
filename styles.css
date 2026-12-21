@@ -1281,3 +1281,35 @@
 .archive-news-ticker .news-ticker-empty{padding:16px 20px;color:var(--muted);font-size:13px}
 @media(max-width:900px){.archive-news-layout{grid-template-columns:minmax(0,1fr)}.archive-news-ticker{position:static}.archive-news-ticker .news-ticker-item{padding:13px 18px}}
 @media(max-width:700px){.archive-news-list.archive-news-detail-mode{width:100%;margin:0}.archive-news-active .archive-news-content{padding:23px 21px 20px}.archive-news-active .archive-news-card-single .archive-news-image-link{width:calc(100% - 40px);max-width:460px}}
+
+
+/* Startsidan: huvudnyhet och ticker hålls i varsin kolumn */
+.news-section #association-news-list{
+  display:grid;
+  width:100%;
+  min-width:0;
+  grid-template-columns:minmax(0,1.65fr) minmax(270px,.85fr);
+  gap:34px;
+  align-items:start;
+}
+.news-section #association-news-list > .news-featured{
+  grid-column:1;
+  width:100%;
+  min-width:0;
+}
+.news-section #association-news-list > .news-latest{
+  grid-column:2;
+  width:100%;
+  min-width:0;
+  align-self:start;
+}
+@media(max-width:800px){
+  .news-section #association-news-list{
+    grid-template-columns:minmax(0,1fr);
+    gap:18px;
+  }
+  .news-section #association-news-list > .news-featured,
+  .news-section #association-news-list > .news-latest{
+    grid-column:1;
+  }
+}
