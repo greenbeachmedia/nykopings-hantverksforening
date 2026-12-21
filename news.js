@@ -67,7 +67,7 @@ async function loadAssociationNews() {
   const isArchive = Boolean(archiveHost);
   const { data, error } = await newsClient.from("association_news")
     .select("id,title,summary,body,audience,published_at,image_url,image_caption,event_id")
-    .eq("status", "published").order("published_at", { ascending:false, nullsFirst:false })
+    .eq("status", "published").lte("published_at", new Date().toISOString()).order("published_at", { ascending:false, nullsFirst:false })
     .limit(isArchive ? 100 : 6);
   const host = isArchive ? archiveHost : newsHost;
   if (error) {
