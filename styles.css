@@ -1076,3 +1076,28 @@
   .archive-news-card-single .archive-news-content{padding:23px 21px 21px}
   .archive-news-comments{padding:20px 21px 24px}
 }
+
+
+/* Datumet ska vara en egen tydlig rad ovanför nyhetsrubriken */
+.archive-news-content time{
+  display:block;
+  width:100%;
+  margin:0 0 12px;
+  color:#858d84;
+  font-size:12px;
+  line-height:1.5;
+  letter-spacing:.04em;
+}
+.archive-news-content .news-back-link{
+  display:inline-flex;
+  width:max-content;
+  margin:0 0 24px;
+}
+.archive-news-content h2{
+  display:block;
+  margin:0 0 14px;
+}
+@media(max-width:800px){
+  .archive-news-content time{margin-bottom:10px;font-size:12px}
+  .archive-news-content .news-back-link{margin-bottom:20px}
+}
