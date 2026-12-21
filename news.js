@@ -98,8 +98,9 @@ async function loadAssociationNews() {
       const image = row.image_url ? '<img class="association-news-image' + (isImageNews ? ' association-news-image-poster' : '') + '" src="' + newsEscape(row.image_url) + '" alt="' + newsEscape(row.image_caption || row.title) + '" loading="lazy">' : "";
       const audience = row.audience === "public" ? "" : '<span class="news-audience-label">För inloggade</span>';
       const text = String(row.body || row.summary || "").trim();
-      const content = '<div class="archive-news-content"><a class="news-back-link" href="nyheter.html">← Alla nyheter</a><time>' + newsEscape(newsDate(row.published_at)) + '</time>' + audience + '<h2>' + newsEscape(row.title) + '</h2>' + (text ? '<p>' + newsEscape(text) + '</p>' : '') + eventMarkup(row,eventById) + (isImageNews ? '' : commentsMarkup(row,comments)) + '</div>';
-      return '<article class="archive-news-card' + (isImageNews ? ' archive-news-card-poster' : '') + (selected ? ' archive-news-card-single' : '') + '" id="news-' + newsEscape(row.id) + '">' + (isImageNews ? content + image + commentsMarkup(row,comments) : image + content) + '</article>';
+      const content = '<div class="archive-news-content">' + (selected ? '<a class="news-back-link" href="nyheter.html">← Alla nyheter</a>' : '') + '<time>' + newsEscape(newsDate(row.published_at)) + '</time>' + audience + '<h2>' + (selected ? newsEscape(row.title) : '<a class="archive-news-title-link" href="#news-' + encodeURIComponent(row.id) + '">' + newsEscape(row.title) + '</a>') + '</h2>' + (text ? '<p>' + newsEscape(text) + '</p>' : '') + eventMarkup(row,eventById) + (isImageNews ? '' : commentsMarkup(row,comments)) + '</div>';
+      const clickableImage = image && !selected ? '<a class="archive-news-image-link" href="#news-' + encodeURIComponent(row.id) + '" aria-label="Öppna nyheten: ' + newsEscape(row.title) + '">' + image + '</a>' : image;
+      return '<article class="archive-news-card' + (isImageNews ? ' archive-news-card-poster' : '') + (selected ? ' archive-news-card-single' : '') + '" id="news-' + newsEscape(row.id) + '">' + (isImageNews ? content + clickableImage + commentsMarkup(row,comments) : clickableImage + content) + '</article>';
     }).join("");
     if (selected) window.scrollTo({top:0,behavior:"instant"});
   } else {
@@ -115,6 +116,8 @@ async function loadAssociationNews() {
   await bindCommentActions(rows);
   refreshNewsLucide();
 }
+window.addEventListener("hashchange", () => { if (archiveHost) loadAssociationNews(); });
+
 async function refreshSessionAndNews() {
   const { data } = await newsClient.auth.getSession();
   activeSession = data?.session || null;
