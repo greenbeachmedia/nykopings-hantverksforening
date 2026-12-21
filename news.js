@@ -26,7 +26,7 @@ function eventMarkup(row, eventById) {
   return '<div class="association-news-event"><div class="association-news-event-copy"><span>ANKNUTET EVENEMANG</span><strong>' + newsEscape(event.title) + '</strong><small>' + newsEscape(date) + (event.location ? ' · ' + newsEscape(event.location) : '') + (event.status === "cancelled" ? ' · Inställt' : '') + '</small></div><a href="?event=' + encodeURIComponent(event.id) + '#evenemang">Läs mer om evenemanget <span><i data-lucide="arrow-right"></i></span></a></div>';
 }
 function commentsMarkup(row, comments) {
-  if (!activeSession?.user || row.audience !== "public") return "";
+  if (!activeSession?.user) return "";
   const items = comments.filter(comment => comment.news_id === row.id);
   const ownId = activeSession.user.id;
   return '<section class="news-comments" aria-label="Kommentarer"><div class="news-comments-heading"><h3>Kommentarer</h3><span>' + items.length + (items.length === 1 ? ' kommentar' : ' kommentarer') + '</span></div>' +
@@ -35,11 +35,11 @@ function commentsMarkup(row, comments) {
 }
 async function loadComments(rows) {
   if (!activeSession?.user) return [];
-  const publicIds = rows.filter(row => row.audience === "public").map(row => row.id);
-  if (!publicIds.length) return [];
+  const accessibleIds = rows.map(row => row.id);
+  if (!accessibleIds.length) return [];
   const { data, error } = await newsClient.from("association_news_comments")
     .select("id,news_id,author_id,author_name,body,created_at")
-    .in("news_id", publicIds).order("created_at", { ascending:true });
+    .in("news_id", accessibleIds).order("created_at", { ascending:true });
   if (error) { console.warn("Kommentarerna kunde inte hämtas", error); return []; }
   return data || [];
 }
@@ -48,7 +48,7 @@ async function bindCommentActions(rows) {
     event.preventDefault();
     const row = rows.find(item => item.id === form.dataset.newsComment);
     const body = String(new FormData(form).get("body") || "").trim();
-    if (!row || row.audience !== "public" || !activeSession?.user || !body) return;
+    if (!row || !activeSession?.user || !body) return;
     const button = form.querySelector("button[type=submit]"), feedback = form.querySelector(".news-comment-feedback");
     button.disabled = true; feedback.textContent = "Publicerar…";
     const user = activeSession.user;
