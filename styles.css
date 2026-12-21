@@ -817,548 +817,111 @@
 /* Redesign: redaktionell nyhetsyta med huvudnyhet och fem senaste */
 .news-section{background:#fbfaf6}
 .news-archive-link{display:inline-flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--gold);font-size:12px;font-weight:700;color:var(--forest)}
-.news-archive-link .lucide,.news-feature-read .lucide,.news-ticker-all .lucide{width:15px;height:15px}
-.association-news-list{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.85fr);gap:34px;align-items:stretch}
-.news-featured{min-width:0;background:#fff;border:1px solid #e6e5dc}
-.news-feature-image{display:block;width:100%;aspect-ratio:16/8.4;object-fit:cover;background:#e8e7dc}
-.news-feature-image-empty{display:grid;place-items:center;background:linear-gradient(135deg,#d9dfd3,#eee9dc);color:#657765;font-size:10px;font-weight:700;letter-spacing:.2em}
-.news-feature-content{padding:27px 30px 29px}
-.news-feature-label{margin:0 0 12px;color:#9a8055;font-size:9px;font-weight:700;letter-spacing:.19em}
-.news-feature-content time,.news-ticker-copy time,.archive-news-content time{display:block;color:#8a9288;font-size:10px;letter-spacing:.035em}
-.news-feature-content h3{margin:9px 0 10px;color:var(--forest);font:500 clamp(25px,3vw,36px)/1.2 var(--serif);letter-spacing:-.02em}
-.news-feature-excerpt{max-width:680px;margin:0;color:#69736b;font-size:13px;line-height:1.8;white-space:pre-line}
-.news-feature-read{display:inline-flex;align-items:center;gap:12px;margin-top:20px;padding-bottom:7px;border-bottom:1px solid var(--gold);color:var(--forest);font-size:11px;font-weight:700}
-.news-latest{display:flex;flex-direction:column;border-top:2px solid var(--forest);background:#f4f1e9;padding:0 22px 18px}
-.news-latest-heading{display:flex;justify-content:space-between;padding:18px 0 13px;color:#8b8068;font-size:9px;font-weight:700;letter-spacing:.15em}
-.news-ticker-item{display:grid;grid-template-columns:28px 1fr 16px;gap:12px;align-items:center;padding:17px 0;border-top:1px solid #dfded3;color:var(--forest);transition:padding .18s ease}
-.news-ticker-item:hover{padding-left:4px}
-.news-ticker-number{align-self:start;padding-top:2px;color:#aa9872;font:500 15px var(--serif)}
-.news-ticker-copy{display:grid;gap:5px;min-width:0}
-.news-ticker-copy time{font-size:9px}
-.news-ticker-copy strong{font:600 15px/1.35 var(--serif)}
-.news-ticker-item>.lucide{width:15px;height:15px;color:#a38b5e}
-.news-ticker-all{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:18px;border-top:1px solid #dfded3;color:var(--forest);font-size:10px;font-weight:700}
-.news-ticker-empty{font-size:12px;color:var(--muted)}
-.archive-news-list{display:grid;gap:22px;padding-bottom:90px}
-.archive-news-card{display:grid;grid-template-columns:minmax(240px,.75fr) minmax(0,1.25fr);background:#fff;border:1px solid #e6e5dc;scroll-margin-top:110px}
-.archive-news-card .association-news-image{height:100%;min-height:220px;aspect-ratio:auto}
-.archive-news-content{padding:26px 30px}
-.archive-news-content h2{margin:8px 0 12px;color:var(--forest);font:500 clamp(23px,3vw,32px)/1.2 var(--serif)}
-.archive-news-content>p{margin:0;color:var(--muted);font-size:13px;line-height:1.85;white-space:pre-line}
+.news-archive-link .lucide{width:15px;height:15px}
+
+/* Gemensamt nyhetskort – samma struktur på startsida och detaljsida */
+.news-home-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.85fr);gap:30px;align-items:start}
+.news-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff;border:1px solid #e6e5dc;border-radius:12px;box-shadow:0 8px 26px rgba(23,59,50,.055)}
+.news-card-content{order:1;padding:30px 34px 26px}
+.news-card-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.news-card-meta time{color:#858e84;font-size:12px;letter-spacing:.02em}
+.news-audience-label{display:inline-flex;align-items:center;padding:5px 9px;border-radius:3px;background:#f2efe7;color:#756748;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.news-card-content h2{margin:0 0 14px;color:var(--forest);font:500 clamp(26px,3vw,36px)/1.2 var(--serif);letter-spacing:-.025em;overflow-wrap:anywhere}
+.news-card-text{max-width:780px;color:#59665d;font-size:14px;line-height:1.85}
+.news-card-text p{margin:0 0 1.1em}
+.news-card-text p:last-child{margin-bottom:0}
+.news-card-read{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding-bottom:7px;border-bottom:1px solid var(--gold);color:var(--forest);font-size:11px;font-weight:700}
+.news-card-read span{font-size:15px;color:#a38b5e}
+.news-media{order:2;display:block;width:100%;min-width:0;background:#f1efe8}
+.news-media-image{display:grid;place-items:center;overflow:hidden;min-height:180px}
+.news-media-image img{display:block;width:100%;height:clamp(260px,48vw,620px);object-fit:contain;object-position:center;background:#f1efe8}
+.news-media-pdf{display:flex;flex-direction:column;gap:10px;padding:16px}
+.news-media-pdf iframe{display:block;width:100%;height:clamp(340px,55vw,680px);border:0;background:#fff}
+.news-media-open{align-self:flex-start;color:var(--forest);font-size:12px;font-weight:700}
+.news-card-comments{order:3}
+.news-card-comments:empty{display:none}
+.association-news-event{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding:15px 16px;background:#f5f2ea;border:1px solid #e8e2d5;border-radius:8px}
+.association-news-event-copy{display:grid;gap:4px;min-width:0}
+.association-news-event-copy>span{color:#8b8068;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.association-news-event-copy strong{color:var(--forest);font:600 16px/1.35 var(--serif)}
+.association-news-event-copy small{color:var(--muted);font-size:11px}
+.association-news-event>a{display:inline-flex;align-items:center;gap:8px;flex:none;color:var(--forest);font-size:11px;font-weight:700}
+.news-card-content .association-news-event{margin-top:22px}
+
+/* Startsida och nyhetsarkiv använder samma kort – bara sidlayouten skiljer sig */
+.news-section #association-news-list{display:block;width:100%;min-width:0}
+.news-home-layout>.news-card{grid-column:1}
+.news-latest{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#f4f1e9;border:1px solid #e6e3d9;border-radius:12px;box-shadow:0 8px 26px rgba(23,59,50,.04)}
+.news-latest-heading{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #e2dfd5;color:#76694e;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.news-ticker-item{display:flex;align-items:center;gap:12px;min-width:0;padding:14px 16px;border-bottom:1px solid #e2dfd5;color:var(--forest);transition:background .18s ease}
+.news-ticker-item:hover{background:#ebe9df}
+.news-ticker-number{flex:0 0 22px;color:#a38b5e;font:500 14px var(--serif)}
+.news-ticker-thumb,.news-ticker-thumb-pdf{display:block;width:52px;height:52px;flex:0 0 52px;object-fit:cover;border-radius:4px;background:#e8e5da}
+.news-ticker-thumb-pdf{display:grid;place-items:center;color:#756748;font-size:10px;font-weight:800;letter-spacing:.06em}
+.news-ticker-copy{display:grid;gap:4px;min-width:0}
+.news-ticker-copy time{color:#858d84;font-size:10px}
+.news-ticker-copy strong{display:block;color:var(--forest);font:600 14px/1.35 var(--serif);overflow-wrap:anywhere}
+.news-ticker-arrow{flex:0 0 auto;margin-left:auto;color:#a38b5e;font-size:16px}
+.news-ticker-all{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding:17px 20px;color:var(--forest);font-size:11px;font-weight:700}
+.news-empty{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:center;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.news-empty>span{color:#8a927f;font-size:10px;font-weight:700;letter-spacing:.15em}
+.news-empty h2{margin:0 0 5px;color:var(--forest);font:600 23px var(--serif)}
+.news-empty p{margin:0;color:var(--muted);font-size:13px}
+
+/* Nyhetsarkiv: en aktiv artikel med övriga nyheter i en sidokolumn */
 .news-archive-hero{padding:65px 0 44px;background:var(--cream)}
 .news-archive-hero h1{margin:0;color:var(--forest);font:500 clamp(38px,5vw,58px)/1.1 var(--serif)}
 .news-archive-hero p{margin:12px 0 0;color:var(--muted);font-size:14px}
-@media(max-width:800px){.association-news-list{grid-template-columns:1fr;gap:18px}.news-feature-content{padding:22px}.news-latest{padding-inline:18px}.archive-news-card{grid-template-columns:1fr}.archive-news-card .association-news-image{height:auto;min-height:0;aspect-ratio:16/9}.archive-news-content{padding:22px}}
+.archive-news-list{display:block;min-width:0;padding-bottom:90px}
+.archive-news-list.archive-news-detail-mode{width:min(1160px,calc(100% - 56px));max-width:1160px;margin-inline:auto}
+.archive-news-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start;width:100%;min-width:0}
+.archive-news-active{min-width:0}
+.archive-news-active .news-card{width:100%}
+.archive-news-ticker{position:sticky;top:112px}
+.archive-news-active .news-card-content{padding:32px 36px 28px}
+.archive-news-active .news-card-content h2{font-size:clamp(28px,3vw,40px)}
+.archive-news-active .news-card-text{font-size:15px}
+.archive-news-active .news-media-image img{height:min(68vh,680px)}
+.archive-news-active .news-card-comments{padding:24px 36px 30px;border-top:1px solid #e9e7df}
 
-
-/* Inloggade kommentarer på publika nyheter */
-.news-comments{margin-top:24px;padding-top:18px;border-top:1px solid #e6e5dc}
+/* Kommentarer visas enbart i den öppnade nyheten och endast för inloggade */
+.news-comments{margin:0}
 .news-comments-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.news-comments-heading h3{margin:0;color:var(--forest);font:500 19px/1.3 var(--serif)}
-.news-comments-heading span,.news-comment-meta time{color:#858d84;font-size:10px}
-.news-comment-list{display:grid;gap:12px;margin:14px 0}
-.news-comment{padding:12px 14px;background:#f7f6f1;border-left:2px solid #c6b58c}
+.news-comments-heading h3{margin:0;color:var(--forest);font:500 21px/1.3 var(--serif)}
+.news-comments-heading span,.news-comment-meta time{color:#858d84;font-size:11px}
+.news-comment-list{display:grid;gap:12px;margin:16px 0}
+.news-comment{padding:13px 15px;background:#f7f6f1;border-left:2px solid #c6b58c}
 .news-comment-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.news-comment-meta strong{font-size:11px;color:var(--forest)}
-.news-comment-meta time{font-size:9px}
-.news-comment-meta .news-comment-delete{margin-left:auto;border:0;background:none;color:#8a655d;font-size:10px;cursor:pointer}
-.news-comment>p{margin:7px 0 0;color:#58635a;font-size:12px;line-height:1.65;white-space:pre-line}
-.news-comments-empty{margin:12px 0;color:#858d84;font-size:11px}
-.news-comment-form{display:grid;gap:8px;margin-top:14px}
-.news-comment-form label{font-size:10px;font-weight:700;color:var(--forest)}
-.news-comment-form textarea{width:100%;min-height:76px;padding:11px 12px;border:1px solid #deded5;background:#fff;color:var(--forest);font:inherit;font-size:12px;resize:vertical}
-.news-comment-form button{justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:10px 13px;border:0;background:var(--forest);color:#fff;font-size:10px;font-weight:700;cursor:pointer}
+.news-comment-meta strong{color:var(--forest);font-size:12px}
+.news-comment-meta .news-comment-delete{margin-left:auto;border:0;background:none;color:#8a655d;font:600 11px var(--sans);cursor:pointer}
+.news-comment>p{margin:7px 0 0;color:#58635a;font-size:13px;line-height:1.7;white-space:pre-line}
+.news-comments-empty{margin:14px 0;color:#858d84;font-size:12px}
+.news-comment-form{display:grid;gap:9px;margin-top:18px}
+.news-comment-form label{color:var(--forest);font-size:11px;font-weight:700}
+.news-comment-form textarea{width:100%;min-height:90px;padding:12px 13px;border:1px solid #deded5;border-radius:6px;background:#fff;color:var(--forest);font:inherit;font-size:13px;resize:vertical}
+.news-comment-form button{justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:11px 15px;border:0;border-radius:4px;background:var(--forest);color:#fff;font-size:11px;font-weight:700;cursor:pointer}
 .news-comment-form button:disabled{opacity:.55;cursor:wait}
-.news-comment-form button .lucide{width:14px;height:14px}
-.news-comment-feedback{margin:0;color:#8a655d;font-size:10px}
-.news-audience-label{display:inline-block;margin-top:9px;padding:4px 7px;background:#f1eee5;color:#7a6a4b;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.news-comment-feedback{margin:0;color:#8a655d;font-size:11px}
 
-
-/* Bildnyheter – affischen är innehållet och ska alltid visas i sin helhet. */
-.news-feature-image-poster{width:100%;height:auto;max-height:68vh;min-height:0;aspect-ratio:auto;object-fit:contain;object-position:center;background:#eeece5}
-.news-featured-poster .news-feature-content{padding-top:20px}
-.archive-news-card-poster{display:flex;flex-direction:column}
-.archive-news-card-poster .association-news-image-poster{display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;object-fit:contain;background:#f2f0e9}
-.archive-news-card-poster .archive-news-content{padding:22px 26px}
-.archive-news-card-poster .archive-news-content h2{margin-bottom:0}
-@media(max-width:800px){
- .news-feature-image-poster{width:100%;height:auto;max-height:68vh;min-height:0;aspect-ratio:auto;object-fit:contain;object-position:center;background:#eeece5}
- .archive-news-card-poster .archive-news-content{padding:18px}
-}
-
-
-/* Nyhetsflöde: separat detaljvy och tydlig bildindikator i tickern */
-.news-ticker-item.has-image{grid-template-columns:28px 38px minmax(0,1fr) 16px}
-.news-ticker-thumb{display:block;width:38px;height:38px;object-fit:cover;border-radius:3px;background:#e8e7dc}
-.archive-news-detail-mode{max-width:980px;margin-inline:auto}
-.archive-news-card-single{display:flex;flex-direction:column;gap:0}
-.archive-news-card-single.archive-news-card-poster .archive-news-content{padding:0 0 22px}
-.archive-news-card-single .archive-news-content{padding:0 0 24px}
-.archive-news-card-single .association-news-image{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;object-fit:contain}
-.archive-news-card-single .association-news-image-poster{width:100%;height:auto;max-height:68vh;min-height:0;object-fit:contain;object-position:center;background:#eeece5}
-.archive-news-card-single .archive-news-content h2{margin:10px 0 14px}
-.news-back-link{display:inline-block;margin:0 0 20px;color:#8b8068;font-size:12px;font-weight:700;text-decoration:none}
-.news-back-link:hover{text-decoration:underline}
-.archive-news-card-poster:not(.archive-news-card-single) .archive-news-content{order:0}
-.archive-news-card-poster:not(.archive-news-card-single) .association-news-image-poster{width:100%;height:220px;min-height:0;object-fit:contain;object-position:center;background:#eeece5}
-.archive-news-card-poster .news-comments{margin:22px 26px 26px}
-@media(max-width:800px){.news-ticker-item.has-image{grid-template-columns:24px 34px minmax(0,1fr) 14px}.news-ticker-thumb{width:34px;height:34px}.archive-news-card-single .archive-news-content{padding:0 0 20px}}
-
-
-/* A4-affischer visas kompakt i nyhetsflödet; originalet öppnas separat. */
-.news-feature-image-link{display:block;width:100%;background:#eeece5}
-.news-feature-image-poster{width:100%;height:auto;max-height:68vh;min-height:0;aspect-ratio:auto;object-fit:contain;object-position:center;background:#eeece5}
-.archive-news-image-link{display:block;min-width:0;background:#eeece5}
-.archive-news-card-poster:not(.archive-news-card-single) .association-news-image-poster{width:100%;height:220px;min-height:0;object-fit:contain;object-position:center;background:#eeece5}
-.archive-news-card-single .association-news-image-poster{width:100%;height:auto;max-height:68vh;min-height:0;object-fit:contain;object-position:center;background:#eeece5}
-.association-news-pdf-preview{display:flex;flex-direction:column;gap:8px;padding:12px;background:#eeece5}
-.association-news-pdf-preview>span{font-size:10px;font-weight:700;letter-spacing:.12em;color:#82765f}
-.association-news-pdf-preview iframe{width:100%;height:min(68vh,680px);min-height:360px;border:0;background:#fff}
-.association-news-pdf-preview>a{align-self:flex-start;color:var(--forest);font-size:12px;font-weight:700}
-.news-ticker-thumb-pdf{display:grid;place-items:center;background:#e8e2d4;color:#746044;font-size:10px;font-weight:800;letter-spacing:.05em}
-@media(max-width:800px){
- .news-feature-image-poster,.archive-news-card-single .association-news-image-poster{width:100%;height:auto;max-height:68vh;min-height:0;object-fit:contain;object-position:center;background:#eeece5}
- .archive-news-card-poster:not(.archive-news-card-single) .association-news-image-poster{width:100%;height:220px;min-height:0;object-fit:contain;object-position:center;background:#eeece5}
- .association-news-pdf-preview iframe{height:60vh;min-height:300px}
-}
-
-@media(min-width:801px){
- .news-feature-image-poster{width:100%;height:auto;max-height:68vh;min-height:0;aspect-ratio:auto;object-fit:contain;object-position:center;background:#eeece5}
- .archive-news-card-single .association-news-image-poster{width:100%;height:auto;max-height:68vh;min-height:0;object-fit:contain;object-position:center;background:#eeece5}
-}
-.archive-news-card-poster:not(.archive-news-card-single) .association-news-pdf-preview iframe{height:220px;min-height:180px}
-.archive-news-card-single .association-news-pdf-preview iframe{height:min(68vh,620px);min-height:300px}
-
-
-/* Tydliga miniatyrer i listan FLER NYHETER */
-.news-ticker-item.has-image{
-  grid-template-columns:28px 56px minmax(0,1fr) 16px;
-  align-items:center;
-  gap:12px;
-}
-.news-ticker-thumb{
-  display:block;
-  width:56px;
-  height:56px;
-  min-width:56px;
-  object-fit:contain;
-  object-position:center;
-  border-radius:4px;
-  background:#e8e7dc;
-}
-.news-ticker-thumb-pdf{
-  display:grid;
-  place-items:center;
-  width:56px;
-  height:56px;
-  min-width:56px;
-  border-radius:4px;
-  background:#e8e2d4;
-  color:#746044;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:.05em;
-}
-.news-ticker-copy{min-width:0}
-.news-ticker-copy strong{display:block;overflow-wrap:anywhere}
-@media(max-width:800px){
-  .news-ticker-item.has-image{grid-template-columns:24px 52px minmax(0,1fr) 14px;gap:10px}
-  .news-ticker-thumb,.news-ticker-thumb-pdf{width:52px;height:52px;min-width:52px}
-}
-
-
-/* Luft och invändig marginal i den öppnade nyhetsartikeln */
-.archive-news-card-single .archive-news-content{
-  width:100%;
-  padding:30px 36px 34px;
-}
-.archive-news-card-single .archive-news-content .news-back-link{margin-bottom:22px}
-.archive-news-card-single .archive-news-content time{display:inline-block;margin-right:10px}
-.archive-news-card-single .archive-news-content h2{margin:12px 0 16px}
-.archive-news-card-single .archive-news-content>p{margin:0;line-height:1.85}
-.archive-news-card-single .archive-news-content .news-comments{margin-top:28px;padding-top:22px}
-@media(max-width:800px){
-  .archive-news-card-single .archive-news-content{padding:24px 22px 28px}
-  .archive-news-card-single .archive-news-content .news-comments{margin-top:24px;padding-top:18px}
-}
-
-
-/* Sammanhållen nyhetsdesign: konsekventa kvadratiska bildytor */
-.news-featured{display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:10px;box-shadow:0 8px 26px rgba(23,59,50,.055)}
-.news-feature-image-link{display:block;width:100%;aspect-ratio:1/1;overflow:hidden;background:#e8e7dc}
-.news-feature-image{display:block;width:100%;height:100%;min-height:0;aspect-ratio:1/1;object-fit:cover;object-position:center}
-.news-feature-image-poster{width:100%;height:100%;max-height:none;aspect-ratio:1/1;object-fit:cover}
-.news-feature-content{padding:27px 30px 30px}
-.news-latest{border-radius:10px;overflow:hidden;box-shadow:0 8px 26px rgba(23,59,50,.045)}
-.archive-news-list{gap:24px}
-.archive-news-card,.archive-news-card-poster,.archive-news-card-single{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #e6e5dc;border-radius:10px;background:#fff;box-shadow:0 8px 26px rgba(23,59,50,.045)}
-.archive-news-content,.archive-news-card-poster .archive-news-content,.archive-news-card-single .archive-news-content{width:100%;padding:26px 30px 24px}
-.archive-news-content h2{margin:8px 0 12px}
-.archive-news-content>p{max-width:780px;font-size:14px;line-height:1.8}
-.archive-news-image-link{display:block;width:100%;height:auto;aspect-ratio:1/1;overflow:hidden;background:#e8e7dc}
-.archive-news-card .association-news-image,.archive-news-card-single .association-news-image,.archive-news-card-poster .association-news-image-poster,.archive-news-card-single .association-news-image-poster{display:block;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:1/1;object-fit:cover;object-position:center;background:#e8e7dc}
-.archive-news-card-poster .news-comments,.archive-news-card .news-comments{margin:0;padding:22px 30px 26px;border-top:1px solid #e9e7df}
-.archive-news-card-single .archive-news-content{padding:30px 36px 26px}
-.archive-news-card-single .archive-news-image-link{width:100%;height:auto;aspect-ratio:1/1}
-.archive-news-card-single .association-news-image{width:100%;height:100%;max-height:none;aspect-ratio:1/1;object-fit:cover}
-.archive-news-card-single .news-comments{margin:0;padding:24px 36px 30px}
-.association-news-pdf-preview{width:100%;aspect-ratio:1/1;min-height:0;padding:18px;overflow:hidden}
-.association-news-pdf-preview iframe{width:100%;height:100%;min-height:0;flex:1}
-@media(max-width:800px){
- .news-feature-image-link{aspect-ratio:1/1}
- .news-feature-content{padding:22px}
- .archive-news-content,.archive-news-card-poster .archive-news-content,.archive-news-card-single .archive-news-content{padding:22px 20px 20px}
- .archive-news-card .news-comments,.archive-news-card-poster .news-comments{padding:18px 20px 22px}
- .archive-news-card-single .news-comments{padding:20px}
- .archive-news-card-single .archive-news-content{padding:23px 20px 20px}
- .association-news-pdf-preview{aspect-ratio:1/1}
-}
-
-
-/* Slutlig gemensam layout för alla nyhetskort och kommentarspartier */
-.archive-news-card,
-.archive-news-card-poster,
-.archive-news-card-single{
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-  overflow:hidden;
-  border:1px solid #e6e5dc;
-  border-radius:12px;
-  background:#fff;
-  box-shadow:0 8px 26px rgba(23,59,50,.05);
-}
-.archive-news-content,
-.archive-news-card-poster .archive-news-content,
-.archive-news-card-single .archive-news-content{
-  box-sizing:border-box;
-  width:100%;
-  padding:30px 36px 26px;
-}
-.archive-news-content .news-back-link{margin:0 0 22px}
-.archive-news-content time{display:block;margin:0 0 8px}
-.archive-news-content h2{margin:8px 0 14px}
-.archive-news-content>p{max-width:780px;margin:0;line-height:1.85}
-.archive-news-image-link{
-  display:block;
-  width:100%;
-  aspect-ratio:1/1;
-  overflow:hidden;
-  background:#e8e7dc;
-}
-.archive-news-card .association-news-image,
-.archive-news-card-single .association-news-image,
-.archive-news-card-poster .association-news-image-poster,
-.archive-news-card-single .association-news-image-poster{
-  display:block;
-  width:100%;
-  height:100%;
-  min-height:0;
-  max-height:none;
-  aspect-ratio:1/1;
-  object-fit:cover;
-  object-position:center;
-}
-.archive-news-comments{
-  box-sizing:border-box;
-  width:100%;
-  padding:24px 36px 30px;
-  border-top:1px solid #e9e7df;
-}
-.archive-news-comments .news-comments{margin:0;padding:0;border:0}
-.archive-news-comments .news-comments-heading{margin:0}
-.archive-news-comments .news-comment-form{margin-top:16px}
-.archive-news-comments .news-comment-list{margin:16px 0}
-.archive-news-comments .news-comments-empty{margin:14px 0}
-@media(max-width:800px){
-  .archive-news-content,
-  .archive-news-card-poster .archive-news-content,
-  .archive-news-card-single .archive-news-content{padding:23px 21px 21px}
-  .archive-news-comments{padding:20px 21px 24px}
-}
-
-
-/* Datumet ska vara en egen tydlig rad ovanför nyhetsrubriken */
-.archive-news-content time{
-  display:block;
-  width:100%;
-  margin:0 0 12px;
-  color:#858d84;
-  font-size:12px;
-  line-height:1.5;
-  letter-spacing:.04em;
-}
-.archive-news-content .news-back-link{
-  display:inline-flex;
-  width:max-content;
-  margin:0 0 24px;
-}
-.archive-news-content h2{
-  display:block;
-  margin:0 0 14px;
-}
-@media(max-width:800px){
-  .archive-news-content time{margin-bottom:10px;font-size:12px}
-  .archive-news-content .news-back-link{margin-bottom:20px}
-}
-
-
-/* REN OCH LAGOM NYHETSLAYOUT – sista gemensamma regler */
-.archive-news-list{display:grid;gap:22px}
-.archive-news-card:not(.archive-news-card-single){
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 220px;
-  grid-template-areas:"content image" "comments comments";
-  align-items:center;
-  gap:0 24px;
-  padding:22px 24px;
-}
-.archive-news-card:not(.archive-news-card-single) .archive-news-content{
-  grid-area:content;
-  padding:8px 0;
-  min-width:0;
-}
-.archive-news-card:not(.archive-news-card-single) .archive-news-image-link,
-.archive-news-card:not(.archive-news-card-single)>.association-news-pdf-preview{
-  grid-area:image;
-  width:220px;
-  height:220px;
-  max-width:100%;
-  aspect-ratio:1/1;
-  justify-self:end;
-  overflow:hidden;
-  border-radius:6px;
-}
-.archive-news-card:not(.archive-news-card-single) .association-news-image,
-.archive-news-card:not(.archive-news-card-single) .association-news-image-poster{
-  display:block;
-  width:100%;
-  height:100%;
-  max-height:none;
-  min-height:0;
-  aspect-ratio:1/1;
-  object-fit:cover;
-}
-.archive-news-card:not(.archive-news-card-single)>.association-news-pdf-preview{
-  display:flex;
-  flex-direction:column;
-  padding:10px;
-}
-.archive-news-card:not(.archive-news-card-single)>.association-news-pdf-preview iframe{
-  flex:1;
-  width:100%;
-  height:100%;
-  min-height:0;
-}
-.archive-news-card:not(.archive-news-card-single) .archive-news-comments{
-  grid-area:comments;
-  width:100%;
-  margin-top:18px;
-  padding:18px 0 0;
-}
-.archive-news-card-single{
-  display:flex;
-  flex-direction:column;
-  align-items:stretch;
-  gap:0;
-  padding:0;
-}
-.archive-news-detail-mode{width:min(100%,900px);margin-inline:auto}
-.archive-news-card-single .archive-news-content{
-  padding:28px 34px 20px;
-}
-.archive-news-card-single .archive-news-image-link,
-.archive-news-card-single>.association-news-pdf-preview{
-  display:block;
-  width:min(100% - 68px,460px);
-  height:auto;
-  aspect-ratio:1/1;
-  margin:0 auto 26px;
-  overflow:hidden;
-  border-radius:6px;
-}
-.archive-news-card-single .association-news-image,
-.archive-news-card-single .association-news-image-poster{
-  display:block;
-  width:100%;
-  height:100%;
-  max-height:none;
-  min-height:0;
-  aspect-ratio:1/1;
-  object-fit:cover;
-}
-.archive-news-card-single>.association-news-pdf-preview{
-  display:flex;
-  flex-direction:column;
-  height:auto;
-  min-height:0;
-  aspect-ratio:1/1;
-  padding:14px;
-}
-.archive-news-card-single>.association-news-pdf-preview iframe{
-  flex:1;
-  width:100%;
-  height:100%;
-  min-height:0;
-}
-.archive-news-card-single .archive-news-comments{
-  padding:22px 34px 28px;
-}
-.archive-news-content time{display:block;margin:0 0 9px}
-.archive-news-content h2{margin:0 0 13px}
-@media(max-width:700px){
-  .archive-news-card:not(.archive-news-card-single){
-    grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"content" "image" "comments";
-    gap:14px;
-    padding:19px;
-  }
-  .archive-news-card:not(.archive-news-card-single) .archive-news-image-link,
-  .archive-news-card:not(.archive-news-card-single)>.association-news-pdf-preview{
-    width:min(100%,280px);
-    height:auto;
-    aspect-ratio:1/1;
-    justify-self:start;
-  }
-  .archive-news-card:not(.archive-news-card-single) .archive-news-comments{margin-top:4px;padding-top:16px}
-  .archive-news-card-single .archive-news-content{padding:22px 20px 16px}
-  .archive-news-card-single .archive-news-image-link,
-  .archive-news-card-single>.association-news-pdf-preview{
-    width:calc(100% - 40px);
-    max-width:380px;
-    margin-bottom:20px;
-  }
-  .archive-news-card-single .archive-news-comments{padding:18px 20px 22px}
-}
-
-
-/* Detaljvy: behåll samma formspråk, men visa hela affischen utan beskärning */
-.archive-news-card-single .archive-news-image-link{
-  width:min(100% - 68px,460px);
-  height:auto;
-  aspect-ratio:1/1;
-  background:#f4f1e9;
-}
-.archive-news-card-single .association-news-image-poster{
-  width:100%;
-  height:100%;
-  aspect-ratio:1/1;
-  object-fit:contain;
-  object-position:center;
-  background:#f4f1e9;
+@media(max-width:900px){
+  .news-home-layout{grid-template-columns:minmax(0,1fr);gap:18px}
+  .news-home-layout>.news-card,.news-home-layout>.news-latest{grid-column:1}
+  .archive-news-layout{grid-template-columns:minmax(0,1fr)}
+  .archive-news-ticker{position:static}
 }
 @media(max-width:700px){
-  .archive-news-card-single .archive-news-image-link{
-    width:calc(100% - 40px);
-    max-width:380px;
-    aspect-ratio:1/1;
-  }
-}
-
-
-/* Nyhetsarkiv: en aktiv artikel och en kompakt ticker med övriga nyheter */
-.archive-news-list.archive-news-detail-mode{width:min(1160px,calc(100% - 56px));max-width:1160px;min-width:0;margin-inline:auto;box-sizing:border-box}
-.archive-news-layout{display:grid;width:100%;min-width:0;grid-template-columns:minmax(0,1fr) 330px;gap:26px;align-items:start}
-.archive-news-active{width:100%;min-width:0}
-.archive-news-active .archive-news-card-single{width:100%;margin:0}
-.archive-news-active .archive-news-content{padding:30px 36px 26px}
-.archive-news-active .archive-news-fulltext p{max-width:780px;margin:0 0 1.15em;line-height:1.85;white-space:pre-line}
-.archive-news-active .archive-news-fulltext p:last-child{margin-bottom:0}
-.archive-news-active .archive-news-card-single .archive-news-image-link{width:min(100% - 68px,560px);margin:0 auto 28px}
-.archive-news-active .archive-news-card-single .association-news-image-poster{object-fit:contain;background:#f4f1e9}
-.archive-news-ticker{position:sticky;top:112px;background:#fff;border:1px solid #e6e5dc}
-.archive-news-ticker .news-latest-heading{display:flex;justify-content:space-between;padding:19px 20px;border-bottom:1px solid #e9e7df;font-size:10px;letter-spacing:.16em;font-weight:700;color:var(--forest)}
-.archive-news-ticker .news-ticker-item{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #eeede7}
-.archive-news-ticker .news-ticker-item:last-of-type{border-bottom:0}
-.archive-news-ticker .news-ticker-copy{min-width:0;display:grid;gap:4px}
-.archive-news-ticker .news-ticker-copy time{font-size:10px;color:#858d84}
-.archive-news-ticker .news-ticker-copy strong{font:500 15px/1.35 var(--serif);color:var(--forest)}
-.archive-news-ticker .news-ticker-number{font-size:10px;color:#9a8b6b}
-.archive-news-ticker .news-ticker-thumb{width:54px;height:54px;flex:0 0 54px;object-fit:cover;border-radius:4px}
-.archive-news-ticker .news-ticker-thumb-pdf{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;background:var(--cream);font-size:10px;font-weight:700;color:var(--forest)}
-.archive-news-ticker .news-ticker-item>i{margin-left:auto;flex:0 0 auto;color:#a18c61}
-.archive-news-ticker .news-ticker-item:hover{background:#f8f7f2}
-.archive-news-ticker .news-ticker-empty{padding:16px 20px;color:var(--muted);font-size:13px}
-@media(max-width:900px){.archive-news-layout{grid-template-columns:minmax(0,1fr)}.archive-news-ticker{position:static}.archive-news-ticker .news-ticker-item{padding:13px 18px}}
-@media(max-width:700px){.archive-news-list.archive-news-detail-mode{width:100%;margin:0}.archive-news-active .archive-news-content{padding:23px 21px 20px}.archive-news-active .archive-news-card-single .archive-news-image-link{width:calc(100% - 40px);max-width:460px}}
-
-
-/* Startsidan: huvudnyhet och ticker hålls i varsin kolumn */
-.news-section #association-news-list{
-  display:grid;
-  width:100%;
-  min-width:0;
-  grid-template-columns:minmax(0,1.65fr) minmax(270px,.85fr);
-  gap:34px;
-  align-items:start;
-}
-.news-section #association-news-list > .news-featured{
-  grid-column:1;
-  width:100%;
-  min-width:0;
-}
-.news-section #association-news-list > .news-latest{
-  grid-column:2;
-  width:100%;
-  min-width:0;
-  align-self:start;
-}
-@media(max-width:800px){
-  .news-section #association-news-list{
-    grid-template-columns:minmax(0,1fr);
-    gap:18px;
-  }
-  .news-section #association-news-list > .news-featured,
-  .news-section #association-news-list > .news-latest{
-    grid-column:1;
-  }
-}
-
-
-/* Startsidan: begränsa huvudnyhetens bild så text och nyhetslista får balans */
-.news-section .news-featured:not(.news-featured-poster) .news-feature-image-link{
-  width:100%;
-  height:clamp(230px,28vw,360px);
-  aspect-ratio:auto;
-  overflow:hidden;
-}
-.news-section .news-featured:not(.news-featured-poster) .news-feature-image{
-  width:100%;
-  height:100%;
-  aspect-ratio:auto;
-  object-fit:cover;
-}
-.news-section .news-featured-poster .news-feature-image-link{
-  width:100%;
-  height:clamp(250px,30vw,390px);
-  aspect-ratio:auto;
-  overflow:hidden;
-  background:#eeece5;
-}
-.news-section .news-featured-poster .news-feature-image{
-  width:100%;
-  height:100%;
-  max-height:100%;
-  aspect-ratio:auto;
-  object-fit:contain;
-  object-position:center;
-  background:#eeece5;
-}
-@media(max-width:800px){
-  .news-section .news-featured:not(.news-featured-poster) .news-feature-image-link{
-    height:clamp(190px,58vw,290px);
-  }
-  .news-section .news-featured-poster .news-feature-image-link{
-    height:clamp(220px,70vw,320px);
-  }
-}
-
-
-/* Nyhetsarkivets detaljvy använder samma centrerade sidbredd som övriga sidor */
-@media(max-width:800px){
-  .archive-news-list.archive-news-detail-mode{
-    width:min(calc(100% - 40px),600px);
-    max-width:600px;
-    margin-inline:auto;
-  }
+  .news-card{border-radius:9px}
+  .news-card-content{padding:22px 20px 20px}
+  .news-card-content h2{font-size:27px}
+  .news-card-text{font-size:13px}
+  .news-media-image img{height:clamp(220px,70vw,460px)}
+  .news-media-pdf{padding:10px}
+  .news-media-pdf iframe{height:60vh;min-height:300px}
+  .association-news-event{align-items:flex-start;flex-direction:column}
+  .association-news-event>a{padding-top:2px}
+  .archive-news-list.archive-news-detail-mode{width:calc(100% - 40px);max-width:600px}
+  .archive-news-active .news-card-content{padding:23px 21px 20px}
+  .archive-news-active .news-card-comments{padding:20px 21px 24px}
+  .archive-news-active .news-media-image img{height:clamp(220px,70vw,480px)}
+  .news-empty{grid-template-columns:1fr;gap:8px}
 }
