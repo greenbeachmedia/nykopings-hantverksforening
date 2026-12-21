@@ -253,9 +253,15 @@ async function loadAssociationNews() {
   if (sequence !== renderSequence) return;
 
   if (isArchive) {
-    const requestedId = decodeURIComponent(location.hash.replace(/^#news-/, ""));
-    const selected = rows.find(row => String(row.id) === requestedId) || rows[0];
+    const requestedId = location.hash.startsWith("#news-") ? location.hash.slice(6) : "";
+    const selected = requestedId
+      ? rows.find(row => String(row.id) === requestedId)
+      : rows[0];
     host.classList.add("archive-news-detail-mode");
+    if (!selected) {
+      host.innerHTML = '<div class="news-empty"><span>NYHETER</span><div><h2>Nyheten kan inte visas</h2><p>Den kan vara borttagen eller så saknar du behörighet att läsa den.</p><a class="news-card-read" href="nyheter.html">Visa tillgängliga nyheter</a></div></div>';
+      return;
+    }
     host.innerHTML = '<div class="archive-news-layout' + (rows.length > 1 ? " has-ticker" : " single-news") + '"><div class="archive-news-active">' +
       renderCard(selected, { comments, eventById }) +
       '</div>' + renderTicker(rows, selected.id) + '</div>';
