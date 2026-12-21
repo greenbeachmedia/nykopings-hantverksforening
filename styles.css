@@ -965,3 +965,19 @@
   .news-ticker-item.has-image{grid-template-columns:24px 52px minmax(0,1fr) 14px;gap:10px}
   .news-ticker-thumb,.news-ticker-thumb-pdf{width:52px;height:52px;min-width:52px}
 }
+
+
+/* Luft och invändig marginal i den öppnade nyhetsartikeln */
+.archive-news-card-single .archive-news-content{
+  width:100%;
+  padding:30px 36px 34px;
+}
+.archive-news-card-single .archive-news-content .news-back-link{margin-bottom:22px}
+.archive-news-card-single .archive-news-content time{display:inline-block;margin-right:10px}
+.archive-news-card-single .archive-news-content h2{margin:12px 0 16px}
+.archive-news-card-single .archive-news-content>p{margin:0;line-height:1.85}
+.archive-news-card-single .archive-news-content .news-comments{margin-top:28px;padding-top:22px}
+@media(max-width:800px){
+  .archive-news-card-single .archive-news-content{padding:24px 22px 28px}
+  .archive-news-card-single .archive-news-content .news-comments{margin-top:24px;padding-top:18px}
+}
