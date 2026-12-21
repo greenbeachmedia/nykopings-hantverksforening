@@ -89,20 +89,27 @@ async function loadAssociationNews() {
     refreshNewsLucide(); return;
   }
   if (isArchive) {
-    host.innerHTML = rows.map(row => {
+    const requestedId = decodeURIComponent(location.hash.replace(/^#news-/, ""));
+    const selected = requestedId ? rows.find(row => String(row.id) === requestedId) : null;
+    const visibleRows = selected ? [selected] : rows;
+    host.classList.toggle("archive-news-detail-mode", Boolean(selected));
+    host.innerHTML = visibleRows.map(row => {
       const isImageNews = Boolean(row.image_url && !String(row.body || "").trim() && !String(row.summary || "").trim());
       const image = row.image_url ? '<img class="association-news-image' + (isImageNews ? ' association-news-image-poster' : '') + '" src="' + newsEscape(row.image_url) + '" alt="' + newsEscape(row.image_caption || row.title) + '" loading="lazy">' : "";
       const audience = row.audience === "public" ? "" : '<span class="news-audience-label">För inloggade</span>';
       const text = String(row.body || row.summary || "").trim();
-      return '<article class="archive-news-card' + (isImageNews ? ' archive-news-card-poster' : '') + '" id="news-' + newsEscape(row.id) + '">' + image + '<div class="archive-news-content"><time>' + newsEscape(newsDate(row.published_at)) + '</time>' + audience + '<h2>' + newsEscape(row.title) + '</h2>' + (text ? '<p>' + newsEscape(text) + '</p>' : '') + eventMarkup(row,eventById) + commentsMarkup(row,comments) + '</div></article>';
+      const content = '<div class="archive-news-content"><a class="news-back-link" href="nyheter.html">← Alla nyheter</a><time>' + newsEscape(newsDate(row.published_at)) + '</time>' + audience + '<h2>' + newsEscape(row.title) + '</h2>' + (text ? '<p>' + newsEscape(text) + '</p>' : '') + eventMarkup(row,eventById) + (isImageNews ? '' : commentsMarkup(row,comments)) + '</div>';
+      return '<article class="archive-news-card' + (isImageNews ? ' archive-news-card-poster' : '') + (selected ? ' archive-news-card-single' : '') + '" id="news-' + newsEscape(row.id) + '">' + (isImageNews ? content + image + commentsMarkup(row,comments) : image + content) + '</article>';
     }).join("");
+    if (selected) window.scrollTo({top:0,behavior:"instant"});
   } else {
     const [featured,...latest] = rows;
     const isImageNews = Boolean(featured.image_url && !String(featured.body || "").trim() && !String(featured.summary || "").trim());
     const image = featured.image_url ? '<img class="news-feature-image' + (isImageNews ? ' news-feature-image-poster' : '') + '" src="' + newsEscape(featured.image_url) + '" alt="' + newsEscape(featured.image_caption || featured.title) + '" loading="eager">' : '<div class="news-feature-image news-feature-image-empty" aria-hidden="true"><span>NYTT FRÅN FÖRENINGEN</span></div>';
     const excerpt = newsExcerpt(featured,300);
-    const lead = '<article class="news-featured' + (isImageNews ? ' news-featured-poster' : '') + '">' + image + '<div class="news-feature-content"><p class="news-feature-label">' + (isImageNews ? 'BILDNYHET' : 'SENASTE NYTT') + '</p><time>' + newsEscape(newsDate(featured.published_at)) + '</time><h3>' + newsEscape(featured.title) + '</h3>' + (excerpt ? '<p class="news-feature-excerpt">' + newsEscape(excerpt) + '</p>' : '') + eventMarkup(featured,eventById) + '<a class="news-feature-read" href="nyheter.html#news-' + encodeURIComponent(featured.id) + '">' + (isImageNews ? 'Visa nyheten' : 'Läs hela nyheten') + ' <i data-lucide="arrow-up-right"></i></a>' + commentsMarkup(featured,comments) + '</div></article>';
-    const ticker = '<aside class="news-latest" aria-label="Fem senaste nyheterna"><div class="news-latest-heading"><span>FLER NYHETER</span><span>01 — 05</span></div>' + (latest.length ? latest.map((row,index) => '<a class="news-ticker-item" href="nyheter.html#news-' + encodeURIComponent(row.id) + '"><span class="news-ticker-number">' + String(index+1).padStart(2,"0") + '</span><span class="news-ticker-copy"><time>' + newsEscape(newsDate(row.published_at)) + '</time><strong>' + newsEscape(row.title) + '</strong></span><i data-lucide="arrow-up-right"></i></a>').join("") : '<p class="news-ticker-empty">Fler nyheter publiceras här.</p>') + '<a class="news-ticker-all" href="nyheter.html">Visa alla nyheter <i data-lucide="arrow-right"></i></a></aside>';
+    const featureContent = '<div class="news-feature-content"><p class="news-feature-label">' + (isImageNews ? 'BILDNYHET' : 'SENASTE NYTT') + '</p><time>' + newsEscape(newsDate(featured.published_at)) + '</time><h3>' + newsEscape(featured.title) + '</h3>' + (excerpt ? '<p class="news-feature-excerpt">' + newsEscape(excerpt) + '</p>' : '') + eventMarkup(featured,eventById) + '<a class="news-feature-read" href="nyheter.html#news-' + encodeURIComponent(featured.id) + '">' + (isImageNews ? 'Visa nyheten' : 'Läs hela nyheten') + ' <i data-lucide="arrow-up-right"></i></a>' + commentsMarkup(featured,comments) + '</div>';
+    const lead = '<article class="news-featured' + (isImageNews ? ' news-featured-poster' : '') + '">' + (isImageNews ? featureContent + image : image + featureContent) + '</article>';
+    const ticker = '<aside class="news-latest" aria-label="Fem senaste nyheterna"><div class="news-latest-heading"><span>FLER NYHETER</span><span>01 — 05</span></div>' + (latest.length ? latest.map((row,index) => '<a class="news-ticker-item' + (row.image_url ? ' has-image' : '') + '" href="nyheter.html#news-' + encodeURIComponent(row.id) + '"><span class="news-ticker-number">' + String(index+1).padStart(2,"0") + '</span>' + (row.image_url ? '<img class="news-ticker-thumb" src="' + newsEscape(row.image_url) + '" alt="" loading="lazy">' : '') + '<span class="news-ticker-copy"><time>' + newsEscape(newsDate(row.published_at)) + '</time><strong>' + newsEscape(row.title) + '</strong></span><i data-lucide="arrow-up-right"></i></a>').join("") : '<p class="news-ticker-empty">Fler nyheter publiceras här.</p>') + '<a class="news-ticker-all" href="nyheter.html">Visa alla nyheter <i data-lucide="arrow-right"></i></a></aside>';
     newsHost.innerHTML = lead + ticker;
   }
   await bindCommentActions(rows);
