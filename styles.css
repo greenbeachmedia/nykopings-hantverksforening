@@ -1257,7 +1257,7 @@
 
 
 /* Nyhetsarkiv: en aktiv artikel och en kompakt ticker med övriga nyheter */
-.archive-news-list.archive-news-detail-mode{width:100%;max-width:none;min-width:0;margin:0}
+.archive-news-list.archive-news-detail-mode{width:min(1160px,calc(100% - 56px));max-width:1160px;min-width:0;margin-inline:auto;box-sizing:border-box}
 .archive-news-layout{display:grid;width:100%;min-width:0;grid-template-columns:minmax(0,1fr) 330px;gap:26px;align-items:start}
 .archive-news-active{width:100%;min-width:0}
 .archive-news-active .archive-news-card-single{width:100%;margin:0}
@@ -1350,5 +1350,15 @@
   }
   .news-section .news-featured-poster .news-feature-image-link{
     height:clamp(220px,70vw,320px);
+  }
+}
+
+
+/* Nyhetsarkivets detaljvy använder samma centrerade sidbredd som övriga sidor */
+@media(max-width:800px){
+  .archive-news-list.archive-news-detail-mode{
+    width:min(calc(100% - 40px),600px);
+    max-width:600px;
+    margin-inline:auto;
   }
 }
