@@ -128,7 +128,7 @@ async function fetchLinkedEvents(rows) {
   if (!ids.length) return events;
   const { data, error } = await newsClient.from("association_events")
     .select("id,title,starts_at,location,audience,status")
-    .in("id", ids).eq("audience", "public").in("status", ["published", "cancelled"]);
+    .in("id", ids).in("status", ["published", "cancelled"]);
   if (!error) (data || []).forEach(event => events.set(event.id, event));
   return events;
 }
