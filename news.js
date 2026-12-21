@@ -84,7 +84,7 @@ function renderEvent(row, eventById) {
     '<div class="association-news-event-copy"><span>Anknutet evenemang</span><strong>' + escapeHtml(event.title) + '</strong>' +
     '<small>' + escapeHtml(date) + (event.location ? ' · ' + escapeHtml(event.location) : "") +
     (event.status === "cancelled" ? " · Inställt" : "") + '</small></div>' +
-    '<a href="?event=' + encodeURIComponent(event.id) + '#evenemang">Läs mer om evenemanget <span aria-hidden="true">→</span></a>' +
+    '<a href="index.html?event=' + encodeURIComponent(event.id) + '#evenemang">Läs mer om evenemanget <span aria-hidden="true">→</span></a>' +
     '</aside>';
 }
 
