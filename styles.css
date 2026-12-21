@@ -903,3 +903,21 @@
 .archive-news-card-poster:not(.archive-news-card-single) .association-news-image-poster{order:1}
 .archive-news-card-poster .news-comments{margin:22px 26px 26px}
 @media(max-width:800px){.news-ticker-item.has-image{grid-template-columns:24px 34px minmax(0,1fr) 14px}.news-ticker-thumb{width:34px;height:34px}.archive-news-card-single .archive-news-content{padding:0 0 20px}}
+
+
+/* A4-affischer visas kompakt i nyhetsflödet; originalet öppnas separat. */
+.news-feature-image-link{display:block;width:100%;background:#eeece5}
+.news-feature-image-poster{width:100%;height:min(68vh,680px);min-height:320px;aspect-ratio:auto;object-fit:contain;background:#eeece5}
+.archive-news-image-link{display:block;min-width:0;background:#eeece5}
+.archive-news-card-poster:not(.archive-news-card-single) .association-news-image-poster{width:100%;height:280px;min-height:0;object-fit:cover;object-position:center}
+.archive-news-card-single .association-news-image-poster{width:100%;height:min(68vh,680px);min-height:280px;object-fit:contain}
+.association-news-pdf-preview{display:flex;flex-direction:column;gap:8px;padding:12px;background:#eeece5}
+.association-news-pdf-preview>span{font-size:10px;font-weight:700;letter-spacing:.12em;color:#82765f}
+.association-news-pdf-preview iframe{width:100%;height:min(68vh,680px);min-height:360px;border:0;background:#fff}
+.association-news-pdf-preview>a{align-self:flex-start;color:var(--forest);font-size:12px;font-weight:700}
+.news-ticker-thumb-pdf{display:grid;place-items:center;background:#e8e2d4;color:#746044;font-size:10px;font-weight:800;letter-spacing:.05em}
+@media(max-width:800px){
+ .news-feature-image-poster,.archive-news-card-single .association-news-image-poster{height:60vh;min-height:260px}
+ .archive-news-card-poster:not(.archive-news-card-single) .association-news-image-poster{height:180px}
+ .association-news-pdf-preview iframe{height:60vh;min-height:300px}
+}
