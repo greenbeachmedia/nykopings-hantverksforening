@@ -256,7 +256,7 @@ async function loadAssociationNews() {
     const requestedId = decodeURIComponent(location.hash.replace(/^#news-/, ""));
     const selected = rows.find(row => String(row.id) === requestedId) || rows[0];
     host.classList.add("archive-news-detail-mode");
-    host.innerHTML = '<div class="archive-news-layout"><div class="archive-news-active">' +
+    host.innerHTML = '<div class="archive-news-layout' + (rows.length > 1 ? " has-ticker" : " single-news") + '"><div class="archive-news-active">' +
       renderCard(selected, { comments, eventById }) +
       '</div>' + renderTicker(rows, selected.id) + '</div>';
     if (requestedId) window.scrollTo({ top:0, behavior:"instant" });
