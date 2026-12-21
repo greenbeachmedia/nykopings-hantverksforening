@@ -31,7 +31,7 @@ function renderPortalNav(session){
   portalSession=session||null;
   if(!session?.user){
     navigation.querySelector(".portal-user-menu")?.remove();
-    if(!navigation.querySelector("#portal-auth-trigger")){
+    if(!navigation.querySelector("#portal-auth-trigger")&&!navigation.querySelector(".nav-login-link")){
       const button=document.createElement("button");button.type="button";button.id="portal-auth-trigger";button.className="nav-login-trigger";button.textContent="Logga in";
       navigation.insertBefore(button,navigation.querySelector(".nav-cta"));
     }
@@ -39,6 +39,7 @@ function renderPortalNav(session){
   }
   const user=session.user,displayName=user.user_metadata?.display_name||user.email?.split("@")[0]||"Mitt konto",firstName=String(displayName).trim().split(/\s+/)[0]||"Mitt konto";
   navigation.querySelector("#portal-auth-trigger")?.remove();
+  navigation.querySelector(".nav-login-link")?.remove();
   let menu=navigation.querySelector(".portal-user-menu");
   if(!menu){
     menu=document.createElement("div");menu.className="portal-user-menu";
