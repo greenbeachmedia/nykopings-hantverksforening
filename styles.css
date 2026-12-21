@@ -928,3 +928,40 @@
 }
 .archive-news-card-poster:not(.archive-news-card-single) .association-news-pdf-preview iframe{height:220px;min-height:180px}
 .archive-news-card-single .association-news-pdf-preview iframe{height:min(68vh,620px);min-height:300px}
+
+
+/* Tydliga miniatyrer i listan FLER NYHETER */
+.news-ticker-item.has-image{
+  grid-template-columns:28px 56px minmax(0,1fr) 16px;
+  align-items:center;
+  gap:12px;
+}
+.news-ticker-thumb{
+  display:block;
+  width:56px;
+  height:56px;
+  min-width:56px;
+  object-fit:contain;
+  object-position:center;
+  border-radius:4px;
+  background:#e8e7dc;
+}
+.news-ticker-thumb-pdf{
+  display:grid;
+  place-items:center;
+  width:56px;
+  height:56px;
+  min-width:56px;
+  border-radius:4px;
+  background:#e8e2d4;
+  color:#746044;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.05em;
+}
+.news-ticker-copy{min-width:0}
+.news-ticker-copy strong{display:block;overflow-wrap:anywhere}
+@media(max-width:800px){
+  .news-ticker-item.has-image{grid-template-columns:24px 52px minmax(0,1fr) 14px;gap:10px}
+  .news-ticker-thumb,.news-ticker-thumb-pdf{width:52px;height:52px;min-width:52px}
+}
