@@ -849,3 +849,26 @@
 .news-archive-hero h1{margin:0;color:var(--forest);font:500 clamp(38px,5vw,58px)/1.1 var(--serif)}
 .news-archive-hero p{margin:12px 0 0;color:var(--muted);font-size:14px}
 @media(max-width:800px){.association-news-list{grid-template-columns:1fr;gap:18px}.news-feature-content{padding:22px}.news-latest{padding-inline:18px}.archive-news-card{grid-template-columns:1fr}.archive-news-card .association-news-image{height:auto;min-height:0;aspect-ratio:16/9}.archive-news-content{padding:22px}}
+
+
+/* Inloggade kommentarer på publika nyheter */
+.news-comments{margin-top:24px;padding-top:18px;border-top:1px solid #e6e5dc}
+.news-comments-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.news-comments-heading h3{margin:0;color:var(--forest);font:500 19px/1.3 var(--serif)}
+.news-comments-heading span,.news-comment-meta time{color:#858d84;font-size:10px}
+.news-comment-list{display:grid;gap:12px;margin:14px 0}
+.news-comment{padding:12px 14px;background:#f7f6f1;border-left:2px solid #c6b58c}
+.news-comment-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.news-comment-meta strong{font-size:11px;color:var(--forest)}
+.news-comment-meta time{font-size:9px}
+.news-comment-meta .news-comment-delete{margin-left:auto;border:0;background:none;color:#8a655d;font-size:10px;cursor:pointer}
+.news-comment>p{margin:7px 0 0;color:#58635a;font-size:12px;line-height:1.65;white-space:pre-line}
+.news-comments-empty{margin:12px 0;color:#858d84;font-size:11px}
+.news-comment-form{display:grid;gap:8px;margin-top:14px}
+.news-comment-form label{font-size:10px;font-weight:700;color:var(--forest)}
+.news-comment-form textarea{width:100%;min-height:76px;padding:11px 12px;border:1px solid #deded5;background:#fff;color:var(--forest);font:inherit;font-size:12px;resize:vertical}
+.news-comment-form button{justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:10px 13px;border:0;background:var(--forest);color:#fff;font-size:10px;font-weight:700;cursor:pointer}
+.news-comment-form button:disabled{opacity:.55;cursor:wait}
+.news-comment-form button .lucide{width:14px;height:14px}
+.news-comment-feedback{margin:0;color:#8a655d;font-size:10px}
+.news-audience-label{display:inline-block;margin-top:9px;padding:4px 7px;background:#f1eee5;color:#7a6a4b;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
