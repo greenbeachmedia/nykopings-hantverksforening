@@ -1313,3 +1313,42 @@
     grid-column:1;
   }
 }
+
+
+/* Startsidan: begränsa huvudnyhetens bild så text och nyhetslista får balans */
+.news-section .news-featured:not(.news-featured-poster) .news-feature-image-link{
+  width:100%;
+  height:clamp(230px,28vw,360px);
+  aspect-ratio:auto;
+  overflow:hidden;
+}
+.news-section .news-featured:not(.news-featured-poster) .news-feature-image{
+  width:100%;
+  height:100%;
+  aspect-ratio:auto;
+  object-fit:cover;
+}
+.news-section .news-featured-poster .news-feature-image-link{
+  width:100%;
+  height:clamp(250px,30vw,390px);
+  aspect-ratio:auto;
+  overflow:hidden;
+  background:#eeece5;
+}
+.news-section .news-featured-poster .news-feature-image{
+  width:100%;
+  height:100%;
+  max-height:100%;
+  aspect-ratio:auto;
+  object-fit:contain;
+  object-position:center;
+  background:#eeece5;
+}
+@media(max-width:800px){
+  .news-section .news-featured:not(.news-featured-poster) .news-feature-image-link{
+    height:clamp(190px,58vw,290px);
+  }
+  .news-section .news-featured-poster .news-feature-image-link{
+    height:clamp(220px,70vw,320px);
+  }
+}
