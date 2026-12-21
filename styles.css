@@ -921,3 +921,10 @@
  .archive-news-card-poster:not(.archive-news-card-single) .association-news-image-poster{height:180px}
  .association-news-pdf-preview iframe{height:60vh;min-height:300px}
 }
+
+@media(min-width:801px){
+ .news-feature-image-poster{height:min(62vh,560px);min-height:280px}
+ .archive-news-card-single .association-news-image-poster{height:min(68vh,620px);min-height:300px}
+}
+.archive-news-card-poster:not(.archive-news-card-single) .association-news-pdf-preview iframe{height:220px;min-height:180px}
+.archive-news-card-single .association-news-pdf-preview iframe{height:min(68vh,620px);min-height:300px}
