@@ -160,7 +160,12 @@ async function loadAccount() {
   const {data,error}=await client.functions.invoke("admin-users",{body:{action:"portal_data"}});
   if(error||data?.error){status.textContent=data?.error||"Dina föreningsuppgifter kunde inte hämtas just nu.";return;}
   portalData=data;
-  const boardRoleResult=await client.from("association_user_roles").select("role").eq("user_id",accountUser.id).eq("is_active",true).in("role",["board","master"]);
+  const viewRoleResult=await client.from("association_user_roles").select("role").eq("user_id",accountUser.id).eq("is_active",true).in("role",["association_admin","master","board"]);
+  const viewRoles=viewRoleResult.error?[]:(viewRoleResult.data||[]).map(row=>row.role);
+  const canSwitchWorkspace=viewRoles.includes("association_admin")||viewRoles.includes("master");
+  const switcher=document.querySelector("#role-view-switcher");
+  if(switcher)switcher.hidden=!canSwitchWorkspace;
+  const boardRoleResult={data:viewRoles.some(role=>["board","master","association_admin"].includes(role))?[{role:"board"}]:[],error:null};
   if(!boardRoleResult.error&&boardRoleResult.data?.length){
     const actions=document.querySelector(".account-actions");
     if(actions&&!document.querySelector("#open-board-workspace")){
