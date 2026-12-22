@@ -3,7 +3,7 @@
 const db=window.nhfSupabase;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let canManageRegister=false,currentTenantId=null,currentUserId=null;
+let canManageRegister=false,canManageKeys=false,currentTenantId=null,currentUserId=null;
 let state={apartments:[],tenants:[],tenancies:[],links:[],memberships:[],rentTerms:[],keys:[],keyItems:[],lockSystems:[],looseKeys:[],board:[],notices:[],documents:[],library:[],entrance:[],arvodes:[],ideas:[]};
 let apartmentOccupancyFilter="all",apartmentAddressFilter="all",apartmentSort="number_asc",tenantStatusFilter="all",tenantSort="name_asc";
 const setHtml=(sel,html)=>{const el=$(sel);if(el)el.innerHTML=html;};
@@ -98,7 +98,7 @@ function renderApartments(){
 
 function renderTenants(){
  const q=($("#board-tenant-search")?.value||"").toLocaleLowerCase("sv-SE").trim(),today=new Date().toISOString().slice(0,10);
- const linked=state.tenants.filter(t=>state.links.some(l=>l.tenant_id===t.id&&state.tenancies.some(x=>x.id===l.tenancy_id)));
+ const linked=state.tenants;
  const rows=linked.map(t=>{
   const personLinks=state.links.filter(l=>l.tenant_id===t.id&&state.tenancies.some(x=>x.id===l.tenancy_id));
   const active=personLinks.filter(l=>(!l.move_in_date||l.move_in_date<=today)&&(!l.move_out_date||l.move_out_date>=today)).map(l=>state.tenancies.find(x=>x.id===l.tenancy_id)).filter(Boolean).filter(activeTenancy);
@@ -190,6 +190,7 @@ function showBoardPage(page){
  const allowed=["oversikt","nycklar","lagenheter","hyresgaster","arvoden","styrelseinfo","anslag","bostadskö","utveckling"];
  if(!allowed.includes(page))page="oversikt";
  if(["lagenheter","hyresgaster"].includes(page)&&!canManageRegister)page="oversikt";
+ if(page==="nycklar"&&!canManageKeys)page="oversikt";
  const overview=page==="oversikt";
  ["#board-overview-welcome","#board-overview-heading","#register"].forEach(sel=>{const el=$(sel);if(el)el.hidden=!overview;});
  document.querySelectorAll("[data-board-panel]").forEach(el=>{el.hidden=el.dataset.boardPanel!==page;});
@@ -241,9 +242,10 @@ async function load(){
   const person=link.data?.tenant?.full_name?.trim().toLocaleLowerCase("sv-SE");
   const roles=await db.from("user_roles").select("role").eq("user_id",user.id).eq("is_active",true);
   const isMaster=!roles.error&&(roles.data||[]).some(x=>x.role==="master");
-  canManageRegister=isMaster||["johanna granholm","carina johansson","thomas andreason","stefan nemeth"].includes(person);
+  canManageRegister=isMaster||["johanna granholm","thomas andreason","stefan nemeth"].includes(person);
+  canManageKeys=isMaster||["johanna granholm","carina johansson","thomas andreason","stefan nemeth"].includes(person);
  }
- $("#lagenheter").hidden=!canManageRegister;$("#nycklar").hidden=!canManageRegister;document.querySelector('[data-board-page="nycklar"]')?.toggleAttribute("hidden",!canManageRegister);
+ $("#lagenheter").hidden=!canManageRegister;$("#nycklar").hidden=!canManageKeys;document.querySelector('[data-board-page="nycklar"]')?.toggleAttribute("hidden",!canManageKeys);
  $("#hyresgaster").hidden=!canManageRegister;
  const tasks=[
  safeQuery(canManageRegister?db.from("apartments").select("id,apartment_number,apartment_type,street_address,postal_code,city,is_active,area_sqm,rooms,floor").order("street_address").order("apartment_number"):db.rpc("get_key_register_apartment_labels"),"#board-apartments-list","Lägenhetsregistret"),
@@ -252,10 +254,10 @@ async function load(){
  safeQuery(db.from("tenancy_tenants").select("tenancy_id,tenant_id,is_primary_contact,move_in_date,move_out_date"),"#board-apartments-list","Boendekopplingar"),
   safeQuery(db.from("memberships").select("tenant_id,start_date,end_date"),"#board-tenants-list","Medlemskap"),
   safeQuery(db.from("rent_terms").select("apartment_id,valid_from,valid_to,ordinary_rent,discount_amount").lte("valid_from",new Date().toISOString().slice(0,10)).or("valid_to.is.null,valid_to.gte."+new Date().toISOString().slice(0,10)).order("valid_from",{ascending:false}),"#board-apartments-list","Hyresvillkor"),
- canManageRegister?safeQuery(db.from("apartment_keys").select("id,apartment_id,key_number").order("key_number"),"#board-keys-list","Lägenhetsnycklar"):Promise.resolve([]),
- canManageRegister?safeQuery(db.from("apartment_key_items").select("id,lock_system_id,item_type,marking,tenant_id,issued_at").order("marking"),"#board-keys-list","Nyckelmärkningar"):Promise.resolve([]),
- canManageRegister?safeQuery(db.from("apartment_lock_systems").select("id,apartment_id,system_name").order("system_name"),"#board-keys-list","Låssystem"):Promise.resolve([]),
- canManageRegister?safeQuery(db.from("loose_key_items").select("id,lock_system,marking,holder_name,company_name,location_description,status,issued_at").order("marking"),"#board-keys-list","Fristående nycklar"):Promise.resolve([]),
+ canManageKeys?safeQuery(db.from("apartment_keys").select("id,apartment_id,key_number").order("key_number"),"#board-keys-list","Lägenhetsnycklar"):Promise.resolve([]),
+ canManageKeys?safeQuery(db.from("apartment_key_items").select("id,lock_system_id,item_type,marking,tenant_id,issued_at").order("marking"),"#board-keys-list","Nyckelmärkningar"):Promise.resolve([]),
+ canManageKeys?safeQuery(db.from("apartment_lock_systems").select("id,apartment_id,system_name").order("system_name"),"#board-keys-list","Låssystem"):Promise.resolve([]),
+ canManageKeys?safeQuery(db.from("loose_key_items").select("id,lock_system,marking,holder_name,company_name,location_description,status,issued_at").order("marking"),"#board-keys-list","Fristående nycklar"):Promise.resolve([]),
  safeQuery(db.from("board_assignments").select("id,tenant_id,position_title,start_date,end_date").lte("start_date",new Date().toISOString().slice(0,10)).or("end_date.is.null,end_date.gte."+new Date().toISOString().slice(0,10)).order("position_title"),"#board-assignments-list","Styrelseuppdrag"),
  safeQuery(db.from("board_notices").select("id,title,body,created_at").order("created_at",{ascending:false}),"#board-notices-list","Styrelsemeddelanden"),
  safeQuery(db.from("board_documents").select("id,title,category,description,file_name,storage_path,created_at").order("created_at",{ascending:false}),"#board-documents-list","Styrelsedokument"),
@@ -267,7 +269,7 @@ async function load(){
  const result=await Promise.all(tasks);
  [state.apartments,state.tenants,state.tenancies,state.links,state.memberships,state.rentTerms,state.keys,state.keyItems,state.lockSystems,state.looseKeys,state.board,state.notices,state.documents,state.library,state.entrance,state.arvodes,state.ideas]=result.map(x=>x||[]);
  
- renderStats();if(!canManageRegister){$("#board-stat-tenants").textContent="–";$("#board-stat-keys").textContent="–";}else{renderKeys();}renderApartments();renderTenants();renderMembers();renderBoard();renderArvodes();renderDevelopmentIdeas();
+ renderStats();if(!canManageRegister){$("#board-stat-tenants").textContent="–";}if(!canManageKeys){$("#board-stat-keys").textContent="–";}else{renderKeys();}renderApartments();renderTenants();renderMembers();renderBoard();renderArvodes();renderDevelopmentIdeas();
 }
 function resetEntranceForm(){
  const f=$("#board-entrance-form");if(!f)return;f.reset();f.elements.namedItem("id").value="";f.elements.namedItem("sort_order").value="0";f.elements.namedItem("valid_from").value=new Date().toISOString().slice(0,10);f.elements.namedItem("is_active").checked=true;$("#board-entrance-save").textContent="Spara entrétavla";$("#board-entrance-cancel").hidden=true;
