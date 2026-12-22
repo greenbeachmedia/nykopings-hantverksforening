@@ -926,3 +926,12 @@
   .archive-news-active .news-media-image img{height:clamp(220px,70vw,480px)}
   .news-empty{grid-template-columns:1fr;gap:8px}
 }
+
+.role-view-switcher{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:17px}
+.role-view-switcher>span{width:100%;font-size:9px;font-weight:700;letter-spacing:.15em;color:#788579}
+.role-view-option{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 12px;border:1px solid #dfe4dc;border-radius:8px;background:#fff;color:#405247;font-size:11px;font-weight:650;transition:background .15s,border-color .15s}
+.role-view-option .lucide{width:14px;height:14px}
+.role-view-option:hover{border-color:#9eaf9d;background:#f2f5ef}
+.role-view-option.is-active{background:#173b32;border-color:#173b32;color:#fff}
+.role-view-switcher[hidden]{display:none!important}
+@media(max-width:600px){.role-view-switcher{gap:6px}.role-view-option{font-size:10px;padding:6px 9px}}
