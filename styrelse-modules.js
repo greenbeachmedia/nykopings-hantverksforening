@@ -4,7 +4,8 @@ const db=window.nhfSupabase;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let canManageRegister=false,currentTenantId=null,currentUserId=null;
-let state={apartments:[],tenants:[],tenancies:[],links:[],memberships:[],rentTerms:[],keys:[],keyItems:[],lockSystems:[],looseKeys:[],board:[],notices:[],documents:[],library:[],entrance:[],arvodes:[]};
+let state={apartments:[],tenants:[],tenancies:[],links:[],memberships:[],rentTerms:[],keys:[],keyItems:[],lockSystems:[],looseKeys:[],board:[],notices:[],documents:[],library:[],entrance:[],arvodes:[],ideas:[]};
+let apartmentOccupancyFilter="all",apartmentAddressFilter="all",apartmentSort="number_asc";
 const setHtml=(sel,html)=>{const el=$(sel);if(el)el.innerHTML=html;};
 const fail=(sel,msg)=>setHtml(sel,'<div class="board-error">'+esc(msg)+'</div>');
 const empty=(msg)=>'<div class="board-empty">'+esc(msg)+'</div>';
@@ -44,18 +45,57 @@ function renderKeys(){
 }
 function renderApartments(){
  const q=($("#board-apartment-search")?.value||"").toLocaleLowerCase("sv-SE").trim();
- const filtered=state.apartments.filter(a=>[a.street_address,a.apartment_number,a.city,a.apartment_type].join(" ").toLocaleLowerCase("sv-SE").includes(q));
+ const today=new Date().toISOString().slice(0,10);
+ const baseAddress=a=>{const raw=String(a.street_address||"").trim().replace(/\\s+/g," ");const match=raw.match(/^(.+?\\s+\\d+\\s*[A-Za-z]?)(?=\\s|,|$)/u);return (match?match[1]:raw)||"Adress saknas";};
+ const addressKey=a=>baseAddress(a).toLocaleLowerCase("sv-SE");
+ const occupancyFor=a=>{const o=apartmentOccupancy(a);if(!a.is_active)return "inactive";if(o.notice)return "notice";if(o.occupants.length)return "occupied";if(o.future)return "upcoming";return "vacant";};
+ const labels={all:"Alla",occupied:"Uthyrda",notice:"Uppsagda",vacant:"Lediga",upcoming:"Kommande inflytt",inactive:"Inaktiva"};
+ const all=state.apartments.slice();
+ const counts={all:all.length,occupied:0,notice:0,vacant:0,upcoming:0,inactive:0};
+ all.forEach(a=>counts[occupancyFor(a)]++);
+ const statusButtons=["all","occupied","notice","vacant","upcoming","inactive"].map(key=>'<button type="button" class="occupancy-filter '+(apartmentOccupancyFilter===key?"active":"")+'" data-apartment-status="'+key+'" aria-pressed="'+(apartmentOccupancyFilter===key)+'">'+labels[key]+'<span>'+counts[key]+'</span></button>').join("");
+ setHtml("#board-apartment-status-filters",statusButtons);
+ const groups=new Map();
+ all.forEach(a=>{const key=addressKey(a);if(!groups.has(key))groups.set(key,{key,label:baseAddress(a),count:0});groups.get(key).count++;});
+ const options=[...groups.values()].sort((a,b)=>a.label.localeCompare(b.label,"sv-SE",{sensitivity:"base"}));
+ if(apartmentAddressFilter!=="all"&&!groups.has(apartmentAddressFilter))apartmentAddressFilter="all";
+ setHtml("#board-apartment-address-filters",[
+  '<button type="button" class="address-filter '+(apartmentAddressFilter==="all"?"active":"")+'" data-apartment-address="all">Alla adresser<span>'+all.length+'</span></button>',
+  ...options.map(o=>'<button type="button" class="address-filter '+(apartmentAddressFilter===o.key?"active":"")+'" data-apartment-address="'+esc(o.key)+'">'+esc(o.label)+'<span>'+o.count+'</span></button>')
+ ].join(""));
+ const filtered=all.filter(a=>{
+  const status=occupancyFor(a),o=apartmentOccupancy(a),people=o.occupants.map(x=>x.person.full_name);
+  const matchesStatus=apartmentOccupancyFilter==="all"||status===apartmentOccupancyFilter;
+  const matchesAddress=apartmentAddressFilter==="all"||addressKey(a)===apartmentAddressFilter;
+  const text=[a.street_address,a.apartment_number,a.city,a.apartment_type,...people].join(" ").toLocaleLowerCase("sv-SE");
+  return matchesStatus&&matchesAddress&&text.includes(q);
+ });
+ const compareNumber=(a,b)=>String(a.apartment_number||"").localeCompare(String(b.apartment_number||""),"sv-SE",{numeric:true,sensitivity:"base"});
+ const rent=a=>Number(state.rentTerms.filter(x=>x.apartment_id===a.id&&x.valid_from<=today&&(!x.valid_to||x.valid_to>=today)).sort((x,y)=>String(y.valid_from||"").localeCompare(String(x.valid_from||"")))[0]?.ordinary_rent||0);
+ const statusOrder={occupied:0,notice:1,upcoming:2,vacant:3,inactive:4};
+ filtered.sort((a,b)=>{
+  if(apartmentSort==="number_desc")return compareNumber(b,a);
+  if(apartmentSort==="address_asc")return String(a.street_address||"").localeCompare(String(b.street_address||""),"sv-SE",{numeric:true})||compareNumber(a,b);
+  if(apartmentSort==="area_desc")return Number(b.area_sqm||0)-Number(a.area_sqm||0)||compareNumber(a,b);
+  if(apartmentSort==="rent_desc")return rent(b)-rent(a)||compareNumber(a,b);
+  if(apartmentSort==="status")return statusOrder[occupancyFor(a)]-statusOrder[occupancyFor(b)]||compareNumber(a,b);
+  return compareNumber(a,b);
+ });
+ const sort=$("#board-apartment-sort");if(sort&&sort.value!==apartmentSort)sort.value=apartmentSort;
+ const count=$("#board-apartment-count");
+ if(count)count.textContent=filtered.length+" av "+all.length+" lägenheter visas · "+counts.vacant+" lediga · "+counts.occupied+" uthyrda · "+counts.notice+" uppsagda";
  const html=filtered.map(a=>{
-  const o=apartmentOccupancy(a),people=o.occupants,term=state.rentTerms.filter(x=>x.apartment_id===a.id).sort((x,y)=>String(y.valid_from||"").localeCompare(String(x.valid_from||"")))[0]||{};
+  const o=apartmentOccupancy(a),people=o.occupants,term=state.rentTerms.filter(x=>x.apartment_id===a.id&&x.valid_from<=today&&(!x.valid_to||x.valid_to>=today)).sort((x,y)=>String(y.valid_from||"").localeCompare(String(x.valid_from||"")))[0]||{};
   const rooms=Number(a.rooms)===1?"1 rum med kokvrå":(a.rooms?String(a.rooms).replace(".",",")+" rum och kök":"Rum ej angivet");
   const specs=[a.area_sqm?a.area_sqm+" m²":null,rooms,a.floor!=null?"Våning "+a.floor:null].filter(Boolean);
-  const status=o.notice?"UPPSAGD":people.length?"UTHYRD":o.future?"KOMMANDE INFLYTT":"LEDIG",cls=o.notice?"status-notice":people.length?"status-occupied":o.future?"status-upcoming":"status-vacant";
+  const status=!a.is_active?"INAKTIV":o.notice?"UPPSAGD":people.length?"UTHYRD":o.future?"KOMMANDE INFLYTT":"LEDIG",cls=!a.is_active?"status-inactive":o.notice?"status-notice":people.length?"status-occupied":o.future?"status-upcoming":"status-vacant";
   const line=o.notice?"Boendeperioden avslutas "+(o.current?.end_date||o.plannedMoveOuts.map(x=>x.date).sort().at(-1)||"")+(o.vacantFrom?" · Ledig från "+o.vacantFrom:""):people.length?"Aktiv boendeperiod":o.future?"Nästa inflytt "+o.future.start_date:"Lägenheten är ledig";
   const outs=o.plannedMoveOuts.map(x=>'<small class="apartment-moveout-notice">'+esc(x.full_name)+' flyttar ut '+esc(x.date)+'</small>').join("");
-  return '<article class="apartment-card board-apartment-card" role="group" tabindex="0" data-open-apartment="'+a.id+'"><div class="apartment-card-top"><div><span class="eyebrow">FÖRENINGENS LÄGENHETSNUMMER</span><h3 class="apartment-number">'+esc(a.apartment_number||"Ej numrerad")+'</h3><p class="apartment-address">'+esc([a.street_address,a.postal_code,a.city].filter(Boolean).join(" · "))+'</p></div><span class="apartment-type '+cls+'">'+status+'</span></div><div class="apartment-specs">'+specs.map(x=>'<span class="apartment-spec-badge">'+esc(x)+'</span>').join("")+'</div><div class="apartment-tenant"><div><small>BOENDE</small><strong>'+esc(people.length?people.map(x=>x.person.full_name).join(", "):"Ingen aktiv hyresgäst")+'</strong><span class="apartment-occupancy-status">'+esc(line)+'</span>'+outs+'</div></div><div class="apartment-total"><span>Grundhyra per månad</span><strong>'+(term.ordinary_rent!=null?esc(money(term.ordinary_rent)):"Uppgift saknas")+'</strong></div><div class="tenant-card-actions"><button type="button" class="card-edit-button" data-open-apartment="'+a.id+'">Öppna lägenhetskort <span>→</span></button>'+(canManageRegister?'<button type="button" class="card-edit-button" data-edit-apartment="'+a.id+'">Redigera</button>':'')+'</div></article>';
+  return '<article class="apartment-card board-apartment-card" role="group" tabindex="0" data-open-apartment="'+esc(a.id)+'"><div class="apartment-card-top"><div><span class="eyebrow">FÖRENINGENS LÄGENHETSNUMMER</span><h3 class="apartment-number">#'+esc(a.apartment_number||"Ej numrerad")+'</h3><p class="apartment-address">'+esc([a.street_address,a.postal_code,a.city].filter(Boolean).join(" · "))+'</p></div><span class="apartment-type '+cls+'">'+status+'</span></div><div class="apartment-specs">'+specs.map(x=>'<span class="apartment-spec-badge">'+esc(x)+'</span>').join("")+'</div><div class="apartment-tenant"><div><small>BOENDE</small><strong>'+esc(people.length?people.map(x=>x.person.full_name).join(", "):"Ingen aktiv hyresgäst")+'</strong><span class="apartment-occupancy-status">'+esc(line)+'</span>'+outs+'</div></div><div class="apartment-total"><span>Grundhyra per månad</span><strong>'+(term.ordinary_rent!=null?esc(money(term.ordinary_rent)):"Uppgift saknas")+'</strong></div><div class="tenant-card-actions"><button type="button" class="card-edit-button" data-open-apartment="'+esc(a.id)+'">Öppna lägenhetskort <span>→</span></button>'+(canManageRegister?'<button type="button" class="card-edit-button" data-edit-apartment="'+esc(a.id)+'">Redigera</button>':'')+'</div></article>';
  }).join("");
- setHtml("#board-apartments-list",html||empty(q?"Inga lägenheter matchar sökningen.":"Inga lägenheter kunde visas med din nuvarande behörighet."));
+ setHtml("#board-apartments-list",html||empty(q?"Inga lägenheter matchar sökningen.":"Inga lägenheter matchar filtreringen."));
 }
+
 function renderTenants(){
  const q=($("#board-tenant-search")?.value||"").toLocaleLowerCase("sv-SE").trim();
  const linked=state.tenants.filter(t=>state.links.some(l=>l.tenant_id===t.id&&state.tenancies.some(x=>x.id===l.tenancy_id)));
@@ -115,14 +155,14 @@ function renderArvodes(){
  setHtml("#board-arvodes-list",html||empty("Du har inga registrerade arvodesposter ännu."));
 }
 function showBoardPage(page){
- const allowed=["oversikt","nycklar","lagenheter","hyresgaster","arvoden","styrelseinfo","anslag","bostadskö"];
+ const allowed=["oversikt","nycklar","lagenheter","hyresgaster","arvoden","styrelseinfo","anslag","bostadskö","utveckling"];
  if(!allowed.includes(page))page="oversikt";
  if(["lagenheter","hyresgaster"].includes(page)&&!canManageRegister)page="oversikt";
  const overview=page==="oversikt";
  ["#board-overview-welcome","#board-overview-heading","#register"].forEach(sel=>{const el=$(sel);if(el)el.hidden=!overview;});
  document.querySelectorAll("[data-board-panel]").forEach(el=>{el.hidden=el.dataset.boardPanel!==page;});
  document.querySelectorAll("[data-board-page]").forEach(el=>{const active=el.dataset.boardPage===page;el.classList.toggle("active",active);if(active)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");});
- const titles={oversikt:"Styrelsens arbetsyta",nycklar:"Nyckelregister",lagenheter:"Lägenhetsregister",hyresgaster:"Hyresgästregister",arvoden:"Mina arvodeskort",styrelseinfo:"Styrelseinformation",anslag:"Anslag och information","bostadskö":"Bostadskö"};
+ const titles={oversikt:"Styrelsens arbetsyta",nycklar:"Nyckelregister",lagenheter:"Lägenhetsregister",hyresgaster:"Hyresgästregister",arvoden:"Mina arvodeskort",styrelseinfo:"Styrelseinformation",anslag:"Anslag och information","bostadskö":"Bostadskö",utveckling:"Utvecklingsplan"};
  const heading=document.querySelector(".board-topbar h1");if(heading)heading.textContent=titles[page]||titles.oversikt;
  if(page!=="oversikt")history.replaceState(null,"","#"+page);else history.replaceState(null,"",location.pathname);
  window.lucide?.createIcons?.();
@@ -140,12 +180,22 @@ function editArvode(id){
  ["id","entry_date","category_key","title","description","quantity","unit_label","unit_amount","tax_rate"].forEach(k=>{if(f.elements.namedItem(k))f.elements.namedItem(k).value=x[k]??"";});
  $("#board-arvode-save").textContent="Spara ändringar";$("#board-arvode-cancel").hidden=false;calcArvode();f.scrollIntoView({behavior:"smooth",block:"center"});
 }
+function renderDevelopmentIdeas(){
+ const statusLabels={idea:"Ny idé",planned:"Att planera",in_progress:"Pågående",done:"Färdigt",parked:"Parkerad"};
+ const priorityLabels={low:"Låg prioritet",normal:"Normal prioritet",high:"Hög prioritet"};
+ const list=state.ideas||[];
+ const order={in_progress:0,planned:1,idea:2,parked:3,done:4};
+ list.sort((a,b)=>(order[a.status]??9)-(order[b.status]??9)||({high:0,normal:1,low:2}[a.priority]??1)-({high:0,normal:1,low:2}[b.priority]??1)||String(b.created_at||"").localeCompare(String(a.created_at||"")));
+ setHtml("#board-development-list",list.length?list.map(x=>'<article class="board-idea-card"><div class="board-idea-top"><div><span class="board-kicker">'+esc(x.area||"Övrigt")+'</span><h3>'+esc(x.title)+'</h3></div><span class="board-idea-priority priority-'+esc(x.priority)+'">'+esc(priorityLabels[x.priority]||"Normal prioritet")+'</span></div><p>'+esc(x.description||"Ingen beskrivning ännu.")+'</p>'+(x.source_context?'<small class="board-idea-source">'+esc(x.source_context)+'</small>':"")+'<div class="board-idea-controls"><label>Status<select data-idea-status="'+esc(x.id)+'">'+Object.entries(statusLabels).map(([v,l])=>'<option value="'+v+'" '+(x.status===v?"selected":"")+'>'+l+'</option>').join("")+'</select></label><span>Uppdaterad '+new Date(x.updated_at||x.created_at).toLocaleDateString("sv-SE")+'</span><button type="button" class="board-idea-delete" data-idea-delete="'+esc(x.id)+'" aria-label="Ta bort idé">Ta bort</button></div>'+(x.notes?'<div class="board-idea-notes"><strong>Arbetsanteckningar</strong><p>'+esc(x.notes)+'</p></div>':"")+'</article>').join(""):empty("Inga utvecklingspunkter ännu. Lägg in nästa sak vi kommer överens om att bygga."));
+ const count=$("#board-development-count");if(count)count.textContent=list.length+" sparade punkter · "+list.filter(x=>x.status!=="done"&&x.status!=="parked").length+" återstår";
+}
 function renderBoard(){
  setHtml("#board-assignments-list",state.board.length?state.board.map(x=>row(x.position_title,(state.tenants.find(t=>t.id===x.tenant_id)||{}).full_name||"Styrelseuppdrag",[x.start_date,x.end_date?"t.o.m. "+x.end_date:"Pågående"].filter(Boolean).join(" · "))).join(""):empty("Inga aktiva styrelseuppdrag kunde visas."));
  setHtml("#board-notices-list",state.notices.length?state.notices.map(x=>row(x.title,x.body,new Date(x.created_at).toLocaleDateString("sv-SE"))).join(""):empty("Inga styrelsemeddelanden ännu."));
  setHtml("#board-documents-list",state.documents.length?state.documents.map(x=>'<article class="board-data-row"><div><strong>'+esc(x.title||x.file_name)+'</strong><small>'+esc(x.description||x.category||x.file_name||"")+'</small></div><button type="button" class="board-edit-button" data-open-board-doc="'+esc(x.id)+'">Öppna fil</button></article>').join(""):empty("Inga styrelsedokument kunde visas."));
  setHtml("#board-entrance-list",state.entrance.length?state.entrance.map(x=>'<article class="board-data-row"><div><strong>'+esc(x.display_name||x.street_address)+'</strong><small>'+esc([x.street_address,x.display_apartment_number||x.apartment_number,x.floor_label].filter(Boolean).join(" · "))+'</small></div><span>'+esc(x.is_active?"Aktiv":"Inaktiv")+'</span>'+(canManageRegister?'<button type="button" class="board-edit-button" data-edit-entrance="'+x.id+'">Redigera</button>':'')+'</article>').join(""):empty("Inga entrétavleposter kunde visas."));
  setHtml("#board-notice-library",state.library.length?state.library.map(x=>row(x.title||x.notice_heading,x.organization_name||"Gemensam anslagsmall",new Date(x.updated_at||x.created_at).toLocaleDateString("sv-SE"))).join(""):empty("Inga gemensamma anslagsmallar hittades."));
+ renderDevelopmentIdeas();
  const entranceForm=$("#board-entrance-form");if(entranceForm){entranceForm.hidden=!canManageRegister;const select=entranceForm.elements.namedItem("apartment_id");select.innerHTML='<option value="">Välj lägenhet…</option>'+state.apartments.map(a=>'<option value="'+a.id+'">Lgh '+esc(a.apartment_number)+' · '+esc(a.street_address)+'</option>').join("");}
 }
 async function load(){
@@ -176,12 +226,13 @@ async function load(){
  safeQuery(db.from("board_documents").select("id,title,category,description,file_name,storage_path,created_at").order("created_at",{ascending:false}),"#board-documents-list","Styrelsedokument"),
  safeQuery(db.from("general_notice_library").select("id,title,organization_name,notice_heading,created_at,updated_at").order("updated_at",{ascending:false}),"#board-notice-library","Anslagsbibliotek"),
  safeQuery(db.from("entrance_board_entries").select("id,apartment_id,street_address,apartment_number,display_name,description,floor_label,display_apartment_number,is_active,sort_order,valid_from,valid_to").order("street_address").order("sort_order"),"#board-notice-library","Entrétavlor"),
- safeQuery(db.from("arvode_entries").select("id,entry_date,category_key,title,description,quantity,unit_label,unit_amount,gross_amount,tax_rate,tax_amount,net_amount,status,created_at").order("entry_date",{ascending:false}),"#board-arvodes-list","Dina arvodeskort")
+ safeQuery(db.from("arvode_entries").select("id,entry_date,category_key,title,description,quantity,unit_label,unit_amount,gross_amount,tax_rate,tax_amount,net_amount,status,created_at").order("entry_date",{ascending:false}),"#board-arvodes-list","Dina arvodeskort"),
+ safeQuery(db.from("board_development_ideas").select("id,title,description,area,priority,status,source_context,notes,proposed_by,created_at,updated_at").order("created_at",{ascending:false}),"#board-development-list","Utvecklingsplan")
  ];
  const result=await Promise.all(tasks);
- [state.apartments,state.tenants,state.tenancies,state.links,state.memberships,state.rentTerms,state.keys,state.keyItems,state.lockSystems,state.looseKeys,state.board,state.notices,state.documents,state.library,state.entrance,state.arvodes]=result.map(x=>x||[]);
+ [state.apartments,state.tenants,state.tenancies,state.links,state.memberships,state.rentTerms,state.keys,state.keyItems,state.lockSystems,state.looseKeys,state.board,state.notices,state.documents,state.library,state.entrance,state.arvodes,state.ideas]=result.map(x=>x||[]);
  state.tenants=state.tenants.filter(t=>state.links.some(l=>l.tenant_id===t.id&&state.tenancies.some(x=>x.id===l.tenancy_id)));
- renderStats();if(!canManageRegister){$("#board-stat-tenants").textContent="–";$("#board-stat-keys").textContent="–";}else{renderKeys();}renderApartments();renderTenants();renderBoard();renderArvodes();
+ renderStats();if(!canManageRegister){$("#board-stat-tenants").textContent="–";$("#board-stat-keys").textContent="–";}else{renderKeys();}renderApartments();renderTenants();renderBoard();renderArvodes();renderDevelopmentIdeas();
 }
 function resetEntranceForm(){
  const f=$("#board-entrance-form");if(!f)return;f.reset();f.elements.namedItem("id").value="";f.elements.namedItem("sort_order").value="0";f.elements.namedItem("valid_from").value=new Date().toISOString().slice(0,10);f.elements.namedItem("is_active").checked=true;$("#board-entrance-save").textContent="Spara entrétavla";$("#board-entrance-cancel").hidden=true;
@@ -289,6 +340,11 @@ document.addEventListener("DOMContentLoaded",()=>{
   form.reset();feedback.textContent="Dokumentet är uppladdat.";button.disabled=false;await load();
  });
  ["#board-key-search","#board-apartment-search","#board-tenant-search"].forEach(sel=>$(sel)?.addEventListener("input",()=>({ "#board-key-search":renderKeys,"#board-apartment-search":renderApartments,"#board-tenant-search":renderTenants}[sel])()));
+ $("#board-apartment-sort")?.addEventListener("change",e=>{apartmentSort=e.target.value;renderApartments();});
+ document.addEventListener("click",e=>{const status=e.target.closest("[data-apartment-status]"),address=e.target.closest("[data-apartment-address]");if(status){apartmentOccupancyFilter=status.dataset.apartmentStatus;renderApartments();}if(address){apartmentAddressFilter=address.dataset.apartmentAddress;renderApartments();}});
+ $("#board-development-form")?.addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,d=new FormData(f),button=$("#board-development-save"),feedback=$("#board-development-feedback");const title=String(d.get("title")||"").trim();if(title.length<3){feedback.textContent="Ange en tydlig rubrik.";return;}button.disabled=true;feedback.textContent="Sparar idén…";const result=await db.from("board_development_ideas").insert({title,description:String(d.get("description")||"").trim()||null,area:String(d.get("area")||"Övrigt"),priority:String(d.get("priority")||"normal"),status:"idea",source_context:"Föreslagen från styrelsens utvecklingsplan",proposed_by:currentUserId});button.disabled=false;if(result.error){feedback.textContent="Kunde inte spara: "+result.error.message;return;}f.reset();feedback.textContent="Idén är sparad.";await load();});
+ document.addEventListener("change",async e=>{const select=e.target.closest("[data-idea-status]");if(!select)return;const result=await db.from("board_development_ideas").update({status:select.value,updated_at:new Date().toISOString()}).eq("id",select.dataset.ideaStatus);if(result.error){alert("Statusen kunde inte uppdateras: "+result.error.message);return;}await load();});
+ document.addEventListener("click",async e=>{const button=e.target.closest("[data-idea-delete]");if(!button)return;if(!confirm("Vill du ta bort den här utvecklingspunkten?"))return;const result=await db.from("board_development_ideas").delete().eq("id",button.dataset.ideaDelete);if(result.error){alert("Punkten kunde inte tas bort: "+result.error.message);return;}await load();});
  load().catch(e=>{console.error(e);});
 });
 })();
