@@ -974,3 +974,22 @@
 .account-page .portal-document-card>a{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:8px 11px;border:1px solid #dfe7dc;border-radius:8px;background:#f7faf6;color:#355b40;font-size:10px;font-weight:700}
 .account-page .portal-document-card>a:hover{background:#edf3eb;border-color:#bdcdb9}
 @media(max-width:600px){.account-page .portal-document-card{align-items:flex-start;flex-wrap:wrap}.account-page .portal-document-card>a{margin-left:50px}}
+
+
+/* Mina sidor – automatisk information om kommande hyresändring */
+.account-page .portal-upcoming-rent{
+  display:grid;gap:10px;margin:14px 0 2px;padding:15px 16px;
+  border:1px solid #e8dfc9;border-left:3px solid #b69a62;border-radius:9px;
+  background:#fbf9f3;color:#465247
+}
+.account-page .portal-upcoming-rent-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.account-page .portal-upcoming-rent-heading strong{display:inline-flex;align-items:center;gap:7px;color:#665638;font-size:12px}
+.account-page .portal-upcoming-rent-heading svg{width:15px;height:15px}
+.account-page .portal-upcoming-rent-heading>span{color:#85795f;font-size:10px;font-weight:650}
+.account-page .portal-upcoming-rent>p{margin:0;color:#596458;font-size:12px}
+.account-page .portal-upcoming-rent-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.account-page .portal-upcoming-rent-values>div{display:grid;gap:4px;padding:10px 11px;border:1px solid #ebe6da;border-radius:7px;background:#fff}
+.account-page .portal-upcoming-rent-values span{color:#7b8175;font-size:10px}
+.account-page .portal-upcoming-rent-values strong{color:#294735;font-size:14px}
+.account-page .portal-upcoming-rent>small{color:#7b8175;font-size:10px;line-height:1.5}
+@media(max-width:480px){.account-page .portal-upcoming-rent-values{grid-template-columns:1fr}}
