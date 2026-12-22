@@ -189,7 +189,7 @@ function renderArvodes(){
 function showBoardPage(page){
  const allowed=["oversikt","nycklar","lagenheter","hyresgaster","medlemmar","arvoden","styrelseinfo","anslag","bostadskö","utveckling"];
  if(!allowed.includes(page))page="oversikt";
- if(["lagenheter","hyresgaster"].includes(page)&&!canManageRegister)page="oversikt";
+ if(["lagenheter","hyresgaster","medlemmar"].includes(page)&&!canManageRegister)page="oversikt";
  if(page==="nycklar"&&!canManageKeys)page="oversikt";
  const overview=page==="oversikt";
  ["#board-overview-welcome","#board-overview-heading","#register"].forEach(sel=>{const el=$(sel);if(el)el.hidden=!overview;});
@@ -246,7 +246,7 @@ async function load(){
   canManageKeys=isMaster||["johanna granholm","carina johansson","thomas andreason","stefan nemeth"].includes(person);
  }
  $("#lagenheter").hidden=!canManageRegister;$("#nycklar").hidden=!canManageKeys;document.querySelector('[data-board-page="nycklar"]')?.toggleAttribute("hidden",!canManageKeys);
- $("#hyresgaster").hidden=!canManageRegister;
+ $("#hyresgaster").hidden=!canManageRegister;$("#medlemmar").hidden=!canManageRegister;document.querySelector('[data-board-page="medlemmar"]')?.toggleAttribute("hidden",!canManageRegister);
  const tasks=[
  safeQuery(canManageRegister?db.from("apartments").select("id,apartment_number,apartment_type,street_address,postal_code,city,is_active,area_sqm,rooms,floor").order("street_address").order("apartment_number"):db.rpc("get_key_register_apartment_labels"),"#board-apartments-list","Lägenhetsregistret"),
  safeQuery(db.from("tenants").select("id,full_name,email,phone").order("full_name"),"#board-tenants-list","Hyresgästregistret"),
