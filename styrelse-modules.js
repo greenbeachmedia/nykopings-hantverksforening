@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=v=>new Intl.NumberFormat("sv-SE").format(Number(v||0));
 let canManageRegister=false;
-let state={apartments:[],tenants:[],tenancies:[],links:[],keys:[],keyItems:[],lockSystems:[],looseKeys:[],board:[],notices:[],documents:[],library:[],entries:[]};
+let state={apartments:[],tenants:[],tenancies:[],links:[],keys:[],keyItems:[],lockSystems:[],looseKeys:[],board:[],notices:[],documents:[],library:[],entrance:[],entries:[]};
 const setHtml=(sel,html)=>{const el=$(sel);if(el)el.innerHTML=html;};
 const fail=(sel,msg)=>setHtml(sel,'<div class="board-error">'+esc(msg)+'</div>');
 const empty=(msg)=>'<div class="board-empty">'+esc(msg)+'</div>';
@@ -53,8 +53,8 @@ function renderTenants(){
 function renderBoard(){
  setHtml("#board-assignments-list",state.board.length?state.board.map(x=>row(x.position_title,(state.tenants.find(t=>t.id===x.tenant_id)||{}).full_name||"Styrelseuppdrag",[x.start_date,x.end_date?"t.o.m. "+x.end_date:"Pågående"].filter(Boolean).join(" · "))).join(""):empty("Inga aktiva styrelseuppdrag kunde visas."));
  setHtml("#board-notices-list",state.notices.length?state.notices.map(x=>row(x.title,x.body,new Date(x.created_at).toLocaleDateString("sv-SE"))).join(""):empty("Inga styrelsemeddelanden ännu."));
- setHtml("#board-documents-list",state.documents.length?state.documents.map(x=>row(x.title||x.file_name,x.description||x.category,new Date(x.created_at).toLocaleDateString("sv-SE"))).join(""):empty("Inga styrelsedokument kunde visas."));
- setHtml("#board-notice-library",state.library.length?state.library.map(x=>row(x.title||x.notice_heading,x.organization_name||"Gemensam anslagsmall",new Date(x.updated_at||x.created_at).toLocaleDateString("sv-SE"))).join(""):empty("Inga gemensamma anslagsmallar hittades."));
+ setHtml("#board-documents-list",state.documents.length?state.documents.map(x=>'<article class="board-data-row"><div><strong>'+esc(x.title||x.file_name)+'</strong><small>'+esc(x.description||x.category||x.file_name||"")+'</small></div><button type="button" class="board-edit-button" data-open-board-doc="'+esc(x.id)+'">Öppna fil</button></article>').join(""):empty("Inga styrelsedokument kunde visas."));
+ setHtml("#board-notice-library",(state.library.length?state.library.map(x=>row(x.title||x.notice_heading,x.organization_name||"Gemensam anslagsmall",new Date(x.updated_at||x.created_at).toLocaleDateString("sv-SE"))).join(""):"")+ (state.entrance.length?state.entrance.map(x=>row(x.display_name||x.street_address,[x.street_address,x.display_apartment_number||x.apartment_number,x.floor_label].filter(Boolean).join(" · "),x.is_active?"Aktiv":"Inaktiv")).join(""):"") || empty("Inga anslagsmallar eller entrétavleposter kunde visas."));
 }
 async function load(){
  const user=(await db.auth.getUser()).data.user;
@@ -75,10 +75,11 @@ async function load(){
  safeQuery(db.from("board_assignments").select("id,tenant_id,position_title,start_date,end_date").lte("start_date",new Date().toISOString().slice(0,10)).or("end_date.is.null,end_date.gte."+new Date().toISOString().slice(0,10)).order("position_title"),"#board-assignments-list","Styrelseuppdrag"),
  safeQuery(db.from("board_notices").select("id,title,body,created_at").order("created_at",{ascending:false}),"#board-notices-list","Styrelsemeddelanden"),
  safeQuery(db.from("board_documents").select("id,title,category,description,file_name,storage_path,created_at").order("created_at",{ascending:false}),"#board-documents-list","Styrelsedokument"),
- safeQuery(db.from("general_notice_library").select("id,title,organization_name,notice_heading,created_at,updated_at").order("updated_at",{ascending:false}),"#board-notice-library","Anslagsbibliotek")
+ safeQuery(db.from("general_notice_library").select("id,title,organization_name,notice_heading,created_at,updated_at").order("updated_at",{ascending:false}),"#board-notice-library","Anslagsbibliotek"),
+ safeQuery(db.from("entrance_board_entries").select("id,street_address,apartment_number,display_name,description,floor_label,display_apartment_number,is_active").order("street_address").order("sort_order"),"#board-notice-library","Entrétavlor")
  ];
  const result=await Promise.all(tasks);
- [state.apartments,state.tenants,state.tenancies,state.links,state.keys,state.keyItems,state.lockSystems,state.looseKeys,state.board,state.notices,state.documents,state.library]=result.map(x=>x||[]);
+ [state.apartments,state.tenants,state.tenancies,state.links,state.keys,state.keyItems,state.lockSystems,state.looseKeys,state.board,state.notices,state.documents,state.library,state.entrance]=result.map(x=>x||[]);
  renderStats();renderKeys();renderApartments();renderTenants();renderBoard();
 }
 function openEdit(kind,id){
@@ -108,8 +109,37 @@ document.addEventListener("click",e=>{
  if(apartment)openEdit("apartment",apartment.dataset.editApartment);
  if(tenant)openEdit("tenant",tenant.dataset.editTenant);
 });
+document.addEventListener("click",async e=>{
+ const button=e.target.closest("[data-open-board-doc]");if(!button)return;
+ const doc=state.documents.find(x=>x.id===button.dataset.openBoardDoc);if(!doc?.storage_path)return;
+ button.disabled=true;button.textContent="Öppnar…";
+ const signed=await db.storage.from("board-documents").createSignedUrl(doc.storage_path,90);
+ button.disabled=false;button.textContent="Öppna fil";
+ if(signed.error){alert("Kunde inte öppna dokumentet: "+signed.error.message);return;}
+ window.open(signed.data.signedUrl,"_blank","noopener");
+});
+
 document.addEventListener("DOMContentLoaded",()=>{
  if(!db)return;
+ $("#board-notice-form")?.addEventListener("submit",async e=>{
+  e.preventDefault();const form=e.currentTarget,button=form.querySelector("button"),feedback=$("#board-notice-feedback"),user=(await db.auth.getUser()).data.user;
+  button.disabled=true;feedback.textContent="Publicerar…";
+  const values=Object.fromEntries(new FormData(form).entries());
+  const result=await db.from("board_notices").insert({title:values.title.trim(),body:values.body.trim(),created_by:user.id});
+  if(result.error){feedback.textContent="Kunde inte publicera: "+result.error.message;button.disabled=false;return;}
+  form.reset();feedback.textContent="Meddelandet är publicerat.";button.disabled=false;await load();
+ });
+ $("#board-document-form")?.addEventListener("submit",async e=>{
+  e.preventDefault();const form=e.currentTarget,button=form.querySelector("button"),feedback=$("#board-document-feedback"),user=(await db.auth.getUser()).data.user,file=form.elements.namedItem("file").files[0];
+  if(!file)return;button.disabled=true;feedback.textContent="Laddar upp…";
+  const clean=file.name.replace(/[^a-zA-Z0-9._-]+/g,"-"),path=user.id+"/"+Date.now()+"-"+clean;
+  const upload=await db.storage.from("board-documents").upload(path,file,{upsert:false});
+  if(upload.error){feedback.textContent="Uppladdningen misslyckades: "+upload.error.message;button.disabled=false;return;}
+  const values=Object.fromEntries(new FormData(form).entries());
+  const saved=await db.from("board_documents").insert({title:values.title.trim(),category:values.category.trim()||null,description:values.description.trim()||null,storage_path:path,file_name:file.name,file_size:file.size,uploaded_by:user.id});
+  if(saved.error){await db.storage.from("board-documents").remove([path]);feedback.textContent="Dokumentet kunde inte registreras: "+saved.error.message;button.disabled=false;return;}
+  form.reset();feedback.textContent="Dokumentet är uppladdat.";button.disabled=false;await load();
+ });
  ["#board-key-search","#board-apartment-search","#board-tenant-search"].forEach(sel=>$(sel)?.addEventListener("input",()=>({ "#board-key-search":renderKeys,"#board-apartment-search":renderApartments,"#board-tenant-search":renderTenants}[sel])()));
  load().catch(e=>{console.error(e);});
 });
