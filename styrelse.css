@@ -998,3 +998,25 @@ body.board-workspace-page .board-detail-content .detail-history-row p{margin:3px
  body.board-workspace-page .board-detail-content .detail-hero,
  body.board-workspace-page .board-detail-content .tenant-detail-hero{flex-direction:column;padding:17px}
 }
+
+
+/* Enhetliga och tydligare ikoner i styrelsens arbetsyta */
+body.board-workspace-page .board-sidebar .board-side-link{gap:12px}
+body.board-workspace-page .board-sidebar .board-side-link .lucide{
+ display:block;width:18px;height:18px;flex:0 0 18px;
+ stroke-width:2.15;stroke-linecap:round;stroke-linejoin:round;opacity:.96
+}
+body.board-workspace-page .board-side-link.active .lucide{color:#f0dfb8;stroke-width:2.25}
+body.board-workspace-page .board-stat-icon .lucide{
+ display:block;width:21px;height:21px;stroke-width:2.05;
+ stroke-linecap:round;stroke-linejoin:round
+}
+body.board-workspace-page .board-stat-icon{color:#315b43;background:#e9efe7}
+body.board-workspace-page .board-welcome-icon .lucide{
+ display:block;width:27px;height:27px;stroke-width:1.9;
+ stroke-linecap:round;stroke-linejoin:round
+}
+body.board-workspace-page .board-info-icon .lucide,
+body.board-workspace-page .board-person-address .lucide{
+ display:block;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round
+}
