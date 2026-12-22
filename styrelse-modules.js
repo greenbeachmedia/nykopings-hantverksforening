@@ -82,6 +82,8 @@ async function load(){
   const person=link.data?.tenant?.full_name?.trim().toLocaleLowerCase("sv-SE");
   canManageRegister=["johanna granholm","carina johansson","thomas andreason","stefan nemeth"].includes(person);
  }
+ $("#lagenheter").hidden=!canManageRegister;
+ $("#hyresgaster").hidden=!canManageRegister;
  const tasks=[
  safeQuery(db.from("apartments").select("id,apartment_number,apartment_type,street_address,postal_code,city,is_active,area_sqm,rooms,floor").eq("is_active",true).order("street_address").order("apartment_number"),"#board-apartments-list","Lägenhetsregistret"),
  safeQuery(db.from("tenants").select("id,full_name,email,phone").order("full_name"),"#board-tenants-list","Hyresgästregistret"),
@@ -100,7 +102,7 @@ async function load(){
  ];
  const result=await Promise.all(tasks);
  [state.apartments,state.tenants,state.tenancies,state.links,state.keys,state.keyItems,state.lockSystems,state.looseKeys,state.board,state.notices,state.documents,state.library,state.entrance,state.arvodes]=result.map(x=>x||[]);
- renderStats();renderKeys();renderApartments();renderTenants();renderBoard();renderArvodes();
+ renderStats();if(!canManageRegister)$("#board-stat-tenants").textContent="–";renderKeys();renderApartments();renderTenants();renderBoard();renderArvodes();
 }
 function openEdit(kind,id){
  const item=kind==="apartment"?state.apartments.find(x=>x.id===id):state.tenants.find(x=>x.id===id);
