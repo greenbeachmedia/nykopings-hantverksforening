@@ -4,7 +4,7 @@ const db=window.nhfSupabase;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=v=>new Intl.NumberFormat("sv-SE").format(Number(v||0));
-let state={apartments:[],tenants:[],tenancies:[],links:[],keys:[],keyItems:[],lockSystems:[],looseKeys:[],board:[],notices:[],documents:[],library:[],entries:[]};
+let canManageRegister=false;\nlet state={apartments:[],tenants:[],tenancies:[],links:[],keys:[],keyItems:[],lockSystems:[],looseKeys:[],board:[],notices:[],documents:[],library:[],entries:[]};
 const setHtml=(sel,html)=>{const el=$(sel);if(el)el.innerHTML=html;};
 const fail=(sel,msg)=>setHtml(sel,'<div class="board-error">'+esc(msg)+'</div>');
 const empty=(msg)=>'<div class="board-empty">'+esc(msg)+'</div>';
@@ -35,7 +35,7 @@ function renderApartments(){
  const ts=state.tenancies.filter(t=>t.apartment_id===a.id&&activeTenancy(t));
  const names=ts.flatMap(t=>state.links.filter(l=>l.tenancy_id===t.id).map(l=>(state.tenants.find(p=>p.id===l.tenant_id)||{}).full_name)).filter(Boolean);
  const meta=[a.area_sqm?a.area_sqm+" m²":null,a.rooms?a.rooms+" rum":null,a.floor!=null?"Vån "+a.floor:null].filter(Boolean).join(" · ");
- return row((a.street_address||"Adress saknas")+(a.apartment_number?" · Lgh "+a.apartment_number:""),names.length?names.join(", "):"Ingen aktiv boendeperiod",meta);
+ return '<article class="board-data-row"><div><strong>'+esc((a.street_address||"Adress saknas")+(a.apartment_number?" · Lgh "+a.apartment_number:""))+'</strong><small>'+esc(names.length?names.join(", "):"Ingen aktiv boendeperiod")+'</small></div><span>'+esc(meta)+'</span>'+(canManageRegister?'<button type="button" class="board-edit-button" data-edit-apartment="'+a.id+'">Redigera</button>':'')+'</article>';
  }).join("");
  setHtml("#board-apartments-list",html||empty(q?"Inga lägenheter matchar sökningen.":"Inga lägenheter kunde visas med din nuvarande behörighet."));
 }
@@ -45,7 +45,7 @@ function renderTenants(){
  const html=filtered.map(t=>{
  const active=state.links.filter(l=>l.tenant_id===t.id).map(l=>state.tenancies.find(x=>x.id===l.tenancy_id)).filter(Boolean).filter(activeTenancy);
  const addresses=active.map(x=>{const a=state.apartments.find(y=>y.id===x.apartment_id)||{};return [a.street_address,a.apartment_number?"Lgh "+a.apartment_number:""].filter(Boolean).join(" ");}).filter(Boolean);
- return row(t.full_name,[t.email,t.phone].filter(Boolean).join(" · "),addresses.join(", ")||"Ingen aktiv boendeperiod");
+ return '<article class="board-data-row"><div><strong>'+esc(t.full_name)+'</strong><small>'+esc([t.email,t.phone].filter(Boolean).join(" · "))+'</small></div><span>'+esc(addresses.join(", ")||"Ingen aktiv boendeperiod")+'</span>'+(canManageRegister?'<button type="button" class="board-edit-button" data-edit-tenant="'+t.id+'">Redigera</button>':'')+'</article>';
  }).join("");
  setHtml("#board-tenants-list",html||empty(q?"Inga hyresgäster matchar sökningen.":"Inga hyresgäster kunde visas med din nuvarande behörighet."));
 }
