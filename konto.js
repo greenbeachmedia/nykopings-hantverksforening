@@ -89,6 +89,7 @@ function renderPortalData(data) {
     const assignedParking=Array.from(new Map([...itemParking,...parking.filter(p=>p.apartment_id===item.apartment_id||(!p.apartment_id&&p.tenant_id&&residentIds.has(p.tenant_id)))].map(p=>[p.id||[p.tenant_id,p.parking_number].join("-"),p])).values());
     const parkingFee=assignedParking.reduce((sum,p)=>sum+Number(p.monthly_fee||0),0);
     const rent=Number(item.ordinary_rent||0),discount=Number(item.discount_amount||0),total=Math.max(0,rent-discount+parkingFee);
+    const statusDate=value=>value?new Date(value+"T12:00:00").toLocaleDateString("sv-SE",{day:"numeric",month:"long",year:"numeric"}):"";
     const upcoming=item.upcoming_rent;
     const upcomingDate=upcoming?.valid_from?new Date(upcoming.valid_from+"T00:00:00"):null;
     const today=new Date();today.setHours(0,0,0,0);
@@ -100,7 +101,6 @@ function renderPortalData(data) {
       ? '<aside class="portal-upcoming-rent" role="status"><div class="portal-upcoming-rent-heading"><strong><i data-lucide="calendar-clock"></i> Kommande hyresändring</strong><span>Gäller från '+statusDate(upcoming.valid_from)+'</span></div><p>Din månadskostnad '+rentChangeText+'.</p><div class="portal-upcoming-rent-values"><div><span>Nuvarande per månad</span><strong>'+money(total)+'</strong></div><div><span>Från '+statusDate(upcoming.valid_from)+'</span><strong>'+money(upcomingTotal)+'</strong></div></div>'+(upcoming.change_note?'<small>'+escapeHtml(upcoming.change_note)+'</small>':'')+'</aside>'
       : '';
     const parkingSection='<div class="portal-housing-detail portal-housing-parking"><span>Parkering</span><strong>'+ (assignedParking.length?assignedParking.map(p=>escapeHtml(({parking:"P-plats",garage:"Garage",carport:"Carport"})[p.space_type]||"Parkering")+" "+escapeHtml(p.parking_number||"")+(p.assigned_to?" · "+escapeHtml(p.assigned_to):"")).join(", "):"Ingen parkering registrerad")+'</strong></div>';
-    const statusDate=value=>value?new Date(value+"T12:00:00").toLocaleDateString("sv-SE",{day:"numeric",month:"long",year:"numeric"}):"";
     const housingStatus=item.tenancy_end_date
       ? '<div class="portal-housing-status portal-housing-status-notice"><strong>Boendet är uppsagt</strong><span>Boendeperioden avslutas '+statusDate(item.tenancy_end_date)+'.</span>'+(item.vacant_from?'<span>Lägenheten blir ledig från '+statusDate(item.vacant_from)+'.</span>':'')+'</div>'
       : item.person_move_out_date
