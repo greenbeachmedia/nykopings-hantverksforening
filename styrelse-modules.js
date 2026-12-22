@@ -207,8 +207,8 @@ function openEdit(kind,id){
 }
 document.addEventListener("click",e=>{
  const openApartment=e.target.closest("[data-open-apartment]"),openTenant=e.target.closest("[data-open-tenant]"),apartment=e.target.closest("[data-edit-apartment]"),tenant=e.target.closest("[data-edit-tenant]"),arvode=e.target.closest("[data-edit-arvode]"),entrance=e.target.closest("[data-edit-entrance]");
- if(openApartment)openRegisterDetail("apartment",openApartment.dataset.openApartment);
- if(openTenant)openRegisterDetail("tenant",openTenant.dataset.openTenant);
+ if(openApartment&&!e.target.closest("[data-edit-apartment]"))openRegisterDetail("apartment",openApartment.dataset.openApartment);
+ if(openTenant&&!e.target.closest("[data-edit-tenant]"))openRegisterDetail("tenant",openTenant.dataset.openTenant);
  if(apartment)openEdit("apartment",apartment.dataset.editApartment);
  if(tenant)openEdit("tenant",tenant.dataset.editTenant);
  if(arvode)editArvode(arvode.dataset.editArvode);
