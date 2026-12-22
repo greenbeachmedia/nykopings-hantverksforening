@@ -8,6 +8,17 @@ async function bootBoardWorkspace(){
  if(session.user?.app_metadata?.portal_disabled===true||session.user?.app_metadata?.must_change_password===true){window.location.replace("konto.html");return;}
  const {data:roles,error}=await client.from("association_user_roles").select("role").eq("user_id",session.user.id).eq("is_active",true).in("role",["board","master","association_admin"]);
  if(error||!roles?.length){showDenied();return;}
+ const sidebar=document.querySelector(".board-sidebar");
+ const mobileMenu=document.querySelector("#board-mobile-menu-toggle");
+ const closeMobileMenu=()=>{sidebar?.classList.remove("is-open");mobileMenu?.setAttribute("aria-expanded","false");};
+ mobileMenu?.addEventListener("click",()=>{
+  const open=!sidebar?.classList.contains("is-open");
+  sidebar?.classList.toggle("is-open",open);
+  mobileMenu?.setAttribute("aria-expanded",String(Boolean(open)));
+ });
+ sidebar?.querySelectorAll(".board-side-link").forEach(link=>link.addEventListener("click",closeMobileMenu));
+ document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMobileMenu();});
+ window.addEventListener("resize",()=>{if(window.innerWidth>760)closeMobileMenu();});
  const viewSwitcher=document.querySelector("#board-role-view-switcher");
  if(viewSwitcher)viewSwitcher.hidden=!roles.some(x=>["association_admin","master"].includes(x.role));
  const meta=session.user.user_metadata||{};
