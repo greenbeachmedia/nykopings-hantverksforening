@@ -56,6 +56,12 @@ function renderBoard(){
  setHtml("#board-notice-library",state.library.length?state.library.map(x=>row(x.title||x.notice_heading,x.organization_name||"Gemensam anslagsmall",new Date(x.updated_at||x.created_at).toLocaleDateString("sv-SE"))).join(""):empty("Inga gemensamma anslagsmallar hittades."));
 }
 async function load(){
+ const user=(await db.auth.getUser()).data.user;
+ if(user){
+  const link=await db.from("association_account_links").select("tenant_id,tenant:tenants(full_name)").eq("user_id",user.id).maybeSingle();
+  const person=link.data?.tenant?.full_name?.trim().toLocaleLowerCase("sv-SE");
+  canManageRegister=["johanna granholm","carina johansson","thomas andreason","stefan nemeth"].includes(person);
+ }
  const tasks=[
  safeQuery(db.from("apartments").select("id,apartment_number,apartment_type,street_address,postal_code,city,is_active,area_sqm,rooms,floor").eq("is_active",true).order("street_address").order("apartment_number"),"#board-apartments-list","Lägenhetsregistret"),
  safeQuery(db.from("tenants").select("id,full_name,email,phone").order("full_name"),"#board-tenants-list","Hyresgästregistret"),
