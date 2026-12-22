@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let canManageRegister=false,currentTenantId=null,currentUserId=null;
 let state={apartments:[],tenants:[],tenancies:[],links:[],memberships:[],rentTerms:[],keys:[],keyItems:[],lockSystems:[],looseKeys:[],board:[],notices:[],documents:[],library:[],entrance:[],arvodes:[],ideas:[]};
-let apartmentOccupancyFilter="all",apartmentAddressFilter="all",apartmentSort="number_asc";
+let apartmentOccupancyFilter="all",apartmentAddressFilter="all",apartmentSort="number_asc",tenantStatusFilter="all",tenantSort="name_asc";
 const setHtml=(sel,html)=>{const el=$(sel);if(el)el.innerHTML=html;};
 const fail=(sel,msg)=>setHtml(sel,'<div class="board-error">'+esc(msg)+'</div>');
 const empty=(msg)=>'<div class="board-empty">'+esc(msg)+'</div>';
@@ -97,26 +97,37 @@ function renderApartments(){
 }
 
 function renderTenants(){
- const q=($("#board-tenant-search")?.value||"").toLocaleLowerCase("sv-SE").trim();
+ const q=($("#board-tenant-search")?.value||"").toLocaleLowerCase("sv-SE").trim(),today=new Date().toISOString().slice(0,10);
  const linked=state.tenants.filter(t=>state.links.some(l=>l.tenant_id===t.id&&state.tenancies.some(x=>x.id===l.tenancy_id)));
- const filtered=linked.filter(t=>[t.full_name,t.email,t.phone].join(" ").toLocaleLowerCase("sv-SE").includes(q));
- const today=new Date().toISOString().slice(0,10);
- const html=filtered.map(t=>{
+ const rows=linked.map(t=>{
   const personLinks=state.links.filter(l=>l.tenant_id===t.id&&state.tenancies.some(x=>x.id===l.tenancy_id));
   const active=personLinks.filter(l=>(!l.move_in_date||l.move_in_date<=today)&&(!l.move_out_date||l.move_out_date>=today)).map(l=>state.tenancies.find(x=>x.id===l.tenancy_id)).filter(Boolean).filter(activeTenancy);
   const relevant=active.length?active:personLinks.map(l=>state.tenancies.find(x=>x.id===l.tenancy_id)).filter(Boolean).sort((a,b)=>String(b.end_date||b.start_date||"").localeCompare(String(a.end_date||a.start_date||""))).slice(0,1);
   const addresses=relevant.map(x=>{const a=state.apartments.find(y=>y.id===x.apartment_id)||{};return [a.street_address,a.apartment_number?"Föreningens lgh nr "+a.apartment_number:""].filter(Boolean).join(" · ");}).filter(Boolean);
-  const current=active.length>0;
-  const member=state.memberships.some(m=>m.tenant_id===t.id&&m.start_date<=today&&(!m.end_date||m.end_date>=today));
-  const initials=(t.full_name||"?").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
-  const period=personLinks.map(l=>[l.move_in_date,l.move_out_date].filter(Boolean).join(" – ")).filter(Boolean).join(", ");
+  const current=active.length>0,member=state.memberships.some(m=>m.tenant_id===t.id&&m.start_date<=today&&(!m.end_date||m.end_date>=today));
+  const latest=personLinks.map(l=>l.move_in_date||state.tenancies.find(x=>x.id===l.tenancy_id)?.start_date).filter(Boolean).sort().at(-1)||"";
+  return {t,personLinks,active,addresses,current,member,latest};
+ });
+ const counts={all:rows.length,current:0,former:0,member:0,nonmember:0};
+ rows.forEach(x=>{counts[x.current?"current":"former"]++;counts[x.member?"member":"nonmember"]++;});
+ const labels={all:"Alla",current:"Aktiva hyresgäster",former:"Tidigare hyresgäster",member:"Även medlemmar",nonmember:"Ej medlem"};
+ setHtml("#board-tenant-status-filters",["all","current","former","member","nonmember"].map(k=>'<button type="button" class="occupancy-filter '+(tenantStatusFilter===k?"active":"")+'" data-tenant-status="'+k+'" aria-pressed="'+(tenantStatusFilter===k)+'">'+labels[k]+'<span>'+counts[k]+'</span></button>').join(""));
+ const filtered=rows.filter(x=>{
+  const matchesStatus=tenantStatusFilter==="all"||(tenantStatusFilter==="current"&&x.current)||(tenantStatusFilter==="former"&&!x.current)||(tenantStatusFilter==="member"&&x.member)||(tenantStatusFilter==="nonmember"&&!x.member);
+  return matchesStatus&&[x.t.full_name,x.t.email,x.t.phone,x.addresses.join(" ")].join(" ").toLocaleLowerCase("sv-SE").includes(q);
+ });
+ filtered.sort((a,b)=>tenantSort==="name_desc"?String(b.t.full_name||"").localeCompare(String(a.t.full_name||""),"sv-SE"):tenantSort==="movein_desc"?String(b.latest).localeCompare(String(a.latest)):tenantSort==="movein_asc"?String(a.latest).localeCompare(String(b.latest)):String(a.t.full_name||"").localeCompare(String(b.t.full_name||""),"sv-SE"));
+ const sort=$("#board-tenant-sort");if(sort&&sort.value!==tenantSort)sort.value=tenantSort;
+ const count=$("#board-tenant-count");if(count)count.textContent=filtered.length+" av "+rows.length+" personer visas · "+counts.current+" aktiva · "+counts.former+" tidigare · "+counts.member+" medlemmar";
+ const html=filtered.map(x=>{
+  const t=x.t,initials=(t.full_name||"?").split(/\s+/).slice(0,2).map(v=>v[0]||"").join("").toUpperCase();
   return '<article class="tenant-person-card board-tenant-card" role="group" tabindex="0" data-open-tenant="'+t.id+'">'+
-   '<div class="board-person-card-head"><div class="board-person-avatar">'+esc(initials)+'</div><div class="board-person-main"><strong>'+esc(t.full_name)+'</strong><small>'+esc([t.email,t.phone].filter(Boolean).join(" · ")||"Kontaktuppgifter saknas")+'</small></div><span class="board-person-status '+(current?"is-current":"is-history")+'">'+(current?"Aktiv hyresgäst":"Tidigare hyresgäst")+'</span></div>'+
-   '<div class="tenant-card-details"><span><small>BOENDE</small><strong>'+esc(addresses.join(", ")||"Adress saknas")+'</strong></span><span><small>MEDLEMSKAP</small><strong>'+ (member?"Aktiv medlem":"Ej aktiv medlem")+'</strong></span></div>'+
+   '<div class="board-person-card-head"><div class="board-person-avatar">'+esc(initials)+'</div><div class="board-person-main"><strong>'+esc(t.full_name)+'</strong><small>'+esc([t.email,t.phone].filter(Boolean).join(" · ")||"Kontaktuppgifter saknas")+'</small></div><span class="board-person-status '+(x.current?"is-current":"is-history")+'">'+(x.current?"Aktiv hyresgäst":"Tidigare hyresgäst")+'</span></div>'+
+   '<div class="tenant-card-details"><span><small>BOENDE</small><strong>'+esc(x.addresses.join(", ")||"Adress saknas")+'</strong></span><span><small>MEDLEMSKAP</small><strong>'+(x.member?"Aktiv medlem":"Ej aktiv medlem")+'</strong></span></div>'+
    '<div class="tenant-card-actions"><button type="button" class="card-edit-button member-open-person-button" data-open-tenant="'+t.id+'">Öppna hyresgästkort <span>→</span></button>'+(canManageRegister?'<button type="button" class="card-edit-button" data-edit-tenant="'+t.id+'">Redigera</button>':'')+'</div>'+
   '</article>';
  }).join("");
- setHtml("#board-tenants-list",html||empty(q?"Inga hyresgäster matchar sökningen.":"Inga personer med en faktisk boendeperiod hittades."));
+ setHtml("#board-tenants-list",html||empty(q?"Inga hyresgäster matchar sökningen.":"Inga personer matchar filtreringen."));
  window.lucide?.createIcons?.();
 }
 function openRegisterDetail(kind,id){
@@ -341,6 +352,8 @@ document.addEventListener("DOMContentLoaded",()=>{
  });
  ["#board-key-search","#board-apartment-search","#board-tenant-search"].forEach(sel=>$(sel)?.addEventListener("input",()=>({ "#board-key-search":renderKeys,"#board-apartment-search":renderApartments,"#board-tenant-search":renderTenants}[sel])()));
  $("#board-apartment-sort")?.addEventListener("change",e=>{apartmentSort=e.target.value;renderApartments();});
+ $("#board-tenant-sort")?.addEventListener("change",e=>{tenantSort=e.target.value;renderTenants();});
+ document.addEventListener("click",e=>{const status=e.target.closest("[data-tenant-status]");if(status){tenantStatusFilter=status.dataset.tenantStatus;renderTenants();}});
  document.addEventListener("click",e=>{const status=e.target.closest("[data-apartment-status]"),address=e.target.closest("[data-apartment-address]");if(status){apartmentOccupancyFilter=status.dataset.apartmentStatus;renderApartments();}if(address){apartmentAddressFilter=address.dataset.apartmentAddress;renderApartments();}});
  $("#board-development-form")?.addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,d=new FormData(f),button=$("#board-development-save"),feedback=$("#board-development-feedback");const title=String(d.get("title")||"").trim();if(title.length<3){feedback.textContent="Ange en tydlig rubrik.";return;}button.disabled=true;feedback.textContent="Sparar idén…";const result=await db.from("board_development_ideas").insert({title,description:String(d.get("description")||"").trim()||null,area:String(d.get("area")||"Övrigt"),priority:String(d.get("priority")||"normal"),status:"idea",source_context:"Föreslagen från styrelsens utvecklingsplan",proposed_by:currentUserId});button.disabled=false;if(result.error){feedback.textContent="Kunde inte spara: "+result.error.message;return;}f.reset();feedback.textContent="Idén är sparad.";await load();});
  document.addEventListener("change",async e=>{const select=e.target.closest("[data-idea-status]");if(!select)return;const result=await db.from("board_development_ideas").update({status:select.value,updated_at:new Date().toISOString()}).eq("id",select.dataset.ideaStatus);if(result.error){alert("Statusen kunde inte uppdateras: "+result.error.message);return;}await load();});
