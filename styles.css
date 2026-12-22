@@ -1068,3 +1068,14 @@
  .home-page .event-card-details{padding-left:16px}
  .home-page .footer-main{align-items:flex-start}
 }
+
+
+/* Boendetid på Mina sidor */
+.account-page .portal-housing-tenure{
+ display:inline-flex;align-items:center;gap:6px;
+ color:#627465;font-size:10px;font-weight:600;
+}
+.account-page .portal-housing-tenure::before{
+ content:"";display:inline-block;width:5px;height:5px;flex:0 0 5px;
+ border-radius:50%;background:#b49a67;
+}
