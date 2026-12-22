@@ -4,7 +4,8 @@ const db=window.nhfSupabase;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=v=>new Intl.NumberFormat("sv-SE").format(Number(v||0));
-let canManageRegister=false;\nlet state={apartments:[],tenants:[],tenancies:[],links:[],keys:[],keyItems:[],lockSystems:[],looseKeys:[],board:[],notices:[],documents:[],library:[],entries:[]};
+let canManageRegister=false;
+let state={apartments:[],tenants:[],tenancies:[],links:[],keys:[],keyItems:[],lockSystems:[],looseKeys:[],board:[],notices:[],documents:[],library:[],entries:[]};
 const setHtml=(sel,html)=>{const el=$(sel);if(el)el.innerHTML=html;};
 const fail=(sel,msg)=>setHtml(sel,'<div class="board-error">'+esc(msg)+'</div>');
 const empty=(msg)=>'<div class="board-empty">'+esc(msg)+'</div>';
@@ -80,6 +81,33 @@ async function load(){
  [state.apartments,state.tenants,state.tenancies,state.links,state.keys,state.keyItems,state.lockSystems,state.looseKeys,state.board,state.notices,state.documents,state.library]=result.map(x=>x||[]);
  renderStats();renderKeys();renderApartments();renderTenants();renderBoard();
 }
+function openEdit(kind,id){
+ const item=kind==="apartment"?state.apartments.find(x=>x.id===id):state.tenants.find(x=>x.id===id);
+ if(!item||!canManageRegister)return;
+ const fields=kind==="apartment"?[
+  ["street_address","Adress","text"],["apartment_number","Lägenhetsnummer","text"],["postal_code","Postnummer","text"],["city","Ort","text"],["area_sqm","Yta (m²)","number"],["rooms","Antal rum","number"],["floor","Våningsplan","number"]
+ ]:[["full_name","Namn","text"],["email","E-post","email"],["phone","Telefon","tel"]];
+ const overlay=document.createElement("div");overlay.className="board-edit-overlay";
+ overlay.innerHTML='<section class="board-edit-dialog" role="dialog" aria-modal="true"><button type="button" class="board-edit-close" aria-label="Stäng">×</button><span class="board-kicker">REGISTER</span><h2>'+(kind==="apartment"?"Redigera lägenhet":"Redigera hyresgäst")+'</h2><form id="board-edit-form">'+fields.map(f=>'<label>'+f[1]+'<input name="'+f[0]+'" type="'+f[2]+'" value="'+esc(item[f[0]]??"")+'"></label>').join("")+'<div class="board-edit-actions"><button type="button" class="board-edit-cancel">Avbryt</button><button type="submit" class="board-edit-save">Spara ändringar</button></div><p class="board-edit-feedback" role="status"></p></form></section>';
+ document.body.appendChild(overlay);
+ const close=()=>overlay.remove();
+ overlay.querySelector(".board-edit-close").addEventListener("click",close);
+ overlay.querySelector(".board-edit-cancel").addEventListener("click",close);
+ overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
+ overlay.querySelector("form").addEventListener("submit",async e=>{
+  e.preventDefault();const button=overlay.querySelector(".board-edit-save"),feedback=overlay.querySelector(".board-edit-feedback");button.disabled=true;feedback.textContent="Sparar…";
+  const data=Object.fromEntries(new FormData(e.currentTarget).entries());
+  if(kind==="apartment"){["area_sqm","rooms","floor"].forEach(k=>{data[k]=data[k]===""?null:Number(data[k]);});}
+  const result=await db.from(kind==="apartment"?"apartments":"tenants").update(data).eq("id",id);
+  if(result.error){feedback.textContent="Kunde inte spara: "+result.error.message;button.disabled=false;return;}
+  feedback.textContent="Sparat.";await load();setTimeout(close,450);
+ });
+}
+document.addEventListener("click",e=>{
+ const apartment=e.target.closest("[data-edit-apartment]"),tenant=e.target.closest("[data-edit-tenant]");
+ if(apartment)openEdit("apartment",apartment.dataset.editApartment);
+ if(tenant)openEdit("tenant",tenant.dataset.editTenant);
+});
 document.addEventListener("DOMContentLoaded",()=>{
  if(!db)return;
  ["#board-key-search","#board-apartment-search","#board-tenant-search"].forEach(sel=>$(sel)?.addEventListener("input",()=>({ "#board-key-search":renderKeys,"#board-apartment-search":renderApartments,"#board-tenant-search":renderTenants}[sel])()));
