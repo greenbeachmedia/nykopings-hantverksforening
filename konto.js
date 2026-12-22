@@ -105,7 +105,7 @@ function renderPortalData(data) {
     };
     const householdNarrative=item=>{
       if(!item.move_in_date)return "";
-      const ownName=String(data.profile?.full_name||"").trim();
+      const ownName=String(data.profile?.full_name||"Du").trim();
       const history=(item.household_history||[]).filter(x=>x.full_name&&x.move_in_date).slice();
       if(!history.some(x=>x.full_name===ownName))history.push({full_name:ownName||"Du",move_in_date:item.move_in_date});
       history.sort((a,b)=>String(a.move_in_date).localeCompare(String(b.move_in_date)));
