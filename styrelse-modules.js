@@ -71,7 +71,9 @@ function renderBoard(){
  setHtml("#board-assignments-list",state.board.length?state.board.map(x=>row(x.position_title,(state.tenants.find(t=>t.id===x.tenant_id)||{}).full_name||"Styrelseuppdrag",[x.start_date,x.end_date?"t.o.m. "+x.end_date:"Pågående"].filter(Boolean).join(" · "))).join(""):empty("Inga aktiva styrelseuppdrag kunde visas."));
  setHtml("#board-notices-list",state.notices.length?state.notices.map(x=>row(x.title,x.body,new Date(x.created_at).toLocaleDateString("sv-SE"))).join(""):empty("Inga styrelsemeddelanden ännu."));
  setHtml("#board-documents-list",state.documents.length?state.documents.map(x=>'<article class="board-data-row"><div><strong>'+esc(x.title||x.file_name)+'</strong><small>'+esc(x.description||x.category||x.file_name||"")+'</small></div><button type="button" class="board-edit-button" data-open-board-doc="'+esc(x.id)+'">Öppna fil</button></article>').join(""):empty("Inga styrelsedokument kunde visas."));
- setHtml("#board-notice-library",(state.library.length?state.library.map(x=>row(x.title||x.notice_heading,x.organization_name||"Gemensam anslagsmall",new Date(x.updated_at||x.created_at).toLocaleDateString("sv-SE"))).join(""):"")+ (state.entrance.length?state.entrance.map(x=>row(x.display_name||x.street_address,[x.street_address,x.display_apartment_number||x.apartment_number,x.floor_label].filter(Boolean).join(" · "),x.is_active?"Aktiv":"Inaktiv")).join(""):"") || empty("Inga anslagsmallar eller entrétavleposter kunde visas."));
+ setHtml("#board-entrance-list",state.entrance.length?state.entrance.map(x=>'<article class="board-data-row"><div><strong>'+esc(x.display_name||x.street_address)+'</strong><small>'+esc([x.street_address,x.display_apartment_number||x.apartment_number,x.floor_label].filter(Boolean).join(" · "))+'</small></div><span>'+esc(x.is_active?"Aktiv":"Inaktiv")+'</span>'+(canManageRegister?'<button type="button" class="board-edit-button" data-edit-entrance="'+x.id+'">Redigera</button>':'')+'</article>').join(""):empty("Inga entrétavleposter kunde visas."));
+ setHtml("#board-notice-library",state.library.length?state.library.map(x=>row(x.title||x.notice_heading,x.organization_name||"Gemensam anslagsmall",new Date(x.updated_at||x.created_at).toLocaleDateString("sv-SE"))).join(""):empty("Inga gemensamma anslagsmallar hittades."));
+ const entranceForm=$("#board-entrance-form");if(entranceForm){entranceForm.hidden=!canManageRegister;const select=entranceForm.elements.namedItem("apartment_id");select.innerHTML='<option value="">Välj lägenhet…</option>'+state.apartments.map(a=>'<option value="'+a.id+'">Lgh '+esc(a.apartment_number)+' · '+esc(a.street_address)+'</option>').join("");}
 }
 async function load(){
  const user=(await db.auth.getUser()).data.user;currentUserId=user?.id||null;
@@ -96,12 +98,20 @@ async function load(){
  safeQuery(db.from("board_notices").select("id,title,body,created_at").order("created_at",{ascending:false}),"#board-notices-list","Styrelsemeddelanden"),
  safeQuery(db.from("board_documents").select("id,title,category,description,file_name,storage_path,created_at").order("created_at",{ascending:false}),"#board-documents-list","Styrelsedokument"),
  safeQuery(db.from("general_notice_library").select("id,title,organization_name,notice_heading,created_at,updated_at").order("updated_at",{ascending:false}),"#board-notice-library","Anslagsbibliotek"),
- safeQuery(db.from("entrance_board_entries").select("id,street_address,apartment_number,display_name,description,floor_label,display_apartment_number,is_active").order("street_address").order("sort_order"),"#board-notice-library","Entrétavlor"),
+ safeQuery(db.from("entrance_board_entries").select("id,apartment_id,street_address,apartment_number,display_name,description,floor_label,display_apartment_number,is_active,sort_order,valid_from,valid_to").order("street_address").order("sort_order"),"#board-notice-library","Entrétavlor"),
  safeQuery(db.from("arvode_entries").select("id,entry_date,category_key,title,description,quantity,unit_label,unit_amount,gross_amount,tax_rate,tax_amount,net_amount,status,created_at").order("entry_date",{ascending:false}),"#board-arvodes-list","Dina arvodeskort")
  ];
  const result=await Promise.all(tasks);
  [state.apartments,state.tenants,state.tenancies,state.links,state.keys,state.keyItems,state.lockSystems,state.looseKeys,state.board,state.notices,state.documents,state.library,state.entrance,state.arvodes]=result.map(x=>x||[]);
  renderStats();if(!canManageRegister)$("#board-stat-tenants").textContent="–";renderKeys();renderApartments();renderTenants();renderBoard();renderArvodes();
+}
+function resetEntranceForm(){
+ const f=$("#board-entrance-form");if(!f)return;f.reset();f.elements.namedItem("id").value="";f.elements.namedItem("sort_order").value="0";f.elements.namedItem("valid_from").value=new Date().toISOString().slice(0,10);f.elements.namedItem("is_active").checked=true;$("#board-entrance-save").textContent="Spara entrétavla";$("#board-entrance-cancel").hidden=true;
+}
+function editEntrance(id){
+ const x=state.entrance.find(v=>v.id===id);if(!x||!canManageRegister)return;const f=$("#board-entrance-form");
+ ["id","apartment_id","display_name","description","floor_label","display_apartment_number","sort_order","valid_from","valid_to"].forEach(k=>{if(f.elements.namedItem(k))f.elements.namedItem(k).value=x[k]??"";});
+ f.elements.namedItem("is_active").checked=Boolean(x.is_active);$("#board-entrance-save").textContent="Spara ändringar";$("#board-entrance-cancel").hidden=false;f.hidden=false;f.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function openEdit(kind,id){
  const item=kind==="apartment"?state.apartments.find(x=>x.id===id):state.tenants.find(x=>x.id===id);
@@ -126,10 +136,11 @@ function openEdit(kind,id){
  });
 }
 document.addEventListener("click",e=>{
- const apartment=e.target.closest("[data-edit-apartment]"),tenant=e.target.closest("[data-edit-tenant]"),arvode=e.target.closest("[data-edit-arvode]");
+ const apartment=e.target.closest("[data-edit-apartment]"),tenant=e.target.closest("[data-edit-tenant]"),arvode=e.target.closest("[data-edit-arvode]"),entrance=e.target.closest("[data-edit-entrance]");
  if(apartment)openEdit("apartment",apartment.dataset.editApartment);
  if(tenant)openEdit("tenant",tenant.dataset.editTenant);
  if(arvode)editArvode(arvode.dataset.editArvode);
+ if(entrance)editEntrance(entrance.dataset.editEntrance);
 });
 document.addEventListener("click",async e=>{
  const button=e.target.closest("[data-open-board-doc]");if(!button)return;
@@ -146,6 +157,17 @@ document.addEventListener("DOMContentLoaded",()=>{
  if(!db)return;
  resetArvodeForm();
  $("#board-arvode-cancel")?.addEventListener("click",resetArvodeForm);
+ resetEntranceForm();
+ $("#board-entrance-cancel")?.addEventListener("click",resetEntranceForm);
+ $("#board-entrance-form")?.addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.currentTarget,d=new FormData(f),button=$("#board-entrance-save"),feedback=$("#board-entrance-feedback"),apartment=state.apartments.find(a=>a.id===d.get("apartment_id"));
+  if(!canManageRegister||!apartment){feedback.textContent="Välj en lägenhet och kontrollera behörigheten.";return;}
+  const payload={apartment_id:apartment.id,street_address:apartment.street_address,apartment_number:apartment.apartment_number,display_name:String(d.get("display_name")||"").trim()||null,description:String(d.get("description")||"").trim()||null,floor_label:String(d.get("floor_label")||"").trim()||null,display_apartment_number:String(d.get("display_apartment_number")||"").trim()||null,sort_order:Number(d.get("sort_order")||0),valid_from:d.get("valid_from")||null,valid_to:d.get("valid_to")||null,is_active:f.elements.namedItem("is_active").checked,updated_at:new Date().toISOString()};
+  button.disabled=true;feedback.textContent="Sparar…";const id=String(d.get("id")||"");
+  const result=id?await db.from("entrance_board_entries").update(payload).eq("id",id):await db.from("entrance_board_entries").insert({...payload,created_by:currentUserId});
+  if(result.error){feedback.textContent="Kunde inte spara: "+result.error.message;button.disabled=false;return;}
+  feedback.textContent="Entrétavlan är uppdaterad.";button.disabled=false;resetEntranceForm();await load();
+ });
  $("#board-arvode-form")?.addEventListener("input",calcArvode);
  $("#board-arvode-form")?.addEventListener("submit",async e=>{
   e.preventDefault();const f=e.currentTarget,d=new FormData(f),feedback=$("#board-arvode-feedback"),button=$("#board-arvode-save");
