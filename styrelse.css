@@ -848,3 +848,40 @@
 @media(max-width:600px){.board-data-list{grid-template-columns:1fr}.board-person-status{font-size:8px;padding:4px 6px}}
 
 @media(max-width:620px){.board-live-summary{grid-template-columns:1fr}.board-live-summary article{min-height:88px;padding:15px 16px}}
+
+/* HYRESADMIN-inspired application shell: same restrained workspace proportions */
+body.board-workspace-page{background:#f7f8f5;color:#26382d}
+body.board-workspace-page>.topline,
+body.board-workspace-page>.site-header{display:none!important}
+.board-workspace-main{padding:0;min-height:100vh;background:#f7f8f5}
+.board-shell{width:100%;max-width:none;min-height:100vh;margin:0;border:0;border-radius:0;box-shadow:none;grid-template-columns:252px minmax(0,1fr);background:#f7f8f5;overflow:visible}
+.board-sidebar{position:sticky;top:0;height:100vh;min-height:100vh;padding:28px 17px 18px}
+.board-sidebar-brand{padding-bottom:38px}
+.board-sidebar-label{padding-top:27px}
+.board-side-link{height:43px;padding:0 12px;border-radius:8px;font-size:12px;font-weight:500}
+.board-content{width:min(1180px,100%);max-width:1180px;padding:0 clamp(24px,4vw,58px) 42px;display:flex;flex-direction:column}
+.board-topbar{position:sticky;top:0;z-index:10;min-height:76px;margin:0 calc(clamp(24px,4vw,58px)*-1) 0;padding:0 clamp(24px,4vw,58px);background:#fff;border-bottom:1px solid #e4e8e1}
+.board-topbar h1{font-size:25px;letter-spacing:-.8px;font-weight:700}
+.board-breadcrumb{font-size:9px;letter-spacing:1.4px}
+.board-welcome-card{min-height:190px;margin:30px 0 30px;padding:30px 36px;border-radius:13px;border:0;background:#e9eee7;box-shadow:none}
+.board-welcome-card h2{font:700 29px/1.2 Manrope,sans-serif;letter-spacing:-1px;margin:11px 0}
+.board-welcome-card p{max-width:420px;color:#66776b;font-size:12px;line-height:1.7}
+.board-welcome-icon{width:54px;height:54px;border-radius:12px;background:#dce6db;color:#42634e}
+.board-section-heading{margin:0 0 15px}
+.board-section-heading h2{font-size:17px}
+.board-live-summary{gap:12px;margin:0 0 26px}
+.board-live-summary article{min-height:96px;padding:17px 19px;border-radius:10px;box-shadow:none}
+.board-live-summary article:hover{transform:none;box-shadow:0 5px 18px rgba(32,53,43,.06)}
+.board-stat-icon{width:40px;height:40px;flex-basis:40px;border-radius:10px}
+.board-work-panel{margin:0 0 20px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.board-panel-heading{align-items:flex-end;margin:0 0 18px;padding:0 0 15px;border-bottom:1px solid #e2e7df}
+.board-panel-heading h2{font:700 25px Manrope,sans-serif;letter-spacing:-.8px;margin:5px 0}
+.board-panel-heading p{font-size:11px}
+.board-search{width:min(340px,100%);padding:11px 13px;border-radius:8px;background:#fff;border-color:#dfe5dc;font-size:11px}
+.board-data-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.board-data-row{min-width:0;min-height:78px;padding:15px 16px;border:1px solid #e3e8e1;border-radius:10px;background:#fff;box-shadow:0 2px 8px rgba(32,53,43,.025)}
+.board-person-card{padding:16px;border:1px solid #e3e8e1;border-radius:10px;background:#fff;box-shadow:0 2px 8px rgba(32,53,43,.025)}
+.board-subgrid{gap:18px}
+@media(max-width:1000px){.board-content{padding-left:28px;padding-right:28px}.board-topbar{margin-left:-28px;margin-right:-28px;padding-left:28px;padding-right:28px}}
+@media(max-width:850px){.board-shell{grid-template-columns:1fr}.board-sidebar{position:relative;top:auto;height:auto;min-height:0;padding:16px}.board-sidebar-brand{padding-bottom:14px}.board-sidebar-label{padding-top:14px}.board-content{width:100%;max-width:none;padding:0 20px 30px}.board-topbar{position:relative;margin:0 -20px;padding:16px 20px;min-height:72px}.board-data-list{grid-template-columns:1fr}}
+@media(max-width:620px){.board-live-summary{grid-template-columns:1fr}.board-welcome-card{padding:24px 22px}.board-welcome-icon{display:none}.board-panel-heading{align-items:stretch}.board-search{width:100%}}
