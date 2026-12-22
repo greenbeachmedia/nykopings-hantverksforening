@@ -10,10 +10,33 @@ function showMessage(message, isError = false) {
   feedback.textContent = message;
   feedback.classList.toggle("is-error", isError);
 }
+
+// Styrelsemedlemmar ska börja arbetsdagen i styrelsens arbetsyta.
+// Vanliga medlemmar och hyresgäster fortsätter till Mina sidor.
+async function destinationFor(session) {
+  const metadata = session?.user?.app_metadata || {};
+  if (metadata.portal_disabled === true || metadata.must_change_password === true) {
+    return "konto.html";
+  }
+  const { data: roles, error } = await client
+    .from("association_user_roles")
+    .select("role")
+    .eq("user_id", session.user.id)
+    .eq("is_active", true)
+    .in("role", ["board", "master"]);
+  if (!error && roles?.length) return "styrelse.html";
+  return "konto.html";
+}
+
+async function continueToPortal(session) {
+  window.location.replace(await destinationFor(session));
+}
+
 (async () => {
   const { data: { session } } = await client.auth.getSession();
-  if (session) window.location.replace("konto.html");
+  if (session) await continueToPortal(session);
 })();
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const identity = usernameInput.value.trim();
@@ -41,10 +64,14 @@ form.addEventListener("submit", async (event) => {
       error = saved.error;
     }
   }
-  submit.disabled = false;
-  if (error || !session) return showMessage("Det gick inte att logga in. Kontrollera användarnamn och lösenord.", true);
-  window.location.href = "konto.html";
+  if (error || !session) {
+    submit.disabled = false;
+    return showMessage("Det gick inte att logga in. Kontrollera användarnamn och lösenord.", true);
+  }
+  showMessage("Inloggad – öppnar din arbetsyta …");
+  await continueToPortal(session);
 });
+
 forgot.addEventListener("click", async () => {
   const identity = usernameInput.value.trim();
   if (!identity.includes("@")) {
