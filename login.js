@@ -25,7 +25,7 @@ async function destinationFor(session) {
     .eq("is_active", true)
     .in("role", ["board", "master"]);
   if (!error && roles?.length) return "styrelse.html";
-  return "konto.html";
+  return "index.html";
 }
 
 async function continueToPortal(session) {
