@@ -993,3 +993,78 @@
 .account-page .portal-upcoming-rent-values strong{color:#294735;font-size:14px}
 .account-page .portal-upcoming-rent>small{color:#7b8175;font-size:10px;line-height:1.5}
 @media(max-width:480px){.account-page .portal-upcoming-rent-values{grid-template-columns:1fr}}
+
+
+/* Startsidan – varsam visuell förfining */
+.home-page .brand-logo{display:block;width:48px;height:48px;object-fit:contain;flex:0 0 48px}
+.home-page .brand{gap:12px}
+.home-page .brand-name{color:var(--forest);font-size:14px;letter-spacing:-.015em}
+.home-page .site-header{box-shadow:0 4px 18px rgba(16,45,39,.035)}
+.home-page .main-nav{gap:clamp(15px,2vw,27px);font-size:11px}
+.home-page .main-nav>a:not(.nav-cta){position:relative;padding:10px 0}
+.home-page .main-nav>a:not(.nav-cta)::after{position:absolute;right:0;bottom:2px;left:0;height:1px;background:var(--gold);content:"";transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.home-page .main-nav>a:not(.nav-cta):hover::after,
+.home-page .main-nav>a:not(.nav-cta):focus-visible::after{transform:scaleX(1)}
+.home-page .main-nav .nav-login-link{color:var(--forest);font-weight:700}
+.home-page .main-nav .nav-cta{padding:11px 16px;border:1px solid var(--forest);transition:background .2s,color .2s}
+.home-page .main-nav .nav-cta:hover{background:transparent;color:var(--forest)}
+.home-page .hero{min-height:clamp(570px,67vw,700px);background-position:center 48%}
+.home-page .hero-content{max-width:1160px}
+.home-page .hero h1{max-width:780px;text-wrap:balance}
+.home-page .hero-lead{max-width:490px}
+.home-page .button-light{box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.home-page .button-light:hover{background:#fff}
+.home-page .text-link{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.42)}
+.home-page .section-pad{padding-block:clamp(76px,9vw,112px)}
+.home-page .intro-grid{gap:clamp(42px,8vw,110px)}
+.home-page .intro h2,.home-page .rental h2{color:var(--forest)}
+.home-page .values-band{position:relative}
+.home-page .values-grid{gap:clamp(24px,5vw,68px)}
+.home-page .values-grid>div{padding:4px 0 4px 17px;border-left:1px solid #d5c9ae}
+.home-page .value-number{font-variant-numeric:tabular-nums}
+.home-page .section-heading{margin-bottom:34px}
+.home-page .news-section{background:#fbfaf6}
+.home-page .association-news-card{border-color:#e6e5dc;border-radius:10px;box-shadow:0 6px 22px rgba(23,59,50,.045);transition:transform .2s ease,box-shadow .2s ease}
+.home-page .association-news-card:hover{transform:translateY(-3px);box-shadow:0 13px 30px rgba(23,59,50,.09)}
+.home-page .association-news-card h3{font-family:var(--serif);font-size:19px;font-weight:600}
+.home-page .association-news-card-content{padding:22px}
+.home-page .association-news-image{background:#eeece4}
+.home-page .events-section{background:#f2f0e8}
+.home-page .event-card{border-radius:9px;background:#fbfaf6}
+.home-page .event-card>summary{padding:22px}
+.home-page .event-card-details{padding-bottom:22px}
+.home-page .feature-section{position:relative;overflow:hidden}
+.home-page .feature-copy h2{max-width:520px}
+.home-page .feature-item{padding-block:28px}
+.home-page .feature-item h3{font-size:28px}
+.home-page .rental{border-top:1px solid #e8e3d7;border-bottom:1px solid #e8e3d7}
+.home-page .contact-section{position:relative;overflow:hidden}
+.home-page .contact-section .button-light{margin-top:4px}
+.home-page .site-footer .brand-logo{filter:brightness(0) invert(1);opacity:.88}
+.home-page .back-top{display:inline-flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.28)}
+.home-page :focus-visible{outline:2px solid #b69a62;outline-offset:4px}
+@media(max-width:800px){
+ .home-page .brand-logo{width:43px;height:43px;flex-basis:43px}
+ .home-page .main-nav{box-shadow:0 15px 25px rgba(16,45,39,.08)}
+ .home-page .main-nav>a:not(.nav-cta){padding:12px 4px;border-bottom:1px solid #eeece4}
+ .home-page .main-nav>a:not(.nav-cta)::after{display:none}
+ .home-page .main-nav .nav-login-link{margin-top:5px}
+ .home-page .hero{min-height:590px;background-position:60% center}
+ .home-page .hero-content{padding-top:76px;padding-bottom:96px}
+ .home-page .hero-note{right:20px}
+ .home-page .values-grid>div{padding-left:14px}
+ .home-page .association-news-card:hover{transform:none}
+ .home-page .event-card>summary{padding:16px}
+ .home-page .event-card-details{padding:0 16px 18px 88px}
+}
+@media(max-width:520px){
+ .home-page .topline{font-size:9px}
+ .home-page .brand-name{font-size:12px}
+ .home-page .hero h1{font-size:clamp(39px,10.5vw,54px)}
+ .home-page .hero-lead{font-size:14px}
+ .home-page .section-heading{align-items:flex-start;flex-direction:column;gap:12px}
+ .home-page .events-grid{grid-template-columns:1fr}
+ .home-page .event-card-main>strong{font-size:18px}
+ .home-page .event-card-details{padding-left:16px}
+ .home-page .footer-main{align-items:flex-start}
+}
