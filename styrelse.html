@@ -5,7 +5,7 @@
 <title>Styrelsens arbetsyta – Nyköpings Fabriks- och Hantverksförening</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261222-role-switch1"><link rel="stylesheet" href="styrelse.css?v=20261222-balanced1">
+<link rel="stylesheet" href="styles.css?v=20261222-role-switch1"><link rel="stylesheet" href="styrelse.css?v=20261222-moderncards1">
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body class="account-page board-workspace-page">
@@ -36,10 +36,10 @@
 <section class="board-welcome-card" id="board-overview-welcome"><div><span class="board-kicker">VÄLKOMMEN TILL ARBETSYTAN</span><h2 id="board-greeting">Hej!</h2><p>Här samlas styrelsens administrativa arbete. Du arbetar på föreningens webbplats med samma tydliga arbetsflöde och registerstruktur som i HYRESADMIN.</p></div><div class="board-welcome-icon"><i data-lucide="panels-top-left"></i></div></section>
 <div class="board-section-heading" id="board-overview-heading"><div><span class="board-kicker">ADMINISTRATION</span><h2>Arbetsområden</h2></div><span class="board-section-note">Behörighetsstyrt · Gemensamma register</span></div>
 <div class="board-live-summary" id="register">
- <article><span>FASTIGHETER</span><strong id="board-stat-apartments">–</strong><small>Registrerade lägenheter</small></article>
- <article><span>HYRESGÄSTER</span><strong id="board-stat-tenants">–</strong><small>Personer i registret</small></article>
- <article><span>NYCKELPOSTER</span><strong id="board-stat-keys">–</strong><small>Lägenhets- och fristående nycklar</small></article>
- <article><span>STYRELSE</span><strong id="board-stat-board">–</strong><small>Aktiva uppdrag</small></article>
+ <article><span class="board-stat-icon"><i data-lucide="building-2"></i></span><div class="board-stat-copy"><span>FASTIGHETER</span><strong id="board-stat-apartments">–</strong><small>Registrerade lägenheter</small></div></article>
+ <article><span class="board-stat-icon"><i data-lucide="users-round"></i></span><div class="board-stat-copy"><span>HYRESGÄSTER</span><strong id="board-stat-tenants">–</strong><small>Personer i registret</small></div></article>
+ <article><span class="board-stat-icon"><i data-lucide="key-round"></i></span><div class="board-stat-copy"><span>NYCKELPOSTER</span><strong id="board-stat-keys">–</strong><small>Lägenhets- och fristående nycklar</small></div></article>
+ <article><span class="board-stat-icon"><i data-lucide="users"></i></span><div class="board-stat-copy"><span>STYRELSE</span><strong id="board-stat-board">–</strong><small>Aktiva uppdrag</small></div></article>
 </div>
 <section class="board-work-panel" id="nycklar" data-board-panel="nycklar" hidden><div class="board-panel-heading"><div><span class="board-kicker">FASTIGHETSREGISTER</span><h2>Nyckelregister</h2><p>Sök i lägenhetsnycklar, låssystem, märkningar och fristående nycklar.</p></div><input id="board-key-search" class="board-search" type="search" placeholder="Sök nyckel, märkning, adress eller person…"></div><div id="board-keys-list" class="board-data-list"><div class="board-loading">Hämtar nyckelregistret…</div></div><div id="board-keys-module" hidden></div></section>
 <section class="board-work-panel" id="lagenheter" data-board-panel="lagenheter" hidden><div class="board-panel-heading"><div><span class="board-kicker">FASTIGHETSREGISTER</span><h2>Lägenheter</h2><p>Gemensamma lägenhetsuppgifter och boendeperioder.</p></div><input id="board-apartment-search" class="board-search" type="search" placeholder="Sök adress, lägenhetsnummer…"></div><div id="board-apartments-list" class="board-data-list"><div class="board-loading">Hämtar lägenhetsregistret…</div></div></section>
