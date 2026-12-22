@@ -897,3 +897,104 @@ body.board-workspace-page .board-subgrid{gap:17px}
  body.board-workspace-page .board-panel-heading{align-items:stretch}
  body.board-workspace-page .board-search{width:100%}
 }
+
+
+/* Final register layout: reuse HYRESADMIN card language without inheriting its page shell. */
+body.board-workspace-page .board-workspace-main{padding:18px 22px 38px;background:#f3f3ee}
+body.board-workspace-page .board-shell{width:min(1580px,100%);max-width:1580px;min-height:calc(100vh - 56px);grid-template-columns:252px minmax(0,1fr);border-radius:15px}
+body.board-workspace-page .board-content{max-width:none;padding:0 32px 38px}
+body.board-workspace-page .board-topbar{margin:0 -32px 28px;padding:0 32px;min-height:78px;background:#fff;border-bottom:1px solid #e6e9e3}
+body.board-workspace-page .board-work-panel{display:block;margin:0 0 22px;padding:23px 24px 25px;border:1px solid #e4e8e1;border-radius:14px;background:#fff;box-shadow:0 3px 12px rgba(32,53,43,.025)}
+body.board-workspace-page .board-panel-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 20px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+body.board-workspace-page .board-panel-heading>div{min-width:0}
+body.board-workspace-page .board-panel-heading .board-kicker{display:block;margin:0 0 6px}
+body.board-workspace-page .board-panel-heading h2{margin:0 0 5px;padding:0;border:0;background:transparent;box-shadow:none;font:700 23px/1.25 Manrope,sans-serif;letter-spacing:-.55px;color:#253c2e}
+body.board-workspace-page .board-panel-heading p{margin:0;color:#778278;font-size:12px;line-height:1.55}
+body.board-workspace-page .board-search{flex:0 1 370px;width:370px;max-width:100%;min-height:42px;padding:10px 13px;border:1px solid #dfe5dc;border-radius:9px;background:#fbfcfa;font:12px "DM Sans",sans-serif}
+body.board-workspace-page .board-data-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:stretch}
+body.board-workspace-page .board-data-row{min-width:0;padding:16px 18px;border:1px solid #e6eae4;border-radius:11px;background:#fff;box-shadow:0 2px 8px rgba(32,53,43,.025)}
+body.board-workspace-page .board-data-row>div:first-child strong{font:650 13px/1.4 "DM Sans",sans-serif;color:#2c4233}
+body.board-workspace-page .board-data-row>div:first-child small{font-size:11px;line-height:1.5}
+body.board-workspace-page .board-apartment-card,
+body.board-workspace-page .board-tenant-card{min-width:0;display:flex;flex-direction:column;gap:13px;padding:20px 21px 17px;border:1px solid #e4e8e1;border-radius:14px;background:#fff;box-shadow:0 3px 12px rgba(32,53,43,.035);transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;cursor:pointer}
+body.board-workspace-page .board-apartment-card:hover,
+body.board-workspace-page .board-tenant-card:hover{border-color:#cbd8c8;box-shadow:0 8px 22px rgba(32,53,43,.07);transform:translateY(-1px)}
+body.board-workspace-page .board-apartment-card:focus-visible,
+body.board-workspace-page .board-tenant-card:focus-visible{outline:3px solid #9ab59d;outline-offset:3px}
+body.board-workspace-page .board-apartment-card .apartment-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+body.board-workspace-page .board-apartment-card .eyebrow{margin:0 0 5px;color:#849087;font:700 9px Manrope,sans-serif;letter-spacing:.11em}
+body.board-workspace-page .board-apartment-card .apartment-number{margin:0;color:#254331;font:700 25px/1.2 Manrope,sans-serif}
+body.board-workspace-page .board-apartment-card .apartment-address{margin:5px 0 0;color:#788378;font-size:11px;line-height:1.5}
+body.board-workspace-page .board-apartment-card .apartment-type,
+body.board-workspace-page .board-tenant-card .apartment-type{flex:0 0 auto;padding:6px 10px;border-radius:20px;background:#edf3eb;color:#3e6948;font-size:10px;font-weight:700}
+body.board-workspace-page .board-apartment-card .apartment-type.status-vacant{background:#f8f0df;color:#987a43}
+body.board-workspace-page .board-apartment-card .apartment-specs{display:flex;flex-wrap:wrap;gap:7px}
+body.board-workspace-page .board-apartment-card .apartment-spec-badge{padding:5px 9px;border:1px solid #e6ebe4;border-radius:7px;background:#f8faf7;color:#526455;font-size:10px}
+body.board-workspace-page .board-apartment-card .apartment-tenant{padding:12px 13px;border-radius:9px;background:#f7f8f5}
+body.board-workspace-page .board-apartment-card .apartment-tenant small{display:block;color:#879187;font-size:9px;font-weight:700;letter-spacing:.1em}
+body.board-workspace-page .board-apartment-card .apartment-tenant strong{display:block;margin:4px 0;color:#2b4434;font-size:13px;font-weight:650;line-height:1.4}
+body.board-workspace-page .board-apartment-card .apartment-occupancy-status{display:block;color:#788378;font-size:10px}
+body.board-workspace-page .board-apartment-card .apartment-total{display:flex;justify-content:space-between;gap:12px;padding-top:11px;border-top:1px solid #edf0eb}
+body.board-workspace-page .board-apartment-card .apartment-total span{color:#778278;font-size:10px}
+body.board-workspace-page .board-apartment-card .apartment-total strong{color:#2c4935;font-size:13px;font-weight:700}
+body.board-workspace-page .board-tenant-card .board-person-card-head{display:flex;align-items:center;gap:12px;min-width:0}
+body.board-workspace-page .board-tenant-card .board-person-main{flex:1;min-width:0}
+body.board-workspace-page .board-tenant-card .board-person-main strong{display:block;color:#263e30;font-size:14px;font-weight:700}
+body.board-workspace-page .board-tenant-card .board-person-main small{display:block;margin-top:4px;color:#788378;font-size:10px;overflow-wrap:anywhere}
+body.board-workspace-page .board-tenant-card .board-person-status{padding:5px 9px;border-radius:20px;background:#edf3eb;color:#3e6948;font-size:9px;font-weight:700}
+body.board-workspace-page .board-tenant-card .board-person-status.is-history{background:#f2f0e9;color:#746b55}
+body.board-workspace-page .board-tenant-card .tenant-card-details{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+body.board-workspace-page .board-tenant-card .tenant-card-details>span{display:flex;flex-direction:column;gap:5px;min-width:0;padding:11px 12px;border:1px solid #e8ece6;border-radius:9px;background:#f8f9f6}
+body.board-workspace-page .board-tenant-card .tenant-card-details small{color:#879187;font-size:9px;font-weight:700;letter-spacing:.08em}
+body.board-workspace-page .board-tenant-card .tenant-card-details strong{color:#294536;font-size:12px;font-weight:650;line-height:1.4}
+body.board-workspace-page .tenant-card-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:11px;border-top:1px solid #edf0ec}
+body.board-workspace-page .tenant-card-actions .card-edit-button{min-height:34px;padding:7px 11px;border:1px solid #dfe6dc;border-radius:8px;background:#f8faf7;color:#34533d;font:700 10px Manrope,sans-serif;cursor:pointer}
+body.board-workspace-page .tenant-card-actions .card-edit-button:hover{background:#edf3eb;border-color:#bdcdb9}
+body.board-workspace-page .board-detail-dialog{width:min(980px,100%);padding:26px;max-height:92vh}
+body.board-workspace-page .board-detail-dialog>h2{margin:6px 0 18px;font:700 20px Manrope,sans-serif;color:#294536}
+body.board-workspace-page .board-detail-content{display:grid;gap:16px}
+body.board-workspace-page .board-detail-content .detail-hero,
+body.board-workspace-page .board-detail-content .tenant-detail-hero{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:23px 25px;border:1px solid #e2e9df;border-radius:13px;background:#edf2ec}
+body.board-workspace-page .board-detail-content .detail-hero.status-vacant{background:#f8f0df;border-color:#eadbb8}
+body.board-workspace-page .board-detail-content .detail-hero h2,
+body.board-workspace-page .board-detail-content .tenant-detail-hero h2{margin:4px 0;color:#294536;font:700 25px/1.2 Manrope,sans-serif}
+body.board-workspace-page .board-detail-content .detail-property-meta{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+body.board-workspace-page .board-detail-content .detail-property-meta .apartment-spec-badge{padding:5px 9px;border:1px solid #dfe8dc;border-radius:7px;background:#fff;color:#526455;font-size:10px}
+body.board-workspace-page .board-detail-content .detail-hero-occupancy{margin-top:8px;color:#34533d;font-size:12px}
+body.board-workspace-page .board-detail-content .tenant-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body.board-workspace-page .board-detail-content .detail-panel{min-width:0;padding:17px;border:1px solid #e6eae4;border-radius:11px;background:#fff}
+body.board-workspace-page .board-detail-content .detail-panel h3{margin:0 0 12px;color:#2b4434;font:700 13px Manrope,sans-serif}
+body.board-workspace-page .board-detail-content .detail-facts{display:grid;gap:10px}
+body.board-workspace-page .board-detail-content .detail-facts>div{display:grid;gap:3px;padding:10px;border-radius:8px;background:#f7f8f5}
+body.board-workspace-page .board-detail-content .detail-facts small,
+body.board-workspace-page .board-detail-content .detail-facts span{color:#7b867d;font-size:10px}
+body.board-workspace-page .board-detail-content .detail-facts strong{color:#2d4938;font-size:13px}
+body.board-workspace-page .board-detail-content .detail-history-row{padding:10px 0;border-bottom:1px solid #edf0eb}
+body.board-workspace-page .board-detail-content .detail-history-row strong{display:block;color:#2e4938;font-size:12px}
+body.board-workspace-page .board-detail-content .detail-history-row span,
+body.board-workspace-page .board-detail-content .detail-history-row p{margin:3px 0 0;color:#788378;font-size:10px}
+@media(max-width:900px){
+ body.board-workspace-page .board-shell{grid-template-columns:230px minmax(0,1fr)}
+ body.board-workspace-page .board-content{padding-left:22px;padding-right:22px}
+ body.board-workspace-page .board-topbar{margin-left:-22px;margin-right:-22px;padding-left:22px;padding-right:22px}
+ body.board-workspace-page .board-data-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ body.board-workspace-page .board-workspace-main{padding:10px}
+ body.board-workspace-page .board-shell{grid-template-columns:1fr}
+ body.board-workspace-page .board-sidebar{min-height:0;padding:13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ body.board-workspace-page .board-sidebar-brand{grid-column:1/-1;padding-bottom:12px}
+ body.board-workspace-page .board-content{padding:0 16px 26px}
+ body.board-workspace-page .board-topbar{margin:0 -16px 20px;padding:14px 16px;min-height:70px}
+ body.board-workspace-page .board-panel-heading{align-items:stretch;flex-direction:column}
+ body.board-workspace-page .board-search{width:100%;flex-basis:auto}
+ body.board-workspace-page .board-data-list{grid-template-columns:1fr}
+ body.board-workspace-page .board-work-panel{padding:17px}
+ body.board-workspace-page .board-detail-content .tenant-detail-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ body.board-workspace-page .board-tenant-card .tenant-card-details{grid-template-columns:1fr}
+ body.board-workspace-page .board-detail-dialog{padding:17px}
+ body.board-workspace-page .board-detail-content .detail-hero,
+ body.board-workspace-page .board-detail-content .tenant-detail-hero{flex-direction:column;padding:17px}
+}
