@@ -11,6 +11,20 @@ const empty=(msg)=>'<div class="board-empty">'+esc(msg)+'</div>';
 function row(title,sub,meta){return '<article class="board-data-row"><div><strong>'+esc(title)+'</strong><small>'+esc(sub||"")+'</small></div><span>'+esc(meta||"")+'</span></article>';}
 async function safeQuery(query,sel,label){const r=await query;if(r.error){fail(sel,label+": "+r.error.message);return null;}return r.data||[];}
 function activeTenancy(t){const today=new Date().toISOString().slice(0,10);return (!t.start_date||t.start_date<=today)&&(!t.end_date||t.end_date>=today);}
+function apartmentOccupancy(apartment){
+ const today=new Date().toISOString().slice(0,10),periods=state.tenancies.filter(t=>t.apartment_id===apartment.id);
+ const current=periods.filter(activeTenancy).sort((a,b)=>String(b.start_date||"").localeCompare(String(a.start_date||"")))[0]||null;
+ const future=periods.filter(t=>t.start_date>today).sort((a,b)=>String(a.start_date).localeCompare(String(b.start_date)))[0]||null;
+ const links=current?state.links.filter(l=>l.tenancy_id===current.id):[];
+ const occupants=links.filter(l=>(!l.move_in_date||l.move_in_date<=today)&&(!l.move_out_date||l.move_out_date>=today)).map(l=>({person:state.tenants.find(p=>p.id===l.tenant_id),link:l,tenancy:current})).filter(x=>x.person);
+ const plannedMoveOuts=links.filter(l=>l.move_out_date&&l.move_out_date>=today).map(l=>({full_name:state.tenants.find(p=>p.id===l.tenant_id)?.full_name||"Boende",date:l.move_out_date}));
+ const allOut=links.length>0&&links.every(l=>Boolean(l.move_out_date));
+ const lastOut=allOut?links.map(l=>l.move_out_date).filter(Boolean).sort().at(-1):null;
+ const lastOccupied=current?.end_date||lastOut;
+ let vacantFrom=null;if(lastOccupied){const d=new Date(lastOccupied+"T12:00:00");d.setDate(d.getDate()+1);vacantFrom=d.toISOString().slice(0,10);}
+ const notice=Boolean(current&&(current.end_date||allOut));
+ return {periods,current,future,occupants,plannedMoveOuts,vacantFrom,notice};
+}
 function renderStats(){
  $("#board-stat-apartments").textContent=state.apartments.length;
  $("#board-stat-tenants").textContent=state.tenants.length;
@@ -30,22 +44,15 @@ function renderKeys(){
 }
 function renderApartments(){
  const q=($("#board-apartment-search")?.value||"").toLocaleLowerCase("sv-SE").trim();
- const today=new Date().toISOString().slice(0,10);
  const filtered=state.apartments.filter(a=>[a.street_address,a.apartment_number,a.city,a.apartment_type].join(" ").toLocaleLowerCase("sv-SE").includes(q));
  const html=filtered.map(a=>{
-  const ts=state.tenancies.filter(t=>t.apartment_id===a.id&&activeTenancy(t));
-  const occupants=ts.flatMap(t=>state.links.filter(l=>l.tenancy_id===t.id&&(!l.move_in_date||l.move_in_date<=today)&&(!l.move_out_date||l.move_out_date>=today)).map(l=>({person:state.tenants.find(p=>p.id===l.tenant_id),link:l,tenancy:t}))).filter(x=>x.person);
-  const term=state.rentTerms.find(x=>x.apartment_id===a.id)||{};
+  const o=apartmentOccupancy(a),people=o.occupants,term=state.rentTerms.filter(x=>x.apartment_id===a.id).sort((x,y)=>String(y.valid_from||"").localeCompare(String(x.valid_from||"")))[0]||{};
   const rooms=Number(a.rooms)===1?"1 rum med kokvrå":(a.rooms?String(a.rooms).replace(".",",")+" rum och kök":"Rum ej angivet");
   const specs=[a.area_sqm?a.area_sqm+" m²":null,rooms,a.floor!=null?"Våning "+a.floor:null].filter(Boolean);
-  const status=occupants.length?"Uthyrd":"Ledig";
-  return '<article class="apartment-card board-apartment-card" role="group" tabindex="0" data-open-apartment="'+a.id+'">'+
-   '<div class="apartment-card-top"><div><span class="eyebrow">FÖRENINGENS LÄGENHETSNUMMER</span><h3 class="apartment-number">'+esc(a.apartment_number||"Ej numrerad")+'</h3><p class="apartment-address">'+esc([a.street_address,a.postal_code,a.city].filter(Boolean).join(" · "))+'</p></div><span class="apartment-type '+(occupants.length?"status-occupied":"status-vacant")+'">'+status+'</span></div>'+
-   '<div class="apartment-specs">'+specs.map(x=>'<span class="apartment-spec-badge">'+esc(x)+'</span>').join("")+'</div>'+
-   '<div class="apartment-tenant"><div><small>BOENDE</small><strong>'+esc(occupants.length?occupants.map(x=>x.person.full_name).join(", "):"Ingen aktiv hyresgäst")+'</strong><span class="apartment-occupancy-status">'+(occupants.length?"Aktiv boendeperiod":"Lägenheten är ledig")+'</span></div></div>'+
-   '<div class="apartment-total"><span>Grundhyra per månad</span><strong>'+(term.ordinary_rent!=null?esc(money(term.ordinary_rent)):"Uppgift saknas")+'</strong></div>'+
-   '<div class="tenant-card-actions"><button type="button" class="card-edit-button" data-open-apartment="'+a.id+'">Öppna lägenhetskort <span>→</span></button>'+(canManageRegister?'<button type="button" class="card-edit-button" data-edit-apartment="'+a.id+'">Redigera</button>':'')+'</div>'+
-  '</article>';
+  const status=o.notice?"UPPSAGD":people.length?"UTHYRD":o.future?"KOMMANDE INFLYTT":"LEDIG",cls=o.notice?"status-notice":people.length?"status-occupied":o.future?"status-upcoming":"status-vacant";
+  const line=o.notice?"Boendeperioden avslutas "+(o.current?.end_date||o.plannedMoveOuts.map(x=>x.date).sort().at(-1)||"")+(o.vacantFrom?" · Ledig från "+o.vacantFrom:""):people.length?"Aktiv boendeperiod":o.future?"Nästa inflytt "+o.future.start_date:"Lägenheten är ledig";
+  const outs=o.plannedMoveOuts.map(x=>'<small class="apartment-moveout-notice">'+esc(x.full_name)+' flyttar ut '+esc(x.date)+'</small>').join("");
+  return '<article class="apartment-card board-apartment-card" role="group" tabindex="0" data-open-apartment="'+a.id+'"><div class="apartment-card-top"><div><span class="eyebrow">FÖRENINGENS LÄGENHETSNUMMER</span><h3 class="apartment-number">'+esc(a.apartment_number||"Ej numrerad")+'</h3><p class="apartment-address">'+esc([a.street_address,a.postal_code,a.city].filter(Boolean).join(" · "))+'</p></div><span class="apartment-type '+cls+'">'+status+'</span></div><div class="apartment-specs">'+specs.map(x=>'<span class="apartment-spec-badge">'+esc(x)+'</span>').join("")+'</div><div class="apartment-tenant"><div><small>BOENDE</small><strong>'+esc(people.length?people.map(x=>x.person.full_name).join(", "):"Ingen aktiv hyresgäst")+'</strong><span class="apartment-occupancy-status">'+esc(line)+'</span>'+outs+'</div></div><div class="apartment-total"><span>Grundhyra per månad</span><strong>'+(term.ordinary_rent!=null?esc(money(term.ordinary_rent)):"Uppgift saknas")+'</strong></div><div class="tenant-card-actions"><button type="button" class="card-edit-button" data-open-apartment="'+a.id+'">Öppna lägenhetskort <span>→</span></button>'+(canManageRegister?'<button type="button" class="card-edit-button" data-edit-apartment="'+a.id+'">Redigera</button>':'')+'</div></article>';
  }).join("");
  setHtml("#board-apartments-list",html||empty(q?"Inga lägenheter matchar sökningen.":"Inga lägenheter kunde visas med din nuvarande behörighet."));
 }
@@ -84,7 +91,10 @@ function openRegisterDetail(kind,id){
   const current=periods.filter(activeTenancy);
   const residents=current.flatMap(p=>state.links.filter(l=>l.tenancy_id===p.id&&(!l.move_in_date||l.move_in_date<=today)&&(!l.move_out_date||l.move_out_date>=today)).map(l=>state.tenants.find(t=>t.id===l.tenant_id))).filter(Boolean);
   title="Lägenhetskort";
-  body='<div class="detail-hero '+(residents.length?"status-occupied":"status-vacant")+'"><div><span class="eyebrow">FÖRENINGENS LÄGENHETSNUMMER '+esc(item.apartment_number||"—")+'</span><h2>'+esc(item.street_address||"Adress saknas")+'</h2><p>'+esc([item.postal_code,item.city].filter(Boolean).join(" "))+'</p><div class="detail-property-meta">'+[item.area_sqm?item.area_sqm+" m²":null,item.rooms?(Number(item.rooms)===1?"1 rum med kokvrå":String(item.rooms).replace(".",",")+" rum och kök"):null,item.floor!=null?"Våning "+item.floor:null].filter(Boolean).map(x=>'<span class="apartment-spec-badge">'+esc(x)+'</span>').join("")+'</div><div class="detail-hero-occupancy"><strong>'+esc(residents.length?residents.map(x=>x.full_name).join(", "):"Ingen aktiv hyresgäst")+'</strong></div></div><span class="apartment-type detail-resident-status">'+(residents.length?"Uthyrd":"Ledig")+'</span></div>'+
+  const heroClass=occupancy.notice?"status-notice":residents.length?"status-occupied":occupancy.future?"status-upcoming":"status-vacant";
+   const statusLabel=occupancy.notice?"Uppsagd":residents.length?"Uthyrd":occupancy.future?"Kommande inflytt":"Ledig";
+   const notice=occupancy.notice?'<div class="portal-housing-status portal-housing-status-notice"><strong>Lägenheten är uppsagd</strong><span>Boendeperioden avslutas '+esc(occupancy.current?.end_date||"enligt registrerade utflyttningsdatum")+'.</span>'+(occupancy.vacantFrom?'<span>Lägenheten blir ledig från '+esc(occupancy.vacantFrom)+'.</span>':'')+'</div>':occupancy.plannedMoveOuts.length?'<div class="portal-housing-status portal-housing-status-notice"><strong>Planerad utflytt</strong>'+occupancy.plannedMoveOuts.map(x=>'<span>'+esc(x.full_name)+' flyttar ut '+esc(x.date)+'.</span>').join("")+'</div>':"";
+   body='<div class="detail-hero '+heroClass+'"><div><span class="eyebrow">FÖRENINGENS LÄGENHETSNUMMER '+esc(item.apartment_number||"—")+'</span><h2>'+esc(item.street_address||"Adress saknas")+'</h2><p>'+esc([item.postal_code,item.city].filter(Boolean).join(" "))+'</p><div class="detail-property-meta">'+[item.area_sqm?item.area_sqm+" m²":null,item.rooms?(Number(item.rooms)===1?"1 rum med kokvrå":String(item.rooms).replace(".",",")+" rum och kök"):null,item.floor!=null?"Våning "+item.floor:null].filter(Boolean).map(x=>'<span class="apartment-spec-badge">'+esc(x)+'</span>').join("")+'</div><div class="detail-hero-occupancy"><strong>'+esc(residents.length?residents.map(x=>x.full_name).join(", "):"Ingen aktiv hyresgäst")+'</strong></div></div><span class="apartment-type detail-resident-status">'+(residents.length?"Uthyrd":"Ledig")+'</span></div>'+
    '<div class="tenant-detail-grid"><section class="detail-panel"><h3>Hyresuppgifter</h3><div class="detail-facts">'+(terms.length?terms.slice(0,3).map(x=>'<div><small>Gäller från '+esc(x.valid_from||"")+'</small><strong>'+moneyLabel(x.ordinary_rent)+'</strong><span>Grundhyra'+(Number(x.discount_amount)>0?" · rabatt "+moneyLabel(x.discount_amount):"")+'</span></div>').join(""):empty("Inga hyresvillkor hittades."))+'</div></section><section class="detail-panel"><h3>Boendeperioder</h3>'+ (periods.length?periods.map(p=>'<div class="detail-history-row"><strong>'+esc(p.start_date||"Startdatum saknas")+'</strong><span>'+esc(p.end_date?"Avslutad "+p.end_date:"Pågående")+'</span><p>'+esc(state.links.filter(l=>l.tenancy_id===p.id).map(l=>(state.tenants.find(t=>t.id===l.tenant_id)||{}).full_name).filter(Boolean).join(", "))+'</p></div>').join(""):empty("Inga boendeperioder registrerade."))+'</section></div>';
  }else{
   const links=state.links.filter(l=>l.tenant_id===id).map(l=>({...l,tenancy:state.tenancies.find(t=>t.id===l.tenancy_id)})).filter(x=>x.tenancy).sort((a,b)=>String(b.move_in_date||b.tenancy.start_date||"").localeCompare(String(a.move_in_date||a.tenancy.start_date||"")));
