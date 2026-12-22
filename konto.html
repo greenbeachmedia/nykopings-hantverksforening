@@ -9,14 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261222-role-switch1">
+  <link rel="stylesheet" href="styles.css?v=20261222-minasidor-association1">
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body class="account-page">
   <div class="topline"><div class="container topline-inner"><span>NYKÖPING · SÖDERMANLAND</span><span>Medlemsportal</span></div></div>
   <header class="site-header"><div class="container header-inner">
     <a class="brand" href="index.html"><img class="brand-logo" src="assets/fabriklogo_black.png" alt="" aria-hidden="true"><span class="brand-name">Nyköpings Fabriks-<br>&amp; Hantverksförening</span></a>
-    <nav class="main-nav account-nav"><button id="portal-header-bell" class="portal-header-bell" type="button" aria-label="Gå till notiser"><i data-lucide="bell"></i> <span id="portal-header-count" hidden></span></button><a href="index.html">Tillbaka till webbplatsen</a></nav>
+    <nav class="main-nav account-nav" aria-label="Huvudmeny"><a href="index.html#om">Om föreningen</a><a href="index.html#aktuellt">Aktuellt</a><a href="index.html#evenemang">Evenemang</a><a href="konto.html" aria-current="page" class="account-nav-active">Mina sidor</a><button id="portal-header-bell" class="portal-header-bell" type="button" aria-label="Gå till notiser"><i data-lucide="bell"></i> <span id="portal-header-count" hidden></span></button></nav>
   </div></header>
   <main class="account-main">
     <section class="account-card account-dashboard">
@@ -111,7 +111,7 @@
   <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><span>En förening i Nyköping</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
   <script src="auth-client.js?v=20261216-auth1"></script>
-  <script src="konto.js?v=20261220-unique-key-numbers4"></script>
+  <script src="konto.js?v=20261222-minasidor-association1"></script>
   <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
 <script id="lucide-dom-ready">document.addEventListener("DOMContentLoaded",function(){window.lucide?.createIcons?.();});</script>
 </body>
