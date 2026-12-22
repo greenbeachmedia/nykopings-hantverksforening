@@ -39,7 +39,7 @@ function renderApartments(){
   const rooms=Number(a.rooms)===1?"1 rum med kokvrå":(a.rooms?String(a.rooms).replace(".",",")+" rum och kök":"Rum ej angivet");
   const specs=[a.area_sqm?a.area_sqm+" m²":null,rooms,a.floor!=null?"Våning "+a.floor:null].filter(Boolean);
   const status=occupants.length?"Uthyrd":"Ledig";
-  return '<article class="apartment-card board-apartment-card" role="button" tabindex="0" data-open-apartment="'+a.id+'">'+
+  return '<article class="apartment-card board-apartment-card" role="group" tabindex="0" data-open-apartment="'+a.id+'">'+
    '<div class="apartment-card-top"><div><span class="eyebrow">FÖRENINGENS LÄGENHETSNUMMER</span><h3 class="apartment-number">'+esc(a.apartment_number||"Ej numrerad")+'</h3><p class="apartment-address">'+esc([a.street_address,a.postal_code,a.city].filter(Boolean).join(" · "))+'</p></div><span class="apartment-type '+(occupants.length?"status-occupied":"status-vacant")+'">'+status+'</span></div>'+
    '<div class="apartment-specs">'+specs.map(x=>'<span class="apartment-spec-badge">'+esc(x)+'</span>').join("")+'</div>'+
    '<div class="apartment-tenant"><div><small>BOENDE</small><strong>'+esc(occupants.length?occupants.map(x=>x.person.full_name).join(", "):"Ingen aktiv hyresgäst")+'</strong><span class="apartment-occupancy-status">'+(occupants.length?"Aktiv boendeperiod":"Lägenheten är ledig")+'</span></div></div>'+
@@ -63,7 +63,7 @@ function renderTenants(){
   const member=state.memberships.some(m=>m.tenant_id===t.id&&m.start_date<=today&&(!m.end_date||m.end_date>=today));
   const initials=(t.full_name||"?").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
   const period=personLinks.map(l=>[l.move_in_date,l.move_out_date].filter(Boolean).join(" – ")).filter(Boolean).join(", ");
-  return '<article class="tenant-person-card board-tenant-card" role="button" tabindex="0" data-open-tenant="'+t.id+'">'+
+  return '<article class="tenant-person-card board-tenant-card" role="group" tabindex="0" data-open-tenant="'+t.id+'">'+
    '<div class="board-person-card-head"><div class="board-person-avatar">'+esc(initials)+'</div><div class="board-person-main"><strong>'+esc(t.full_name)+'</strong><small>'+esc([t.email,t.phone].filter(Boolean).join(" · ")||"Kontaktuppgifter saknas")+'</small></div><span class="board-person-status '+(current?"is-current":"is-history")+'">'+(current?"Aktiv hyresgäst":"Tidigare hyresgäst")+'</span></div>'+
    '<div class="tenant-card-details"><span><small>BOENDE</small><strong>'+esc(addresses.join(", ")||"Adress saknas")+'</strong></span><span><small>MEDLEMSKAP</small><strong>'+ (member?"Aktiv medlem":"Ej aktiv medlem")+'</strong></span></div>'+
    '<div class="tenant-card-actions"><button type="button" class="card-edit-button member-open-person-button" data-open-tenant="'+t.id+'">Öppna hyresgästkort <span>→</span></button>'+(canManageRegister?'<button type="button" class="card-edit-button" data-edit-tenant="'+t.id+'">Redigera</button>':'')+'</div>'+
@@ -225,6 +225,14 @@ document.addEventListener("click",async e=>{
  if(tab)tab.location=signed.data.signedUrl;else window.location.assign(signed.data.signedUrl);
 });
 
+document.addEventListener("keydown",e=>{
+ if(e.key!=="Enter"&&e.key!==" ")return;
+ const card=e.target.closest(".board-apartment-card,.board-tenant-card");
+ if(!card||e.target!==card)return;
+ e.preventDefault();
+ if(card.matches(".board-apartment-card"))openRegisterDetail("apartment",card.dataset.openApartment);
+ else openRegisterDetail("tenant",card.dataset.openTenant);
+});
 document.addEventListener("DOMContentLoaded",()=>{
  if(!db)return;
  document.querySelectorAll("[data-board-page]").forEach(link=>link.addEventListener("click",e=>{e.preventDefault();showBoardPage(link.dataset.boardPage);}));
