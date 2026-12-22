@@ -41,18 +41,38 @@ function renderApartments(){
 }
 function renderTenants(){
  const q=($("#board-tenant-search")?.value||"").toLocaleLowerCase("sv-SE").trim();
- const filtered=state.tenants.filter(t=>[t.full_name,t.email,t.phone].join(" ").toLocaleLowerCase("sv-SE").includes(q));
+ const linked=state.tenants.filter(t=>state.links.some(l=>l.tenant_id===t.id&&state.tenancies.some(x=>x.id===l.tenancy_id)));
+ const filtered=linked.filter(t=>[t.full_name,t.email,t.phone].join(" ").toLocaleLowerCase("sv-SE").includes(q));
+ const today=new Date().toISOString().slice(0,10);
  const html=filtered.map(t=>{
- const active=state.links.filter(l=>l.tenant_id===t.id&&(!l.move_in_date||l.move_in_date<=new Date().toISOString().slice(0,10))&&(!l.move_out_date||l.move_out_date>=new Date().toISOString().slice(0,10))).map(l=>state.tenancies.find(x=>x.id===l.tenancy_id)).filter(Boolean).filter(activeTenancy);
- const addresses=active.map(x=>{const a=state.apartments.find(y=>y.id===x.apartment_id)||{};return [a.street_address,a.apartment_number?"Lgh "+a.apartment_number:""].filter(Boolean).join(" ");}).filter(Boolean);
- return '<article class="board-data-row"><div><strong>'+esc(t.full_name)+'</strong><small>'+esc([t.email,t.phone].filter(Boolean).join(" · "))+'</small></div><span>'+esc(addresses.join(", ")||"Ingen aktiv boendeperiod")+'</span>'+(canManageRegister?'<button type="button" class="board-edit-button" data-edit-tenant="'+t.id+'">Redigera</button>':'')+'</article>';
+  const personLinks=state.links.filter(l=>l.tenant_id===t.id&&state.tenancies.some(x=>x.id===l.tenancy_id));
+  const active=personLinks.filter(l=>(!l.move_in_date||l.move_in_date<=today)&&(!l.move_out_date||l.move_out_date>=today)).map(l=>state.tenancies.find(x=>x.id===l.tenancy_id)).filter(Boolean).filter(activeTenancy);
+  const relevant=active.length?active:personLinks.map(l=>state.tenancies.find(x=>x.id===l.tenancy_id)).filter(Boolean).sort((a,b)=>String(b.end_date||b.start_date||"").localeCompare(String(a.end_date||a.start_date||""))).slice(0,1);
+  const addresses=relevant.map(x=>{const a=state.apartments.find(y=>y.id===x.apartment_id)||{};return [a.street_address,a.apartment_number?"Lgh "+a.apartment_number:""].filter(Boolean).join(" ");}).filter(Boolean);
+  const current=active.length>0;
+  const initials=(t.full_name||"?").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
+  return '<article class="board-data-row board-person-card"><div class="board-person-card-head"><div class="board-person-avatar">'+esc(initials)+'</div><div class="board-person-main"><strong>'+esc(t.full_name)+'</strong><small>'+esc([t.email,t.phone].filter(Boolean).join(" · ")||"Kontaktuppgifter saknas")+'</small></div><span class="board-person-status '+(current?"is-current":"is-history")+'">'+(current?"Aktiv hyresgäst":"Tidigare hyresgäst")+'</span></div><div class="board-person-address"><i data-lucide="house"></i><span>'+esc(addresses.join(", ")||"Boendeadress saknas")+'</span></div>'+(canManageRegister?'<div class="board-person-actions"><button type="button" class="board-edit-button" data-edit-tenant="'+t.id+'">Visa / redigera uppgifter</button></div>':'')+'</article>';
  }).join("");
- setHtml("#board-tenants-list",html||empty(q?"Inga hyresgäster matchar sökningen.":"Inga hyresgäster kunde visas med din nuvarande behörighet."));
+ setHtml("#board-tenants-list",html||empty(q?"Inga hyresgäster matchar sökningen.":"Inga personer med en faktisk boendeperiod hittades."));
+ window.lucide?.createIcons?.();
 }
 function renderArvodes(){
  const labels={board_fee:"Årsarvode",board_meeting:"Styrelsemöte",property_work_hour:"Arbete i fastigheten",expense_reimbursement:"Kostnadsersättning",property_work_fixed:"Fastighetsarbete",representation:"Representation",other:"Övrigt"};
  const html=state.arvodes.map(x=>'<article class="board-data-row"><div><strong>'+esc(x.title)+'</strong><small>'+esc([new Date(x.entry_date+"T12:00:00").toLocaleDateString("sv-SE"),labels[x.category_key]||x.category_key,x.description].filter(Boolean).join(" · "))+'</small></div><span>'+esc(money(x.gross_amount))+' brutto · '+esc(x.status==="draft"?"Utkast":x.status==="approved"?"Attesterat":x.status==="paid"?"Utbetalt":"Makulerat")+'</span>'+(x.status==="draft"?'<button type="button" class="board-edit-button" data-edit-arvode="'+x.id+'">Redigera utkast</button>':'')+'</article>').join("");
  setHtml("#board-arvodes-list",html||empty("Du har inga registrerade arvodesposter ännu."));
+}
+function showBoardPage(page){
+ const allowed=["oversikt","nycklar","lagenheter","hyresgaster","arvoden","styrelseinfo","anslag","bostadskö"];
+ if(!allowed.includes(page))page="oversikt";
+ if(["lagenheter","hyresgaster"].includes(page)&&!canManageRegister)page="oversikt";
+ const overview=page==="oversikt";
+ ["#board-overview-welcome","#board-overview-heading","#register"].forEach(sel=>{const el=$(sel);if(el)el.hidden=!overview;});
+ document.querySelectorAll("[data-board-panel]").forEach(el=>{el.hidden=el.dataset.boardPanel!==page;});
+ document.querySelectorAll("[data-board-page]").forEach(el=>{const active=el.dataset.boardPage===page;el.classList.toggle("active",active);if(active)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");});
+ const titles={oversikt:"Styrelsens arbetsyta",nycklar:"Nyckelregister",lagenheter:"Lägenhetsregister",hyresgaster:"Hyresgästregister",arvoden:"Mina arvodeskort",styrelseinfo:"Styrelseinformation",anslag:"Anslag och information","bostadskö":"Bostadskö"};
+ const heading=document.querySelector(".board-topbar h1");if(heading)heading.textContent=titles[page]||titles.oversikt;
+ if(page!=="oversikt")history.replaceState(null,"","#"+page);else history.replaceState(null,"",location.pathname);
+ window.lucide?.createIcons?.();
 }
 function money(v){return new Intl.NumberFormat("sv-SE",{style:"currency",currency:"SEK",maximumFractionDigits:2}).format(Number(v||0));}
 function resetArvodeForm(){
@@ -105,6 +125,7 @@ async function load(){
  ];
  const result=await Promise.all(tasks);
  [state.apartments,state.tenants,state.tenancies,state.links,state.keys,state.keyItems,state.lockSystems,state.looseKeys,state.board,state.notices,state.documents,state.library,state.entrance,state.arvodes]=result.map(x=>x||[]);
+ state.tenants=state.tenants.filter(t=>state.links.some(l=>l.tenant_id===t.id&&state.tenancies.some(x=>x.id===l.tenancy_id)));
  renderStats();if(!canManageRegister)$("#board-stat-tenants").textContent="–";renderKeys();renderApartments();renderTenants();renderBoard();renderArvodes();
 }
 function resetEntranceForm(){
@@ -157,6 +178,8 @@ document.addEventListener("click",async e=>{
 
 document.addEventListener("DOMContentLoaded",()=>{
  if(!db)return;
+ document.querySelectorAll("[data-board-page]").forEach(link=>link.addEventListener("click",e=>{e.preventDefault();showBoardPage(link.dataset.boardPage);}));
+ showBoardPage(location.hash.replace("#","")||"oversikt");
  resetArvodeForm();
  $("#board-arvode-cancel")?.addEventListener("click",resetArvodeForm);
  resetEntranceForm();
