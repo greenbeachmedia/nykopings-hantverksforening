@@ -160,6 +160,16 @@ async function loadAccount() {
   const {data,error}=await client.functions.invoke("admin-users",{body:{action:"portal_data"}});
   if(error||data?.error){status.textContent=data?.error||"Dina föreningsuppgifter kunde inte hämtas just nu.";return;}
   portalData=data;
+  const boardRoleResult=await client.from("association_user_roles").select("role").eq("user_id",accountUser.id).eq("is_active",true).in("role",["board","master"]);
+  if(!boardRoleResult.error&&boardRoleResult.data?.length){
+    const actions=document.querySelector(".account-actions");
+    if(actions&&!document.querySelector("#open-board-workspace")){
+      const link=document.createElement("a");
+      link.id="open-board-workspace";link.className="button button-dark";link.href="styrelse.html";
+      link.innerHTML='<i data-lucide="layout-dashboard"></i> Öppna styrelsens arbetsyta';
+      actions.prepend(link);refreshPortalLucide();
+    }
+  }
   const usernameNode=document.querySelector("#account-login-username");
   if(usernameNode)usernameNode.textContent=accountUser.app_metadata?.login_username||"Inget användarnamn tilldelat";
   if(!data.profile){status.textContent="Ditt konto är inte kopplat till ett personkort. Kontakta föreningen.";return;}
