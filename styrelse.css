@@ -1239,3 +1239,31 @@ body.board-workspace-page .board-apartment-address-filters .address-filter.activ
  body.board-workspace-page .board-topbar h1{font-size:16px}
  body.board-workspace-page .board-apartment-address-filters{grid-template-columns:1fr}
 }
+
+
+/* Lägenhetskort: samma grundlayout och ekonomirader som HYRESADMIN */
+body.board-workspace-page .board-apartment-card{padding:18px 19px 15px;background:#fff;border:1px solid #e1e4dc;border-radius:11px;min-width:0;cursor:pointer;transition:border-color .18s,box-shadow .18s}
+body.board-workspace-page .board-apartment-card:hover{border-color:#cbd7cc;box-shadow:0 9px 24px #20352b0a}
+body.board-workspace-page .board-apartment-card:focus-visible{outline:2px solid #789786;outline-offset:2px}
+body.board-workspace-page .board-apartment-card .apartment-card-top{align-items:center;gap:12px}
+body.board-workspace-page .board-apartment-card .apartment-number{margin:0;color:#263b30;font:700 22px Manrope,sans-serif;letter-spacing:-.7px}
+body.board-workspace-page .board-apartment-card .apartment-type{padding:5px 9px;border-radius:20px;font-size:9px;font-weight:700;white-space:nowrap}
+body.board-workspace-page .board-apartment-card .apartment-address{margin:4px 0 15px;min-height:14px;color:#8a968e;font-size:10px;line-height:1.45}
+body.board-workspace-page .board-apartment-card .apartment-specs{display:flex;flex-wrap:wrap;gap:6px;margin:-8px 0 12px;color:#718075;font-size:10px;font-weight:600;letter-spacing:.1px}
+body.board-workspace-page .board-apartment-card .apartment-spec-badge{padding:0;border:0;border-radius:0;background:transparent;color:#718075;font-size:10px;font-weight:600}
+body.board-workspace-page .board-apartment-card .apartment-tenant{display:flex;align-items:center;gap:0;padding:11px 0;border-top:1px solid #eef0ec;border-bottom:1px solid #eef0ec;border-radius:0;background:transparent;min-width:0}
+body.board-workspace-page .board-apartment-card .apartment-tenant-content{min-width:0;width:100%}
+body.board-workspace-page .board-apartment-card .apartment-tenant-label{display:block;color:#9aa39c;font-size:9px;font-weight:700;letter-spacing:.08em;margin-bottom:3px}
+body.board-workspace-page .board-apartment-card .apartment-tenant strong{display:block;margin:0;color:#3e5145;font-size:11px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+body.board-workspace-page .board-apartment-card .apartment-occupancy-status{display:grid;gap:3px;margin-top:3px;color:#879188;font-size:10px;line-height:1.4}
+body.board-workspace-page .board-apartment-card .apartment-finance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 0 12px}
+body.board-workspace-page .board-apartment-card .apartment-finance>div{min-width:0}
+body.board-workspace-page .board-apartment-card .apartment-finance span,
+body.board-workspace-page .board-apartment-card .apartment-finance strong{display:block;overflow-wrap:anywhere}
+body.board-workspace-page .board-apartment-card .apartment-finance span{font-size:9px;color:#8b978e;margin-bottom:5px}
+body.board-workspace-page .board-apartment-card .apartment-finance strong{font-size:11px;font-weight:600;color:#3e5145}
+body.board-workspace-page .board-apartment-card .apartment-finance .discount-value{color:#a16c57}
+body.board-workspace-page .board-apartment-card .apartment-total{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #edf0eb;padding-top:12px}
+body.board-workspace-page .board-apartment-card .apartment-total span{font-size:10px;color:#77857a}
+body.board-workspace-page .board-apartment-card .apartment-total strong{font:700 16px Manrope,sans-serif;color:#294536}
+@media(max-width:520px){body.board-workspace-page .board-apartment-card .apartment-finance{grid-template-columns:repeat(2,minmax(0,1fr))}}
