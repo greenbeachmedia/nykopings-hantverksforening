@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=v=>new Intl.NumberFormat("sv-SE").format(Number(v||0));
 let canManageRegister=false;
-let state={apartments:[],tenants:[],tenancies:[],links:[],keys:[],keyItems:[],lockSystems:[],looseKeys:[],board:[],notices:[],documents:[],library:[],entrance:[],entries:[]};
+let state={apartments:[],tenants:[],tenancies:[],links:[],keys:[],keyItems:[],lockSystems:[],looseKeys:[],board:[],notices:[],documents:[],library:[],entrance:[],arvodes:[]};
 const setHtml=(sel,html)=>{const el=$(sel);if(el)el.innerHTML=html;};
 const fail=(sel,msg)=>setHtml(sel,'<div class="board-error">'+esc(msg)+'</div>');
 const empty=(msg)=>'<div class="board-empty">'+esc(msg)+'</div>';
@@ -50,6 +50,24 @@ function renderTenants(){
  }).join("");
  setHtml("#board-tenants-list",html||empty(q?"Inga hyresgäster matchar sökningen.":"Inga hyresgäster kunde visas med din nuvarande behörighet."));
 }
+function renderArvodes(){
+ const labels={board_fee:"Årsarvode",board_meeting:"Styrelsemöte",property_work_hour:"Arbete i fastigheten",expense_reimbursement:"Kostnadsersättning",property_work_fixed:"Fastighetsarbete",representation:"Representation",other:"Övrigt"};
+ const html=state.arvodes.map(x=>'<article class="board-data-row"><div><strong>'+esc(x.title)+'</strong><small>'+esc([new Date(x.entry_date+"T12:00:00").toLocaleDateString("sv-SE"),labels[x.category_key]||x.category_key,x.description].filter(Boolean).join(" · "))+'</small></div><span>'+esc(money(x.gross_amount))+' kr brutto · '+esc(x.status==="draft"?"Utkast":x.status==="approved"?"Attesterat":x.status==="paid"?"Utbetalt":"Makulerat")+'</span>'+(x.status==="draft"?'<button type="button" class="board-edit-button" data-edit-arvode="'+x.id+'">Redigera utkast</button>':'')+'</article>').join("");
+ setHtml("#board-arvodes-list",html||empty("Du har inga registrerade arvodesposter ännu."));
+}
+function money(v){return new Intl.NumberFormat("sv-SE",{style:"currency",currency:"SEK",maximumFractionDigits:2}).format(Number(v||0));}
+function resetArvodeForm(){
+ const f=$("#board-arvode-form");if(!f)return;f.reset();f.elements.namedItem("id").value="";f.elements.namedItem("entry_date").value=new Date().toISOString().slice(0,10);f.elements.namedItem("quantity").value="1";f.elements.namedItem("unit_label").value="st";f.elements.namedItem("unit_amount").value="0";f.elements.namedItem("tax_rate").value="30";$("#board-arvode-save").textContent="Spara som utkast";$("#board-arvode-cancel").hidden=true;calcArvode();
+}
+function calcArvode(){
+ const f=$("#board-arvode-form");if(!f)return;const d=new FormData(f),gross=Number(d.get("quantity")||0)*Number(d.get("unit_amount")||0),tax=Math.round(gross*Number(d.get("tax_rate")||0))/100,net=gross-tax;
+ $("#board-arvode-calculation").textContent="Brutto "+money(gross)+" · Skatt "+money(tax)+" · Att utbetala "+money(net);
+}
+function editArvode(id){
+ const x=state.arvodes.find(v=>v.id===id);if(!x||x.status!=="draft")return;const f=$("#board-arvode-form");
+ ["id","entry_date","category_key","title","description","quantity","unit_label","unit_amount","tax_rate"].forEach(k=>{if(f.elements.namedItem(k))f.elements.namedItem(k).value=x[k]??"";});
+ $("#board-arvode-save").textContent="Spara ändringar";$("#board-arvode-cancel").hidden=false;calcArvode();f.scrollIntoView({behavior:"smooth",block:"center"});
+}
 function renderBoard(){
  setHtml("#board-assignments-list",state.board.length?state.board.map(x=>row(x.position_title,(state.tenants.find(t=>t.id===x.tenant_id)||{}).full_name||"Styrelseuppdrag",[x.start_date,x.end_date?"t.o.m. "+x.end_date:"Pågående"].filter(Boolean).join(" · "))).join(""):empty("Inga aktiva styrelseuppdrag kunde visas."));
  setHtml("#board-notices-list",state.notices.length?state.notices.map(x=>row(x.title,x.body,new Date(x.created_at).toLocaleDateString("sv-SE"))).join(""):empty("Inga styrelsemeddelanden ännu."));
@@ -57,9 +75,10 @@ function renderBoard(){
  setHtml("#board-notice-library",(state.library.length?state.library.map(x=>row(x.title||x.notice_heading,x.organization_name||"Gemensam anslagsmall",new Date(x.updated_at||x.created_at).toLocaleDateString("sv-SE"))).join(""):"")+ (state.entrance.length?state.entrance.map(x=>row(x.display_name||x.street_address,[x.street_address,x.display_apartment_number||x.apartment_number,x.floor_label].filter(Boolean).join(" · "),x.is_active?"Aktiv":"Inaktiv")).join(""):"") || empty("Inga anslagsmallar eller entrétavleposter kunde visas."));
 }
 async function load(){
- const user=(await db.auth.getUser()).data.user;
+ const user=(await db.auth.getUser()).data.user;currentUserId=user?.id||null;
  if(user){
   const link=await db.from("association_account_links").select("tenant_id,tenant:tenants(full_name)").eq("user_id",user.id).maybeSingle();
+  currentTenantId=link.data?.tenant_id||null;
   const person=link.data?.tenant?.full_name?.trim().toLocaleLowerCase("sv-SE");
   canManageRegister=["johanna granholm","carina johansson","thomas andreason","stefan nemeth"].includes(person);
  }
@@ -76,11 +95,12 @@ async function load(){
  safeQuery(db.from("board_notices").select("id,title,body,created_at").order("created_at",{ascending:false}),"#board-notices-list","Styrelsemeddelanden"),
  safeQuery(db.from("board_documents").select("id,title,category,description,file_name,storage_path,created_at").order("created_at",{ascending:false}),"#board-documents-list","Styrelsedokument"),
  safeQuery(db.from("general_notice_library").select("id,title,organization_name,notice_heading,created_at,updated_at").order("updated_at",{ascending:false}),"#board-notice-library","Anslagsbibliotek"),
- safeQuery(db.from("entrance_board_entries").select("id,street_address,apartment_number,display_name,description,floor_label,display_apartment_number,is_active").order("street_address").order("sort_order"),"#board-notice-library","Entrétavlor")
+ safeQuery(db.from("entrance_board_entries").select("id,street_address,apartment_number,display_name,description,floor_label,display_apartment_number,is_active").order("street_address").order("sort_order"),"#board-notice-library","Entrétavlor"),
+ safeQuery(db.from("arvode_entries").select("id,entry_date,category_key,title,description,quantity,unit_label,unit_amount,gross_amount,tax_rate,tax_amount,net_amount,status,created_at").order("entry_date",{ascending:false}),"#board-arvodes-list","Dina arvodeskort")
  ];
  const result=await Promise.all(tasks);
- [state.apartments,state.tenants,state.tenancies,state.links,state.keys,state.keyItems,state.lockSystems,state.looseKeys,state.board,state.notices,state.documents,state.library,state.entrance]=result.map(x=>x||[]);
- renderStats();renderKeys();renderApartments();renderTenants();renderBoard();
+ [state.apartments,state.tenants,state.tenancies,state.links,state.keys,state.keyItems,state.lockSystems,state.looseKeys,state.board,state.notices,state.documents,state.library,state.entrance,state.arvodes]=result.map(x=>x||[]);
+ renderStats();renderKeys();renderApartments();renderTenants();renderBoard();renderArvodes();
 }
 function openEdit(kind,id){
  const item=kind==="apartment"?state.apartments.find(x=>x.id===id):state.tenants.find(x=>x.id===id);
@@ -105,9 +125,10 @@ function openEdit(kind,id){
  });
 }
 document.addEventListener("click",e=>{
- const apartment=e.target.closest("[data-edit-apartment]"),tenant=e.target.closest("[data-edit-tenant]");
+ const apartment=e.target.closest("[data-edit-apartment]"),tenant=e.target.closest("[data-edit-tenant]"),arvode=e.target.closest("[data-edit-arvode]");
  if(apartment)openEdit("apartment",apartment.dataset.editApartment);
  if(tenant)openEdit("tenant",tenant.dataset.editTenant);
+ if(arvode)editArvode(arvode.dataset.editArvode);
 });
 document.addEventListener("click",async e=>{
  const button=e.target.closest("[data-open-board-doc]");if(!button)return;
@@ -121,6 +142,19 @@ document.addEventListener("click",async e=>{
 
 document.addEventListener("DOMContentLoaded",()=>{
  if(!db)return;
+ resetArvodeForm();
+ $("#board-arvode-cancel")?.addEventListener("click",resetArvodeForm);
+ $("#board-arvode-form")?.addEventListener("input",calcArvode);
+ $("#board-arvode-form")?.addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.currentTarget,d=new FormData(f),feedback=$("#board-arvode-feedback"),button=$("#board-arvode-save");
+  if(!currentUserId||!currentTenantId){feedback.textContent="Kontot saknar koppling till ett personregister.";return;}
+  const date=String(d.get("entry_date")),quantity=Number(d.get("quantity")),unitAmount=Number(d.get("unit_amount")),rate=Number(d.get("tax_rate")),gross=quantity*unitAmount,tax=Math.round(gross*rate)/100;
+  const payload={tenant_id:currentTenantId,recipient_id:null,created_by:currentUserId,entry_date:date,year:Number(date.slice(0,4)),category_key:d.get("category_key"),title:String(d.get("title")).trim(),description:String(d.get("description")||"").trim()||null,quantity,unit_label:String(d.get("unit_label")||"st"),unit_amount:unitAmount,gross_amount:Math.round(gross*100)/100,tax_rate:rate,tax_amount:Math.round(tax*100)/100,net_amount:Math.round((gross-tax)*100)/100,status:"draft",source_type:"manual"};
+  button.disabled=true;feedback.textContent="Sparar…";
+  const id=String(d.get("id")||"");const result=id?await db.from("arvode_entries").update({...payload,created_by:undefined,tenant_id:undefined,recipient_id:undefined,status:undefined,source_type:undefined,year:undefined}).eq("id",id).eq("status","draft"):await db.from("arvode_entries").insert(payload);
+  if(result.error){feedback.textContent="Kunde inte spara: "+result.error.message;button.disabled=false;return;}
+  feedback.textContent="Utkastet är sparat.";button.disabled=false;resetArvodeForm();await load();
+ });
  $("#board-notice-form")?.addEventListener("submit",async e=>{
   e.preventDefault();const form=e.currentTarget,button=form.querySelector("button"),feedback=$("#board-notice-feedback"),user=(await db.auth.getUser()).data.user;
   button.disabled=true;feedback.textContent="Publicerar…";
