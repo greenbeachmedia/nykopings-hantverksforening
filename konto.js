@@ -90,6 +90,19 @@ function renderPortalData(data) {
     const parkingFee=assignedParking.reduce((sum,p)=>sum+Number(p.monthly_fee||0),0);
     const rent=Number(item.ordinary_rent||0),discount=Number(item.discount_amount||0),total=Math.max(0,rent-discount+parkingFee);
     const statusDate=value=>value?new Date(value+"T12:00:00").toLocaleDateString("sv-SE",{day:"numeric",month:"long",year:"numeric"}):"";
+    const tenureText=value=>{
+      if(!value)return "";
+      const start=new Date(value+"T12:00:00"),now=new Date();
+      let years=now.getFullYear()-start.getFullYear();
+      let months=now.getMonth()-start.getMonth();
+      if(now.getDate()<start.getDate())months--;
+      if(months<0){years--;months+=12;}
+      if(years<0)return "";
+      const parts=[];
+      if(years)parts.push(years+" år");
+      if(months||!years)parts.push(months+" "+(months===1?"månad":"månader"));
+      return "Bott här i "+parts.join(" och ");
+    };
     const upcoming=item.upcoming_rent;
     const upcomingDate=upcoming?.valid_from?new Date(upcoming.valid_from+"T00:00:00"):null;
     const today=new Date();today.setHours(0,0,0,0);
@@ -108,7 +121,7 @@ function renderPortalData(data) {
         : item.vacant_from
           ? '<div class="portal-housing-status portal-housing-status-notice"><strong>Utflytt är planerad</strong><span>Lägenheten blir ledig från '+statusDate(item.vacant_from)+'.</span></div>'
           : '';
-    return '<article class="portal-housing-card"><div class="portal-housing-address"><strong>'+escapeHtml(item.street_address||"Adress saknas")+'</strong><span>'+escapeHtml([item.postal_code,item.city].filter(Boolean).join(" "))+'</span></div><div class="portal-housing-internal-number"><span>Föreningens lägenhetsnummer</span><strong>'+(item.apartment_number?escapeHtml(item.apartment_number):"Ej angivet")+'</strong></div>'+housingStatus+rentNotice+'<div class="portal-housing-meta">'+(item.area_sqm?'<span class="portal-housing-badge">'+escapeHtml(String(item.area_sqm).replace(".",","))+' m²</span>':"")+'<span class="portal-housing-badge">'+escapeHtml(rooms)+'</span><span class="portal-housing-movein">Inflyttad '+(item.move_in_date?new Date(item.move_in_date+"T12:00:00").toLocaleDateString("sv-SE"):"—")+'</span></div>'+(residents?'<div class="portal-housing-detail"><span>Bor tillsammans med</span><strong>'+residents+'</strong></div>':"")+'<div class="portal-housing-rent"><div><span>Grundhyra</span><strong>'+money(rent)+'</strong></div>'+(discount?'<div><span>Hyresrabatt</span><strong>− '+money(discount)+'</strong></div>':"")+(parkingFee?'<div><span>Parkering</span><strong>+ '+money(parkingFee)+'</strong></div>':"")+'<div class="portal-housing-total"><span>Totalt per månad</span><strong>'+money(total)+'</strong></div></div>'+parkingSection+(storage?'<div class="portal-housing-detail"><span>Förråd</span><strong>'+storage+'</strong></div>':"")+'</article>';
+    return '<article class="portal-housing-card"><div class="portal-housing-address"><strong>'+escapeHtml(item.street_address||"Adress saknas")+'</strong><span>'+escapeHtml([item.postal_code,item.city].filter(Boolean).join(" "))+'</span></div><div class="portal-housing-internal-number"><span>Föreningens lägenhetsnummer</span><strong>'+(item.apartment_number?escapeHtml(item.apartment_number):"Ej angivet")+'</strong></div>'+housingStatus+rentNotice+'<div class="portal-housing-meta">'+(item.area_sqm?'<span class="portal-housing-badge">'+escapeHtml(String(item.area_sqm).replace(".",","))+' m²</span>':"")+'<span class="portal-housing-badge">'+escapeHtml(rooms)+'</span><span class="portal-housing-movein">Inflyttad '+(item.move_in_date?new Date(item.move_in_date+"T12:00:00").toLocaleDateString("sv-SE"):"—")+'</span>'+(item.move_in_date?'<span class="portal-housing-tenure">'+escapeHtml(tenureText(item.move_in_date))+'</span>':"")</div>'+(residents?'<div class="portal-housing-detail"><span>Bor tillsammans med</span><strong>'+residents+'</strong></div>':"")+'<div class="portal-housing-rent"><div><span>Grundhyra</span><strong>'+money(rent)+'</strong></div>'+(discount?'<div><span>Hyresrabatt</span><strong>− '+money(discount)+'</strong></div>':"")+(parkingFee?'<div><span>Parkering</span><strong>+ '+money(parkingFee)+'</strong></div>':"")+'<div class="portal-housing-total"><span>Totalt per månad</span><strong>'+money(total)+'</strong></div></div>'+parkingSection+(storage?'<div class="portal-housing-detail"><span>Förråd</span><strong>'+storage+'</strong></div>':"")+'</article>';
   }).join(""):'<p class="portal-empty">Inget aktivt boende finns registrerat på ditt personkort.</p>';
   refreshPortalLucide();
   const localPanel=document.querySelector("#portal-local-rentals-panel");
