@@ -98,24 +98,7 @@ function renderPortalData(data) {
         : item.vacant_from
           ? '<div class="portal-housing-status portal-housing-status-notice"><strong>Utflytt är planerad</strong><span>Lägenheten blir ledig från '+statusDate(item.vacant_from)+'.</span></div>'
           : '';
-    const accessItems=Array.isArray(item.key_items)?item.key_items:[];
-    const physicalKeys=accessItems.filter(x=>x.item_type==="key");
-    const uniqueKeys=physicalKeys.flatMap(x=>{
-      const marking=String(x.marking||"").trim();
-      const match=marking.match(/^(.*?)\s+(\d+(?:\s*,\s*\d+)*)$/);
-      if(!match)return [{id:x.id,model:marking||"Märkning saknas",number:null,system_name:x.system_name,issued_at:x.issued_at}];
-      const model=match[1].trim();
-      return match[2].split(",").map(value=>({id:x.id,model,number:value.trim(),system_name:x.system_name,issued_at:x.issued_at}));
-    });
-    const personalCodes=accessItems.filter(x=>x.item_type==="tag");
-    const accessRows=[
-      ...uniqueKeys.map((x,index)=>'<div class="portal-access-row portal-unique-key-row" data-key-record-id="'+escapeHtml(x.id)+'" data-unique-key-number="'+escapeHtml(x.number||"")+'"><div class="portal-unique-key-info"><strong>Nyckel '+(index+1)+' av '+uniqueKeys.length+'</strong><span>Modellmärkning: '+escapeHtml(x.model)+(x.number?' · Unikt nyckelnummer: '+escapeHtml(x.number):'')+'</span>'+(x.system_name?'<small>Låssystem: '+escapeHtml(x.system_name)+'</small>':'')+'</div><span class="portal-access-date">'+(x.issued_at?'Utlämnad '+new Date(x.issued_at+"T12:00:00").toLocaleDateString("sv-SE"):'')+'</span></div>'),
-      ...personalCodes.map(x=>'<div class="portal-access-row portal-access-code-row"><span><strong>Portkod</strong>'+(x.system_name?' <small>'+escapeHtml(x.system_name)+'</small>':'')+'<span class="portal-access-code-value" data-access-code-value="'+escapeHtml(x.id)+'" hidden></span></span><button type="button" class="portal-access-reveal" data-reveal-access-code="'+escapeHtml(x.id)+'">Visa kod</button></div>')
-    ].join("");
-    const accessCount=[uniqueKeys.length?uniqueKeys.length+' unika nycklar':null,personalCodes.length?personalCodes.length+' portkoder':null].filter(Boolean).join(' · ');
-    const accessHeading=accessCount||'Inga uppgifter registrerade';
-
-    return '<article class="portal-housing-card"><div class="portal-housing-address"><strong>'+escapeHtml(item.street_address||"Adress saknas")+'</strong><span>'+escapeHtml([item.postal_code,item.city].filter(Boolean).join(" "))+'</span></div>'+housingStatus+'<div class="portal-housing-meta">'+(item.area_sqm?'<span class="portal-housing-badge">'+escapeHtml(String(item.area_sqm).replace(".",","))+' m²</span>':"")+'<span class="portal-housing-badge">'+escapeHtml(rooms)+'</span><span class="portal-housing-movein">Inflyttad '+(item.move_in_date?new Date(item.move_in_date+"T12:00:00").toLocaleDateString("sv-SE"):"—")+'</span></div>'+(residents?'<div class="portal-housing-detail"><span>Bor tillsammans med</span><strong>'+residents+'</strong></div>':"")+'<div class="portal-housing-rent"><div><span>Grundhyra</span><strong>'+money(rent)+'</strong></div>'+(discount?'<div><span>Hyresrabatt</span><strong>− '+money(discount)+'</strong></div>':"")+(parkingFee?'<div><span>Parkering</span><strong>+ '+money(parkingFee)+'</strong></div>':"")+'<div class="portal-housing-total"><span>Totalt per månad</span><strong>'+money(total)+'</strong></div></div>'+parkingSection+(storage?'<div class="portal-housing-detail"><span>Förråd</span><strong>'+storage+'</strong></div>':"")+'<details class="portal-housing-access portal-keys-toggle"><summary><span><strong>Nycklar & tillträde</strong><small>'+escapeHtml(accessHeading)+'</small></span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="portal-keys-content">'+(accessRows||'<p class="portal-access-empty">Inga nycklar eller tillträdesuppgifter är registrerade på boendet.</p>')+'</div></details></article>';
+    return '<article class="portal-housing-card"><div class="portal-housing-address"><strong>'+escapeHtml(item.street_address||"Adress saknas")+'</strong><span>'+escapeHtml([item.postal_code,item.city].filter(Boolean).join(" "))+'</span></div>'+housingStatus+'<div class="portal-housing-meta">'+(item.area_sqm?'<span class="portal-housing-badge">'+escapeHtml(String(item.area_sqm).replace(".",","))+' m²</span>':"")+'<span class="portal-housing-badge">'+escapeHtml(rooms)+'</span><span class="portal-housing-movein">Inflyttad '+(item.move_in_date?new Date(item.move_in_date+"T12:00:00").toLocaleDateString("sv-SE"):"—")+'</span></div>'+(residents?'<div class="portal-housing-detail"><span>Bor tillsammans med</span><strong>'+residents+'</strong></div>':"")+'<div class="portal-housing-rent"><div><span>Grundhyra</span><strong>'+money(rent)+'</strong></div>'+(discount?'<div><span>Hyresrabatt</span><strong>− '+money(discount)+'</strong></div>':"")+(parkingFee?'<div><span>Parkering</span><strong>+ '+money(parkingFee)+'</strong></div>':"")+'<div class="portal-housing-total"><span>Totalt per månad</span><strong>'+money(total)+'</strong></div></div>'+parkingSection+(storage?'<div class="portal-housing-detail"><span>Förråd</span><strong>'+storage+'</strong></div>':"")+'</article>';
   }).join(""):'<p class="portal-empty">Inget aktivt boende finns registrerat på ditt personkort.</p>';
   const localPanel=document.querySelector("#portal-local-rentals-panel");
   const localHost=document.querySelector("#portal-local-rentals");
@@ -134,16 +117,6 @@ function renderPortalData(data) {
   if(roleList){roleList.innerHTML=activeRoleDefinitions.map(([,label])=>'<span class="account-role">'+label+'</span>').join("");roleList.hidden=!activeRoleDefinitions.length;}
   const roleGuide=document.querySelector(".account-role-guide");
   if(roleGuide){roleGuide.hidden=!activeRoleDefinitions.length;roleGuide.innerHTML=activeRoleDefinitions.length?'<p class="account-guide-title">Märkningarna på ditt personkort</p>'+activeRoleDefinitions.map(([,label,description])=>'<div class="account-role-guide-row"><span class="account-role">'+label+'</span><span>'+description+'</span></div>').join(""):"";}
-  housingHost.querySelectorAll("[data-reveal-access-code]").forEach(button=>button.addEventListener("click",async()=>{
-    const codeNode=housingHost.querySelector('[data-access-code-value="'+button.dataset.revealAccessCode+'"]');
-    if(!codeNode)return;
-    if(button.dataset.revealed==="true"){codeNode.textContent="";codeNode.hidden=true;button.dataset.revealed="false";button.textContent="Visa kod";return;}
-    button.disabled=true;button.textContent="Hämtar…";
-    const {data,error}=await client.functions.invoke("admin-users",{body:{action:"portal_access_code",access_code_id:button.dataset.revealAccessCode}});
-    button.disabled=false;
-    if(error||!data?.code){button.textContent="Försök igen";return;}
-    codeNode.textContent=data.code;codeNode.hidden=false;button.dataset.revealed="true";button.textContent="Dölj kod";
-  }));
   refreshPortalLucide();
 }
 async function loadAccount() {
