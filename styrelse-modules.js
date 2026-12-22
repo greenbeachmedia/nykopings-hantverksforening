@@ -46,7 +46,7 @@ function renderKeys(){
 function renderApartments(){
  const q=($("#board-apartment-search")?.value||"").toLocaleLowerCase("sv-SE").trim();
  const today=new Date().toISOString().slice(0,10);
- const baseAddress=a=>{const raw=String(a.street_address||"").trim().replace(/\\s+/g," ");const match=raw.match(/^(.+?\\s+\\d+\\s*[A-Za-z]?)(?=\\s|,|$)/u);return (match?match[1]:raw)||"Adress saknas";};
+ const baseAddress=a=>{const raw=String(a.street_address||"").trim().replace(/\s+/g," ");const match=raw.match(/^(.+?\s+\d+\s*[A-Za-z]?)(?=\s|,|$)/u);return (match?match[1]:raw)||"Adress saknas";};
  const addressKey=a=>baseAddress(a).toLocaleLowerCase("sv-SE");
  const occupancyFor=a=>{const o=apartmentOccupancy(a);if(!a.is_active)return "inactive";if(o.notice)return "notice";if(o.occupants.length)return "occupied";if(o.future)return "upcoming";return "vacant";};
  const labels={all:"Alla",occupied:"Uthyrda",notice:"Uppsagda",vacant:"Lediga",upcoming:"Kommande inflytt",inactive:"Inaktiva"};
@@ -94,6 +94,7 @@ function renderApartments(){
   return '<article class="apartment-card board-apartment-card" role="group" tabindex="0" data-open-apartment="'+esc(a.id)+'"><div class="apartment-card-top"><div><span class="eyebrow">FÖRENINGENS LÄGENHETSNUMMER</span><h3 class="apartment-number">#'+esc(a.apartment_number||"Ej numrerad")+'</h3><p class="apartment-address">'+esc([a.street_address,a.postal_code,a.city].filter(Boolean).join(" · "))+'</p></div><span class="apartment-type '+cls+'">'+status+'</span></div><div class="apartment-specs">'+specs.map(x=>'<span class="apartment-spec-badge">'+esc(x)+'</span>').join("")+'</div><div class="apartment-tenant"><div><small>BOENDE</small><strong>'+esc(people.length?people.map(x=>x.person.full_name).join(", "):"Ingen aktiv hyresgäst")+'</strong><span class="apartment-occupancy-status">'+esc(line)+'</span>'+outs+'</div></div><div class="apartment-total"><span>Grundhyra per månad</span><strong>'+(term.ordinary_rent!=null?esc(money(term.ordinary_rent)):"Uppgift saknas")+'</strong></div><div class="tenant-card-actions"><button type="button" class="card-edit-button" data-open-apartment="'+esc(a.id)+'">Öppna lägenhetskort <span>→</span></button>'+(canManageRegister?'<button type="button" class="card-edit-button" data-edit-apartment="'+esc(a.id)+'">Redigera</button>':'')+'</div></article>';
  }).join("");
  setHtml("#board-apartments-list",html||empty(q?"Inga lägenheter matchar sökningen.":"Inga lägenheter matchar filtreringen."));
+ window.lucide?.createIcons?.();
 }
 
 function renderTenants(){
