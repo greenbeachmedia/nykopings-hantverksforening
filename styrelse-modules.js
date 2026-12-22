@@ -265,7 +265,7 @@ async function load(){
  safeQuery(db.from("tenancy_tenants").select("tenancy_id,tenant_id,is_primary_contact,move_in_date,move_out_date"),"#board-apartments-list","Boendekopplingar"),
   safeQuery(db.from("memberships").select("tenant_id,start_date,end_date"),"#board-tenants-list","Medlemskap"),
   safeQuery(db.from("rent_terms").select("apartment_id,valid_from,valid_to,ordinary_rent,discount_amount").lte("valid_from",new Date().toISOString().slice(0,10)).or("valid_to.is.null,valid_to.gte."+new Date().toISOString().slice(0,10)).order("valid_from",{ascending:false}),"#board-apartments-list","Hyresvillkor"),
- safeQuery(db.from("parking_assignments").select("id,tenant_id,apartment_id,parking_space_id,monthly_fee,valid_from,valid_to").not("tenant_id","is",null),"#board-apartments-list","Parkeringskopplingar"),
+ safeQuery(db.from("parking_assignments").select("id,tenant_id,apartment_id,parking_space_id,monthly_fee,valid_from,valid_to"),"#board-apartments-list","Parkeringskopplingar"),
  safeQuery(db.from("parking_spaces").select("id,parking_number,space_type"),"#board-apartments-list","Parkeringsplatser"),
  canManageKeys?safeQuery(db.from("apartment_keys").select("id,apartment_id,key_number").order("key_number"),"#board-keys-list","Lägenhetsnycklar"):Promise.resolve([]),
  canManageKeys?safeQuery(db.from("apartment_key_items").select("id,lock_system_id,item_type,marking,tenant_id,issued_at").order("marking"),"#board-keys-list","Nyckelmärkningar"):Promise.resolve([]),
