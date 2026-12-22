@@ -5,7 +5,7 @@
 <title>Styrelsens arbetsyta – Nyköpings Fabriks- och Hantverksförening</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261222-role-switch1"><link rel="stylesheet" href="styrelse.css?v=20261223-apartment-card-fix1">
+<link rel="stylesheet" href="styles.css?v=20261222-role-switch1"><link rel="stylesheet" href="styrelse.css?v=20261223-mobile-icons2">
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body class="account-page board-workspace-page">
@@ -18,6 +18,8 @@
 <div class="board-shell">
 <aside class="board-sidebar">
 <div class="board-sidebar-brand"><span class="board-mark">NF</span><span><strong>FÖRENINGSADMIN</strong><small>Styrelsens arbetsyta</small></span></div>
+<button type="button" class="board-mobile-menu-toggle" id="board-mobile-menu-toggle" aria-expanded="false" aria-controls="board-sidebar-links"><i data-lucide="menu"></i><span>Meny</span></button>
+<div class="board-sidebar-links" id="board-sidebar-links">
 <div class="board-sidebar-label">ARBETSYTA</div>
 <a class="board-side-link active" href="#oversikt" data-board-page="oversikt"><i data-lucide="layout-dashboard"></i> Översikt</a>
 <a class="board-side-link" href="#nycklar" data-board-page="nycklar"><i data-lucide="key-round"></i> Nyckelregister</a>
@@ -29,7 +31,7 @@
 <a class="board-side-link" href="#anslag" data-board-page="anslag"><i data-lucide="image"></i> Anslag</a>
 <a class="board-side-link" href="styrelserummet.html"><i data-lucide="calendar-days"></i> Styrelserummet</a>
 <a class="board-side-link" href="#utveckling" data-board-page="utveckling"><i data-lucide="lightbulb"></i> Utvecklingsplan</a>
-<div class="board-sidebar-foot"><span class="board-live-dot"></span> Gemensam föreningsdata</div>
+<div class="board-sidebar-foot"><span class="board-live-dot"></span> Gemensam föreningsdata</div></div>
 </aside>
 <section class="board-content">
 <div class="board-topbar"><div><span class="board-breadcrumb">FÖRENINGEN / ADMINISTRATION</span><h1>Styrelsens arbetsyta</h1><div id="board-role-view-switcher" class="role-view-switcher board-role-view-switcher" hidden aria-label="Växla visningsläge"><span>VISA WEBBPLATSEN SOM</span><a class="role-view-option" href="konto.html"><i data-lucide="house"></i> Hyresgäst / medlem</a><a class="role-view-option is-active" href="styrelse.html" aria-current="page"><i data-lucide="users"></i> Styrelse</a></div></div><div class="board-user"><span class="board-avatar" id="board-avatar">–</span><span><strong id="board-user-name">Hämtar konto…</strong><small id="board-user-role">Kontrollerar behörighet</small></span></div></div>
@@ -85,5 +87,5 @@
 </section>
 </div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script src="auth-client.js?v=20261216-auth1"></script><script src="styrelse.js?v=20261222-role-switch1"></script><script src="styrelse-modules.js?v=20261223-ideas-apartment1"></script><script type="module" src="styrelse-key-register.js?v=20261222-keymodule2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script src="auth-client.js?v=20261216-auth1"></script><script src="styrelse.js?v=20261223-mobile-nav2"></script><script src="styrelse-modules.js?v=20261223-address-mobile-icons2"></script><script type="module" src="styrelse-key-register.js?v=20261222-keymodule2"></script>
 </body></html>
