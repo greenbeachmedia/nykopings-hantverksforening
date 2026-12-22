@@ -134,11 +134,12 @@ document.addEventListener("click",e=>{
 document.addEventListener("click",async e=>{
  const button=e.target.closest("[data-open-board-doc]");if(!button)return;
  const doc=state.documents.find(x=>x.id===button.dataset.openBoardDoc);if(!doc?.storage_path)return;
+ const tab=window.open("about:blank","_blank");
  button.disabled=true;button.textContent="Öppnar…";
  const signed=await db.storage.from("board-documents").createSignedUrl(doc.storage_path,90);
  button.disabled=false;button.textContent="Öppna fil";
- if(signed.error){alert("Kunde inte öppna dokumentet: "+signed.error.message);return;}
- window.open(signed.data.signedUrl,"_blank","noopener");
+ if(signed.error){tab?.close();alert("Kunde inte öppna dokumentet: "+signed.error.message);return;}
+ if(tab)tab.location=signed.data.signedUrl;else window.location.assign(signed.data.signedUrl);
 });
 
 document.addEventListener("DOMContentLoaded",()=>{
@@ -152,7 +153,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const date=String(d.get("entry_date")),quantity=Number(d.get("quantity")),unitAmount=Number(d.get("unit_amount")),rate=Number(d.get("tax_rate")),gross=quantity*unitAmount,tax=Math.round(gross*rate)/100;
   const payload={tenant_id:currentTenantId,recipient_id:null,created_by:currentUserId,entry_date:date,year:Number(date.slice(0,4)),category_key:d.get("category_key"),title:String(d.get("title")).trim(),description:String(d.get("description")||"").trim()||null,quantity,unit_label:String(d.get("unit_label")||"st"),unit_amount:unitAmount,gross_amount:Math.round(gross*100)/100,tax_rate:rate,tax_amount:Math.round(tax*100)/100,net_amount:Math.round((gross-tax)*100)/100,status:"draft",source_type:"manual"};
   button.disabled=true;feedback.textContent="Sparar…";
-  const id=String(d.get("id")||"");const updatePayload={entry_date:payload.entry_date,category_key:payload.category_key,title:payload.title,description:payload.description,quantity:payload.quantity,unit_label:payload.unit_label,unit_amount:payload.unit_amount,gross_amount:payload.gross_amount,tax_rate:payload.tax_rate,tax_amount:payload.tax_amount,net_amount:payload.net_amount,updated_at:new Date().toISOString()};const result=id?await db.from("arvode_entries").update(updatePayload).eq("id",id).eq("status","draft"):await db.from("arvode_entries").insert(payload);
+  const id=String(d.get("id")||"");const updatePayload={entry_date:payload.entry_date,year:payload.year,category_key:payload.category_key,title:payload.title,description:payload.description,quantity:payload.quantity,unit_label:payload.unit_label,unit_amount:payload.unit_amount,gross_amount:payload.gross_amount,tax_rate:payload.tax_rate,tax_amount:payload.tax_amount,net_amount:payload.net_amount,updated_at:new Date().toISOString()};const result=id?await db.from("arvode_entries").update(updatePayload).eq("id",id).eq("status","draft"):await db.from("arvode_entries").insert(payload);
   if(result.error){feedback.textContent="Kunde inte spara: "+result.error.message;button.disabled=false;return;}
   feedback.textContent="Utkastet är sparat.";button.disabled=false;resetArvodeForm();await load();
  });
