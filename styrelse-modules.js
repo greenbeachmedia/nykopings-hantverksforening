@@ -228,6 +228,9 @@ function renderBoard(){
  setHtml("#board-entrance-list",state.entrance.length?state.entrance.map(x=>'<article class="board-data-row"><div><strong>'+esc(x.display_name||x.street_address)+'</strong><small>'+esc([x.street_address,x.display_apartment_number||x.apartment_number,x.floor_label].filter(Boolean).join(" · "))+'</small></div><span>'+esc(x.is_active?"Aktiv":"Inaktiv")+'</span>'+(canManageRegister?'<button type="button" class="board-edit-button" data-edit-entrance="'+x.id+'">Redigera</button>':'')+'</article>').join(""):empty("Inga entrétavleposter kunde visas."));
  setHtml("#board-notice-library",state.library.length?state.library.map(x=>row(x.title||x.notice_heading,x.organization_name||"Gemensam anslagsmall",new Date(x.updated_at||x.created_at).toLocaleDateString("sv-SE"))).join(""):empty("Inga gemensamma anslagsmallar hittades."));
  renderDevelopmentIdeas();
+ document.querySelectorAll(".board-person-select").forEach(select=>{const keep=select.value;select.innerHTML='<option value="">Välj person…</option>'+state.tenants.slice().sort((a,b)=>String(a.full_name||"").localeCompare(String(b.full_name||""),"sv-SE")).map(t=>'<option value="'+t.id+'">'+esc(t.full_name)+'</option>').join("");if(keep)select.value=keep;});
+ document.querySelectorAll(".board-apartment-select").forEach(select=>{const keep=select.value;select.innerHTML='<option value="">Välj lägenhet…</option>'+state.apartments.slice().sort((a,b)=>String(a.street_address||"").localeCompare(String(b.street_address||""),"sv-SE")).map(a=>'<option value="'+a.id+'">Lgh '+esc(a.apartment_number)+' · '+esc(a.street_address)+'</option>').join("");if(keep)select.value=keep;});
+ ["#board-person-form","#board-membership-form","#board-tenancy-form"].forEach(sel=>{const form=$(sel);if(form)form.hidden=!canManageRegister;});
  const entranceForm=$("#board-entrance-form");if(entranceForm){entranceForm.hidden=!canManageRegister;const select=entranceForm.elements.namedItem("apartment_id");select.innerHTML='<option value="">Välj lägenhet…</option>'+state.apartments.map(a=>'<option value="'+a.id+'">Lgh '+esc(a.apartment_number)+' · '+esc(a.street_address)+'</option>').join("");}
 }
 async function load(){
@@ -340,6 +343,42 @@ document.addEventListener("DOMContentLoaded",()=>{
   const result=id?await db.from("entrance_board_entries").update(payload).eq("id",id):await db.from("entrance_board_entries").insert({...payload,created_by:currentUserId});
   if(result.error){feedback.textContent="Kunde inte spara: "+result.error.message;button.disabled=false;return;}
   feedback.textContent="Entrétavlan är uppdaterad.";button.disabled=false;resetEntranceForm();await load();
+ });
+ $("#board-person-form")?.addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.currentTarget,d=new FormData(f),button=$("#board-person-save"),feedback=$("#board-person-feedback");
+  if(!canManageRegister){feedback.textContent="Du saknar behörighet att skapa personkort.";return;}
+  const full_name=String(d.get("full_name")||"").trim();if(full_name.length<2){feedback.textContent="Ange personens fullständiga namn.";return;}
+  button.disabled=true;feedback.textContent="Skapar personkort…";
+  const result=await db.from("tenants").insert({full_name,email:String(d.get("email")||"").trim()||null,phone:String(d.get("phone")||"").trim()||null,birth_date:d.get("birth_date")||null,notes:String(d.get("notes")||"").trim()||null}).select("id").single();
+  button.disabled=false;if(result.error){feedback.textContent="Personkortet kunde inte skapas: "+result.error.message;return;}
+  f.reset();feedback.textContent="Personkortet är skapat. Du kan nu koppla medlemskap eller boendeperiod.";await load();
+ });
+ $("#board-membership-form")?.addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.currentTarget,d=new FormData(f),button=$("#board-membership-save"),feedback=$("#board-membership-feedback");
+  if(!canManageRegister){feedback.textContent="Du saknar behörighet att registrera medlemskap.";return;}
+  const tenant_id=String(d.get("tenant_id")||""),start_date=String(d.get("start_date")||"");
+  if(!tenant_id||!start_date){feedback.textContent="Välj person och startdatum.";return;}
+  button.disabled=true;feedback.textContent="Registrerar medlemskap…";
+  const result=await db.from("memberships").insert({tenant_id,start_date,end_date:d.get("end_date")||null,membership_number:String(d.get("membership_number")||"").trim()||null,notes:String(d.get("notes")||"").trim()||null,created_by:currentUserId});
+  button.disabled=false;if(result.error){feedback.textContent="Medlemskapet kunde inte registreras: "+result.error.message;return;}
+  f.reset();feedback.textContent="Medlemskapet är registrerat.";await load();
+ });
+ $("#board-tenancy-form")?.addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.currentTarget,d=new FormData(f),button=$("#board-tenancy-save"),feedback=$("#board-tenancy-feedback");
+  if(!canManageRegister){feedback.textContent="Du saknar behörighet att registrera boendeperioder.";return;}
+  const apartment_id=String(d.get("apartment_id")||""),tenant_id=String(d.get("tenant_id")||""),start_date=String(d.get("start_date")||"");
+  if(!apartment_id||!tenant_id||!start_date){feedback.textContent="Välj lägenhet, person och inflyttningsdatum.";return;}
+  button.disabled=true;feedback.textContent="Skapar boendeperiod…";
+  const tenancy=await db.from("tenancies").insert({apartment_id,start_date,end_date:d.get("end_date")||null,notes:String(d.get("notes")||"").trim()||null}).select("id").single();
+  if(tenancy.error){button.disabled=false;feedback.textContent="Boendeperioden kunde inte skapas: "+tenancy.error.message;return;}
+  const linked=await db.from("tenancy_tenants").insert({tenancy_id:tenancy.data.id,tenant_id,is_primary_contact:true,move_in_date:start_date,move_out_date:d.get("end_date")||null});
+  if(linked.error){await db.from("tenancies").delete().eq("id",tenancy.data.id);button.disabled=false;feedback.textContent="Personkopplingen misslyckades; boendeperioden återställdes. "+linked.error.message;return;}
+  const second=String(d.get("tenant_id_2")||"");
+  if(second&&second!==tenant_id){
+   const extra=await db.from("tenancy_tenants").insert({tenancy_id:tenancy.data.id,tenant_id:second,is_primary_contact:false,move_in_date:start_date,move_out_date:d.get("end_date")||null});
+   if(extra.error){button.disabled=false;feedback.textContent="Boendeperioden skapades men den andra boende kunde inte kopplas: "+extra.error.message;await load();return;}
+  }
+  button.disabled=false;f.reset();feedback.textContent="Boendeperioden och personkopplingen är sparade.";await load();
  });
  $("#board-arvode-form")?.addEventListener("input",calcArvode);
  $("#board-arvode-form")?.addEventListener("submit",async e=>{
