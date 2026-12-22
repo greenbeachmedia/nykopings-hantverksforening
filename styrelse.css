@@ -1059,3 +1059,15 @@ body.board-workspace-page .board-idea-notes strong{color:#536b57;font-size:10px}
 body.board-workspace-page .board-idea-notes p{margin:4px 0 0;color:#667368;font-size:10px;white-space:pre-wrap}
 @media(max-width:900px){body.board-workspace-page .board-development-list{grid-template-columns:1fr}}
 @media(max-width:760px){body.board-workspace-page .board-apartment-toolbar{flex-direction:column;align-items:stretch}body.board-workspace-page .board-sort-control{justify-content:space-between}body.board-workspace-page .board-sort-control select{flex:1;max-width:none}body.board-workspace-page .board-development-fields{grid-template-columns:1fr}body.board-workspace-page .board-development-fields .board-development-wide{grid-column:auto}}
+
+/* Lägenhetskorten följer HYRESADMINs tvåspaltiga registerlayout */
+body.board-workspace-page #board-apartments-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+body.board-workspace-page #board-apartments-list .board-apartment-card{display:flex;flex-direction:column;gap:13px;min-width:0;padding:18px 19px 15px;border:1px solid #e3e9e1;border-radius:11px;background:#fff;transition:border-color .18s,box-shadow .18s}
+body.board-workspace-page #board-apartments-list .board-apartment-card:hover{border-color:#cbd7cc;box-shadow:0 9px 24px #20352b0a}
+body.board-workspace-page #board-apartments-list .board-apartment-card .apartment-type.status-notice{background:#f8ece5;color:#98634b}
+body.board-workspace-page #board-apartments-list .board-apartment-card .apartment-type.status-upcoming{background:#edf1f8;color:#5d6d91}
+body.board-workspace-page #board-apartments-list .board-apartment-card .apartment-type.status-inactive{background:#f0f0ee;color:#777d76}
+body.board-workspace-page #board-apartments-list .board-apartment-card .apartment-moveout-notice{display:block;margin-top:5px;color:#98634b;font-size:10px}
+body.board-workspace-page #board-apartments-list .board-apartment-card .tenant-card-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:11px;border-top:1px solid #edf0ec}
+@media(max-width:900px){body.board-workspace-page #board-apartments-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){body.board-workspace-page #board-apartments-list{grid-template-columns:1fr}}
