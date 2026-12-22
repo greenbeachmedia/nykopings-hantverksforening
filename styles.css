@@ -1079,3 +1079,35 @@
  content:"";display:inline-block;width:5px;height:5px;flex:0 0 5px;
  border-radius:50%;background:#b49a67;
 }
+
+
+/* Mobilmeny – Mina sidor */
+.account-page .header-inner{position:relative}
+.account-page .account-menu-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #dfe5dc;border-radius:12px;background:#fff;cursor:pointer;flex:0 0 44px}
+.account-page .account-menu-toggle span{width:19px;height:2px;background:var(--forest);margin:3px 0;transition:transform .18s ease,opacity .18s ease}
+.account-page .account-menu-toggle[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
+.account-page .account-menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.account-page .account-nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px)}
+.account-page .account-nav .account-nav-active{color:var(--forest-deep);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:7px}
+.account-page .account-nav .portal-header-bell{flex:0 0 40px}
+@media(max-width:800px){
+  .account-page .header-inner{height:74px;gap:12px}
+  .account-page .brand{min-width:0;gap:9px}
+  .account-page .brand-logo{width:38px;height:38px;object-fit:contain}
+  .account-page .brand-name{font-size:12px}
+  .account-page .account-menu-toggle{display:flex;flex-direction:column;margin-left:auto}
+  .account-page .account-nav,
+  .account-page .account-nav.main-nav{display:none;position:absolute;top:calc(100% + 1px);left:-20px;right:-20px;width:auto;padding:10px 20px 18px;background:#fff;border-bottom:1px solid #dfe4dc;box-shadow:0 16px 28px rgba(23,59,50,.12);flex-direction:column;align-items:stretch;gap:2px;z-index:30}
+  .account-page .account-nav.open{display:flex}
+  .account-page .account-nav a{display:flex;align-items:center;min-height:48px;padding:12px 14px;border-radius:9px;font-size:14px}
+  .account-page .account-nav a.account-nav-active{background:#edf2eb;text-decoration:none}
+  .account-page .account-nav .portal-header-bell{width:100%;min-height:48px;justify-content:flex-start;padding:10px 14px;border-radius:9px}
+  .account-page .account-nav .portal-header-bell::after{content:"Notiser";font:600 14px var(--sans);color:var(--forest)}
+}
+@media(max-width:380px){
+  .account-page .brand-name{font-size:11px}
+  .account-page .topline{font-size:9px}
+  .account-page .container{width:calc(100% - 28px)}
+  .account-page .account-nav,
+  .account-page .account-nav.main-nav{left:-14px;right:-14px;padding-inline:14px}
+}
