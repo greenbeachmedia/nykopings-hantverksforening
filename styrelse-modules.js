@@ -3,8 +3,7 @@
 const db=window.nhfSupabase;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money=v=>new Intl.NumberFormat("sv-SE").format(Number(v||0));
-let canManageRegister=false;
+let canManageRegister=false,currentTenantId=null,currentUserId=null;
 let state={apartments:[],tenants:[],tenancies:[],links:[],keys:[],keyItems:[],lockSystems:[],looseKeys:[],board:[],notices:[],documents:[],library:[],entrance:[],arvodes:[]};
 const setHtml=(sel,html)=>{const el=$(sel);if(el)el.innerHTML=html;};
 const fail=(sel,msg)=>setHtml(sel,'<div class="board-error">'+esc(msg)+'</div>');
@@ -52,7 +51,7 @@ function renderTenants(){
 }
 function renderArvodes(){
  const labels={board_fee:"Årsarvode",board_meeting:"Styrelsemöte",property_work_hour:"Arbete i fastigheten",expense_reimbursement:"Kostnadsersättning",property_work_fixed:"Fastighetsarbete",representation:"Representation",other:"Övrigt"};
- const html=state.arvodes.map(x=>'<article class="board-data-row"><div><strong>'+esc(x.title)+'</strong><small>'+esc([new Date(x.entry_date+"T12:00:00").toLocaleDateString("sv-SE"),labels[x.category_key]||x.category_key,x.description].filter(Boolean).join(" · "))+'</small></div><span>'+esc(money(x.gross_amount))+' kr brutto · '+esc(x.status==="draft"?"Utkast":x.status==="approved"?"Attesterat":x.status==="paid"?"Utbetalt":"Makulerat")+'</span>'+(x.status==="draft"?'<button type="button" class="board-edit-button" data-edit-arvode="'+x.id+'">Redigera utkast</button>':'')+'</article>').join("");
+ const html=state.arvodes.map(x=>'<article class="board-data-row"><div><strong>'+esc(x.title)+'</strong><small>'+esc([new Date(x.entry_date+"T12:00:00").toLocaleDateString("sv-SE"),labels[x.category_key]||x.category_key,x.description].filter(Boolean).join(" · "))+'</small></div><span>'+esc(money(x.gross_amount))+' brutto · '+esc(x.status==="draft"?"Utkast":x.status==="approved"?"Attesterat":x.status==="paid"?"Utbetalt":"Makulerat")+'</span>'+(x.status==="draft"?'<button type="button" class="board-edit-button" data-edit-arvode="'+x.id+'">Redigera utkast</button>':'')+'</article>').join("");
  setHtml("#board-arvodes-list",html||empty("Du har inga registrerade arvodesposter ännu."));
 }
 function money(v){return new Intl.NumberFormat("sv-SE",{style:"currency",currency:"SEK",maximumFractionDigits:2}).format(Number(v||0));}
@@ -153,7 +152,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const date=String(d.get("entry_date")),quantity=Number(d.get("quantity")),unitAmount=Number(d.get("unit_amount")),rate=Number(d.get("tax_rate")),gross=quantity*unitAmount,tax=Math.round(gross*rate)/100;
   const payload={tenant_id:currentTenantId,recipient_id:null,created_by:currentUserId,entry_date:date,year:Number(date.slice(0,4)),category_key:d.get("category_key"),title:String(d.get("title")).trim(),description:String(d.get("description")||"").trim()||null,quantity,unit_label:String(d.get("unit_label")||"st"),unit_amount:unitAmount,gross_amount:Math.round(gross*100)/100,tax_rate:rate,tax_amount:Math.round(tax*100)/100,net_amount:Math.round((gross-tax)*100)/100,status:"draft",source_type:"manual"};
   button.disabled=true;feedback.textContent="Sparar…";
-  const id=String(d.get("id")||"");const result=id?await db.from("arvode_entries").update({...payload,created_by:undefined,tenant_id:undefined,recipient_id:undefined,status:undefined,source_type:undefined,year:undefined}).eq("id",id).eq("status","draft"):await db.from("arvode_entries").insert(payload);
+  const id=String(d.get("id")||"");const updatePayload={entry_date:payload.entry_date,category_key:payload.category_key,title:payload.title,description:payload.description,quantity:payload.quantity,unit_label:payload.unit_label,unit_amount:payload.unit_amount,gross_amount:payload.gross_amount,tax_rate:payload.tax_rate,tax_amount:payload.tax_amount,net_amount:payload.net_amount,updated_at:new Date().toISOString()};const result=id?await db.from("arvode_entries").update(updatePayload).eq("id",id).eq("status","draft"):await db.from("arvode_entries").insert(payload);
   if(result.error){feedback.textContent="Kunde inte spara: "+result.error.message;button.disabled=false;return;}
   feedback.textContent="Utkastet är sparat.";button.disabled=false;resetArvodeForm();await load();
  });
