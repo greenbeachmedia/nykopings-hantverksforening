@@ -211,7 +211,7 @@ async function load(){
  $("#lagenheter").hidden=!canManageRegister;$("#nycklar").hidden=!canManageRegister;document.querySelector('[data-board-page="nycklar"]')?.toggleAttribute("hidden",!canManageRegister);
  $("#hyresgaster").hidden=!canManageRegister;
  const tasks=[
- safeQuery(canManageRegister?db.from("apartments").select("id,apartment_number,apartment_type,street_address,postal_code,city,is_active,area_sqm,rooms,floor").eq("is_active",true).order("street_address").order("apartment_number"):db.rpc("get_key_register_apartment_labels"),"#board-apartments-list","Lägenhetsregistret"),
+ safeQuery(canManageRegister?db.from("apartments").select("id,apartment_number,apartment_type,street_address,postal_code,city,is_active,area_sqm,rooms,floor").order("street_address").order("apartment_number"):db.rpc("get_key_register_apartment_labels"),"#board-apartments-list","Lägenhetsregistret"),
  safeQuery(db.from("tenants").select("id,full_name,email,phone").order("full_name"),"#board-tenants-list","Hyresgästregistret"),
  safeQuery(db.from("tenancies").select("id,apartment_id,start_date,end_date").order("start_date",{ascending:false}),"#board-apartments-list","Boendeperioder"),
  safeQuery(db.from("tenancy_tenants").select("tenancy_id,tenant_id,is_primary_contact,move_in_date,move_out_date"),"#board-apartments-list","Boendekopplingar"),
