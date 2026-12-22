@@ -106,19 +106,19 @@ function renderTenants(){
   const addresses=relevant.map(x=>{const a=state.apartments.find(y=>y.id===x.apartment_id)||{};return [a.street_address,a.apartment_number?"Föreningens lgh nr "+a.apartment_number:""].filter(Boolean).join(" · ");}).filter(Boolean);
   const current=active.length>0,member=state.memberships.some(m=>m.tenant_id===t.id&&m.start_date<=today&&(!m.end_date||m.end_date>=today));
   const latest=personLinks.map(l=>l.move_in_date||state.tenancies.find(x=>x.id===l.tenancy_id)?.start_date).filter(Boolean).sort().at(-1)||"";
-  return {t,personLinks,active,addresses,current,member,latest};
+  return {t,personLinks,active,addresses,current,member,latest,hasTenancy:personLinks.length>0};
  });
- const counts={all:rows.length,current:0,former:0,member:0,nonmember:0};
- rows.forEach(x=>{counts[x.current?"current":"former"]++;counts[x.member?"member":"nonmember"]++;});
- const labels={all:"Alla",current:"Aktiva hyresgäster",former:"Tidigare hyresgäster",member:"Även medlemmar",nonmember:"Ej medlem"};
- setHtml("#board-tenant-status-filters",["all","current","former","member","nonmember"].map(k=>'<button type="button" class="occupancy-filter '+(tenantStatusFilter===k?"active":"")+'" data-tenant-status="'+k+'" aria-pressed="'+(tenantStatusFilter===k)+'">'+labels[k]+'<span>'+counts[k]+'</span></button>').join(""));
+ const counts={all:rows.length,current:0,former:0,unlinked:0,member:0,nonmember:0};
+ rows.forEach(x=>{if(x.current)counts.current++;else if(x.hasTenancy)counts.former++;else counts.unlinked++;counts[x.member?"member":"nonmember"]++;});
+ const labels={all:"Alla personer",current:"Aktiva hyresgäster",former:"Tidigare hyresgäster",unlinked:"Utan boendeperiod",member:"Även medlemmar",nonmember:"Ej medlem"};
+ setHtml("#board-tenant-status-filters",["all","current","former","unlinked","member","nonmember"].map(k=>'<button type="button" class="occupancy-filter '+(tenantStatusFilter===k?"active":"")+'" data-tenant-status="'+k+'" aria-pressed="'+(tenantStatusFilter===k)+'">'+labels[k]+'<span>'+counts[k]+'</span></button>').join(""));
  const filtered=rows.filter(x=>{
-  const matchesStatus=tenantStatusFilter==="all"||(tenantStatusFilter==="current"&&x.current)||(tenantStatusFilter==="former"&&!x.current)||(tenantStatusFilter==="member"&&x.member)||(tenantStatusFilter==="nonmember"&&!x.member);
+  const matchesStatus=tenantStatusFilter==="all"||(tenantStatusFilter==="current"&&x.current)||(tenantStatusFilter==="former"&&!x.current&&x.hasTenancy)||(tenantStatusFilter==="unlinked"&&!x.hasTenancy)||(tenantStatusFilter==="member"&&x.member)||(tenantStatusFilter==="nonmember"&&!x.member);
   return matchesStatus&&[x.t.full_name,x.t.email,x.t.phone,x.addresses.join(" ")].join(" ").toLocaleLowerCase("sv-SE").includes(q);
  });
  filtered.sort((a,b)=>tenantSort==="name_desc"?String(b.t.full_name||"").localeCompare(String(a.t.full_name||""),"sv-SE"):tenantSort==="movein_desc"?String(b.latest).localeCompare(String(a.latest)):tenantSort==="movein_asc"?String(a.latest).localeCompare(String(b.latest)):String(a.t.full_name||"").localeCompare(String(b.t.full_name||""),"sv-SE"));
  const sort=$("#board-tenant-sort");if(sort&&sort.value!==tenantSort)sort.value=tenantSort;
- const count=$("#board-tenant-count");if(count)count.textContent=filtered.length+" av "+rows.length+" personer visas · "+counts.current+" aktiva · "+counts.former+" tidigare · "+counts.member+" medlemmar";
+ const count=$("#board-tenant-count");if(count)count.textContent=filtered.length+" av "+rows.length+" personer visas · "+counts.current+" aktiva · "+counts.former+" tidigare · "+counts.unlinked+" utan boende · "+counts.member+" medlemmar";
  const html=filtered.map(x=>{
   const t=x.t,initials=(t.full_name||"?").split(/\s+/).slice(0,2).map(v=>v[0]||"").join("").toUpperCase();
   return '<article class="tenant-person-card board-tenant-card" role="group" tabindex="0" data-open-tenant="'+t.id+'">'+
@@ -187,7 +187,7 @@ function renderArvodes(){
  setHtml("#board-arvodes-list",html||empty("Du har inga registrerade arvodesposter ännu."));
 }
 function showBoardPage(page){
- const allowed=["oversikt","nycklar","lagenheter","hyresgaster","arvoden","styrelseinfo","anslag","bostadskö","utveckling"];
+ const allowed=["oversikt","nycklar","lagenheter","hyresgaster","medlemmar","arvoden","styrelseinfo","anslag","bostadskö","utveckling"];
  if(!allowed.includes(page))page="oversikt";
  if(["lagenheter","hyresgaster"].includes(page)&&!canManageRegister)page="oversikt";
  if(page==="nycklar"&&!canManageKeys)page="oversikt";
