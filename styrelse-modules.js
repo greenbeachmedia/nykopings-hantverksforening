@@ -156,7 +156,9 @@ async function load(){
  safeQuery(canManageRegister?db.from("apartments").select("id,apartment_number,apartment_type,street_address,postal_code,city,is_active,area_sqm,rooms,floor").eq("is_active",true).order("street_address").order("apartment_number"):db.rpc("get_key_register_apartment_labels"),"#board-apartments-list","Lägenhetsregistret"),
  safeQuery(db.from("tenants").select("id,full_name,email,phone").order("full_name"),"#board-tenants-list","Hyresgästregistret"),
  safeQuery(db.from("tenancies").select("id,apartment_id,start_date,end_date").order("start_date",{ascending:false}),"#board-apartments-list","Boendeperioder"),
- safeQuery(db.from("tenancy_tenants").select("tenancy_id,tenant_id,is_primary_contact,move_in_date,move_out_date"),"#board-apartments-list","Boendekopplingar"),\n  safeQuery(db.from("memberships").select("tenant_id,start_date,end_date"),"#board-tenants-list","Medlemskap"),\n  safeQuery(db.from("rent_terms").select("apartment_id,valid_from,valid_to,ordinary_rent,discount_amount").lte("valid_from",new Date().toISOString().slice(0,10)).or("valid_to.is.null,valid_to.gte."+new Date().toISOString().slice(0,10)).order("valid_from",{ascending:false}),"#board-apartments-list","Hyresvillkor"),
+ safeQuery(db.from("tenancy_tenants").select("tenancy_id,tenant_id,is_primary_contact,move_in_date,move_out_date"),"#board-apartments-list","Boendekopplingar"),
+  safeQuery(db.from("memberships").select("tenant_id,start_date,end_date"),"#board-tenants-list","Medlemskap"),
+  safeQuery(db.from("rent_terms").select("apartment_id,valid_from,valid_to,ordinary_rent,discount_amount").lte("valid_from",new Date().toISOString().slice(0,10)).or("valid_to.is.null,valid_to.gte."+new Date().toISOString().slice(0,10)).order("valid_from",{ascending:false}),"#board-apartments-list","Hyresvillkor"),
  canManageRegister?safeQuery(db.from("apartment_keys").select("id,apartment_id,key_number").order("key_number"),"#board-keys-list","Lägenhetsnycklar"):Promise.resolve([]),
  canManageRegister?safeQuery(db.from("apartment_key_items").select("id,lock_system_id,item_type,marking,tenant_id,issued_at").order("marking"),"#board-keys-list","Nyckelmärkningar"):Promise.resolve([]),
  canManageRegister?safeQuery(db.from("apartment_lock_systems").select("id,apartment_id,system_name").order("system_name"),"#board-keys-list","Låssystem"):Promise.resolve([]),
@@ -205,7 +207,9 @@ function openEdit(kind,id){
 }
 document.addEventListener("click",e=>{
  const openApartment=e.target.closest("[data-open-apartment]"),openTenant=e.target.closest("[data-open-tenant]"),apartment=e.target.closest("[data-edit-apartment]"),tenant=e.target.closest("[data-edit-tenant]"),arvode=e.target.closest("[data-edit-arvode]"),entrance=e.target.closest("[data-edit-entrance]");
- if(openApartment)openRegisterDetail("apartment",openApartment.dataset.openApartment);\n if(openTenant)openRegisterDetail("tenant",openTenant.dataset.openTenant);\n if(apartment)openEdit("apartment",apartment.dataset.editApartment);
+ if(openApartment)openRegisterDetail("apartment",openApartment.dataset.openApartment);
+ if(openTenant)openRegisterDetail("tenant",openTenant.dataset.openTenant);
+ if(apartment)openEdit("apartment",apartment.dataset.editApartment);
  if(tenant)openEdit("tenant",tenant.dataset.editTenant);
  if(arvode)editArvode(arvode.dataset.editArvode);
  if(entrance)editEntrance(entrance.dataset.editEntrance);
