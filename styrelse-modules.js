@@ -10,7 +10,7 @@ const fail=(sel,msg)=>setHtml(sel,'<div class="board-error">'+esc(msg)+'</div>')
 const empty=(msg)=>'<div class="board-empty">'+esc(msg)+'</div>';
 function row(title,sub,meta){return '<article class="board-data-row"><div><strong>'+esc(title)+'</strong><small>'+esc(sub||"")+'</small></div><span>'+esc(meta||"")+'</span></article>';}
 async function safeQuery(query,sel,label){const r=await query;if(r.error){fail(sel,label+": "+r.error.message);return null;}return r.data||[];}
-function activeTenancy(t){return !t.end_date||t.end_date>=new Date().toISOString().slice(0,10);}
+function activeTenancy(t){const today=new Date().toISOString().slice(0,10);return (!t.start_date||t.start_date<=today)&&(!t.end_date||t.end_date>=today);}
 function renderStats(){
  $("#board-stat-apartments").textContent=state.apartments.length;
  $("#board-stat-tenants").textContent=state.tenants.length;
@@ -33,7 +33,7 @@ function renderApartments(){
  const filtered=state.apartments.filter(a=>[a.street_address,a.apartment_number,a.city,a.apartment_type].join(" ").toLocaleLowerCase("sv-SE").includes(q));
  const html=filtered.map(a=>{
  const ts=state.tenancies.filter(t=>t.apartment_id===a.id&&activeTenancy(t));
- const names=ts.flatMap(t=>state.links.filter(l=>l.tenancy_id===t.id).map(l=>(state.tenants.find(p=>p.id===l.tenant_id)||{}).full_name)).filter(Boolean);
+ const names=ts.flatMap(t=>state.links.filter(l=>l.tenancy_id===t.id&&(!l.move_in_date||l.move_in_date<=new Date().toISOString().slice(0,10))&&(!l.move_out_date||l.move_out_date>=new Date().toISOString().slice(0,10))).map(l=>(state.tenants.find(p=>p.id===l.tenant_id)||{}).full_name)).filter(Boolean);
  const meta=[a.area_sqm?a.area_sqm+" m²":null,a.rooms?a.rooms+" rum":null,a.floor!=null?"Vån "+a.floor:null].filter(Boolean).join(" · ");
  return '<article class="board-data-row"><div><strong>'+esc((a.street_address||"Adress saknas")+(a.apartment_number?" · Lgh "+a.apartment_number:""))+'</strong><small>'+esc(names.length?names.join(", "):"Ingen aktiv boendeperiod")+'</small></div><span>'+esc(meta)+'</span>'+(canManageRegister?'<button type="button" class="board-edit-button" data-edit-apartment="'+a.id+'">Redigera</button>':'')+'</article>';
  }).join("");
@@ -43,7 +43,7 @@ function renderTenants(){
  const q=($("#board-tenant-search")?.value||"").toLocaleLowerCase("sv-SE").trim();
  const filtered=state.tenants.filter(t=>[t.full_name,t.email,t.phone].join(" ").toLocaleLowerCase("sv-SE").includes(q));
  const html=filtered.map(t=>{
- const active=state.links.filter(l=>l.tenant_id===t.id).map(l=>state.tenancies.find(x=>x.id===l.tenancy_id)).filter(Boolean).filter(activeTenancy);
+ const active=state.links.filter(l=>l.tenant_id===t.id&&(!l.move_in_date||l.move_in_date<=new Date().toISOString().slice(0,10))&&(!l.move_out_date||l.move_out_date>=new Date().toISOString().slice(0,10))).map(l=>state.tenancies.find(x=>x.id===l.tenancy_id)).filter(Boolean).filter(activeTenancy);
  const addresses=active.map(x=>{const a=state.apartments.find(y=>y.id===x.apartment_id)||{};return [a.street_address,a.apartment_number?"Lgh "+a.apartment_number:""].filter(Boolean).join(" ");}).filter(Boolean);
  return '<article class="board-data-row"><div><strong>'+esc(t.full_name)+'</strong><small>'+esc([t.email,t.phone].filter(Boolean).join(" · "))+'</small></div><span>'+esc(addresses.join(", ")||"Ingen aktiv boendeperiod")+'</span>'+(canManageRegister?'<button type="button" class="board-edit-button" data-edit-tenant="'+t.id+'">Redigera</button>':'')+'</article>';
  }).join("");
@@ -81,7 +81,9 @@ async function load(){
   const link=await db.from("association_account_links").select("tenant_id,tenant:tenants(full_name)").eq("user_id",user.id).maybeSingle();
   currentTenantId=link.data?.tenant_id||null;
   const person=link.data?.tenant?.full_name?.trim().toLocaleLowerCase("sv-SE");
-  canManageRegister=["johanna granholm","carina johansson","thomas andreason","stefan nemeth"].includes(person);
+  const roles=await db.from("user_roles").select("role").eq("user_id",user.id).eq("is_active",true);
+  const isMaster=!roles.error&&(roles.data||[]).some(x=>x.role==="master");
+  canManageRegister=isMaster||["johanna granholm","carina johansson","thomas andreason","stefan nemeth"].includes(person);
  }
  $("#lagenheter").hidden=!canManageRegister;
  $("#hyresgaster").hidden=!canManageRegister;
