@@ -130,6 +130,27 @@ function renderTenants(){
  setHtml("#board-tenants-list",html||empty(q?"Inga hyresgäster matchar sökningen.":"Inga personer matchar filtreringen."));
  window.lucide?.createIcons?.();
 }
+function renderMembers(){
+ const q=($("#board-member-search")?.value||"").toLocaleLowerCase("sv-SE").trim(),today=new Date().toISOString().slice(0,10);
+ const rows=state.tenants.map(t=>{
+  const memberships=state.memberships.filter(m=>m.tenant_id===t.id).sort((a,b)=>String(b.start_date||"").localeCompare(String(a.start_date||"")));
+  const active=memberships.some(m=>(!m.start_date||m.start_date<=today)&&(!m.end_date||m.end_date>=today));
+  const latest=memberships[0]||null;
+  return {t,memberships,active,latest};
+ }).filter(x=>x.memberships.length);
+ const counts={all:rows.length,active:rows.filter(x=>x.active).length,former:rows.filter(x=>!x.active).length};
+ const filter=$("#board-member-status-filter")?.value||"all";
+ const filtered=rows.filter(x=>(filter==="all"||(filter==="active"&&x.active)||(filter==="former"&&!x.active))&&[x.t.full_name,x.t.email,x.t.phone].join(" ").toLocaleLowerCase("sv-SE").includes(q));
+ const sort=$("#board-member-sort")?.value||"name_asc";
+ filtered.sort((a,b)=>sort==="name_desc"?String(b.t.full_name||"").localeCompare(String(a.t.full_name||""),"sv-SE"):sort==="date_desc"?String(b.latest?.start_date||"").localeCompare(String(a.latest?.start_date||"")):String(a.t.full_name||"").localeCompare(String(b.t.full_name||""),"sv-SE"));
+ const count=$("#board-member-count");if(count)count.textContent=filtered.length+" av "+rows.length+" medlemmar visas · "+counts.active+" aktiva · "+counts.former+" tidigare";
+ const html=filtered.map(x=>{
+  const initials=(x.t.full_name||"?").split(/\\s+/).slice(0,2).map(v=>v[0]||"").join("").toUpperCase();
+  const period=x.latest?[x.latest.start_date,x.latest.end_date].filter(Boolean).join(" – "):"";
+  return '<article class="tenant-person-card board-tenant-card" role="group" tabindex="0" data-open-tenant="'+x.t.id+'"><div class="board-person-card-head"><div class="board-person-avatar">'+esc(initials)+'</div><div class="board-person-main"><strong>'+esc(x.t.full_name)+'</strong><small>'+esc([x.t.email,x.t.phone].filter(Boolean).join(" · ")||"Kontaktuppgifter saknas")+'</small></div><span class="board-person-status '+(x.active?"is-current":"is-history")+'">'+(x.active?"Aktiv medlem":"Tidigare medlem")+'</span></div><div class="tenant-card-details"><span><small>MEDLEMSPERIOD</small><strong>'+esc(period||"Datum saknas")+'</strong></span><span><small>ANTAL REGISTRERADE PERIODER</small><strong>'+x.memberships.length+'</strong></span></div><div class="tenant-card-actions"><button type="button" class="card-edit-button member-open-person-button" data-open-tenant="'+x.t.id+'">Öppna personkort <span>→</span></button>'+(canManageRegister?'<button type="button" class="card-edit-button" data-edit-tenant="'+x.t.id+'">Redigera person</button>':'')+'</div></article>';
+ }).join("");
+ setHtml("#board-members-list",html||empty(q?"Inga medlemmar matchar sökningen.":"Inga medlemmar matchar filtreringen."));
+}
 function openRegisterDetail(kind,id){
  const item=kind==="apartment"?state.apartments.find(x=>x.id===id):state.tenants.find(x=>x.id===id);
  if(!item)return;
@@ -242,8 +263,8 @@ async function load(){
  ];
  const result=await Promise.all(tasks);
  [state.apartments,state.tenants,state.tenancies,state.links,state.memberships,state.rentTerms,state.keys,state.keyItems,state.lockSystems,state.looseKeys,state.board,state.notices,state.documents,state.library,state.entrance,state.arvodes,state.ideas]=result.map(x=>x||[]);
- state.tenants=state.tenants.filter(t=>state.links.some(l=>l.tenant_id===t.id&&state.tenancies.some(x=>x.id===l.tenancy_id)));
- renderStats();if(!canManageRegister){$("#board-stat-tenants").textContent="–";$("#board-stat-keys").textContent="–";}else{renderKeys();}renderApartments();renderTenants();renderBoard();renderArvodes();renderDevelopmentIdeas();
+ 
+ renderStats();if(!canManageRegister){$("#board-stat-tenants").textContent="–";$("#board-stat-keys").textContent="–";}else{renderKeys();}renderApartments();renderTenants();renderMembers();renderBoard();renderArvodes();renderDevelopmentIdeas();
 }
 function resetEntranceForm(){
  const f=$("#board-entrance-form");if(!f)return;f.reset();f.elements.namedItem("id").value="";f.elements.namedItem("sort_order").value="0";f.elements.namedItem("valid_from").value=new Date().toISOString().slice(0,10);f.elements.namedItem("is_active").checked=true;$("#board-entrance-save").textContent="Spara entrétavla";$("#board-entrance-cancel").hidden=true;
@@ -353,6 +374,9 @@ document.addEventListener("DOMContentLoaded",()=>{
  ["#board-key-search","#board-apartment-search","#board-tenant-search"].forEach(sel=>$(sel)?.addEventListener("input",()=>({ "#board-key-search":renderKeys,"#board-apartment-search":renderApartments,"#board-tenant-search":renderTenants}[sel])()));
  $("#board-apartment-sort")?.addEventListener("change",e=>{apartmentSort=e.target.value;renderApartments();});
  $("#board-tenant-sort")?.addEventListener("change",e=>{tenantSort=e.target.value;renderTenants();});
+ $("#board-member-search")?.addEventListener("input",renderMembers);
+ $("#board-member-sort")?.addEventListener("change",renderMembers);
+ $("#board-member-status-filter")?.addEventListener("change",renderMembers);
  document.addEventListener("click",e=>{const status=e.target.closest("[data-tenant-status]");if(status){tenantStatusFilter=status.dataset.tenantStatus;renderTenants();}});
  document.addEventListener("click",e=>{const status=e.target.closest("[data-apartment-status]"),address=e.target.closest("[data-apartment-address]");if(status){apartmentOccupancyFilter=status.dataset.apartmentStatus;renderApartments();}if(address){apartmentAddressFilter=address.dataset.apartmentAddress;renderApartments();}});
  $("#board-development-form")?.addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,d=new FormData(f),button=$("#board-development-save"),feedback=$("#board-development-feedback");const title=String(d.get("title")||"").trim();if(title.length<3){feedback.textContent="Ange en tydlig rubrik.";return;}button.disabled=true;feedback.textContent="Sparar idén…";const result=await db.from("board_development_ideas").insert({title,description:String(d.get("description")||"").trim()||null,area:String(d.get("area")||"Övrigt"),priority:String(d.get("priority")||"normal"),status:"idea",source_context:"Föreslagen från styrelsens utvecklingsplan",proposed_by:currentUserId});button.disabled=false;if(result.error){feedback.textContent="Kunde inte spara: "+result.error.message;return;}f.reset();feedback.textContent="Idén är sparad.";await load();});
