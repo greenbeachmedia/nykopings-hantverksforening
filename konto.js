@@ -79,9 +79,6 @@ function renderPortalData(data) {
   const housingHost=document.querySelector("#portal-housing");
   const housing=data.housing||[], parking=data.parking||[];
   housingPanel.hidden=!(housing.length || data.roles?.tenant);
-  if (!housing.length && data.roles?.tenant) {
-    housingHost.innerHTML='<p class="portal-empty">Ditt boende är registrerat, men boendeuppgifterna kunde inte visas. Ladda om sidan eller kontakta föreningen om felet kvarstår.</p>';
-  }
   const money=value=>Number(value||0).toLocaleString("sv-SE",{maximumFractionDigits:0})+" kr";
   housingHost.innerHTML=housing.length?housing.map(item=>{
     const rooms=Number(item.rooms)===1?"1 rum med kokvrå":(item.rooms?String(item.rooms).replace(".",",")+" rum och kök":"Rum ej angivet");
@@ -188,6 +185,10 @@ async function loadAccount() {
     status.classList.add("is-error");
     status.textContent=data?.error||"Dina föreningsuppgifter kunde inte hämtas just nu.";
     console.error("Mina sidor: portal_data kunde inte hämtas", error||data?.error);
+    const housingPanel=document.querySelector("#portal-housing-panel");
+    const housingHost=document.querySelector("#portal-housing");
+    if(housingPanel)housingPanel.hidden=false;
+    if(housingHost)housingHost.innerHTML='<p class="portal-empty">Boendeuppgifterna kunde inte hämtas från servern. Felet är registrerat för fortsatt felsökning.</p>';
     return;
   }
   portalData=data;
@@ -471,4 +472,13 @@ resetForm.addEventListener("submit",async event=>{
 client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||(!session&&event==="INITIAL_SESSION"))window.location.replace("login.html");});
 document.querySelector("#portal-header-bell")?.addEventListener("click",()=>document.querySelector("#portal-notifications")?.scrollIntoView({behavior:"smooth",block:"start"}));
 
-loadAccount();
+loadAccount().catch(error=>{
+  console.error("Mina sidor: oväntat fel vid inläsning",error);
+  status.hidden=false;
+  status.classList.add("is-error");
+  status.textContent="Mina sidor kunde inte läsa in uppgifterna. Försök ladda om sidan.";
+  const housingPanel=document.querySelector("#portal-housing-panel");
+  const housingHost=document.querySelector("#portal-housing");
+  if(housingPanel)housingPanel.hidden=false;
+  if(housingHost)housingHost.innerHTML='<p class="portal-empty">Boendeuppgifterna kunde inte läsas in. Försök ladda om sidan.</p>';
+});
