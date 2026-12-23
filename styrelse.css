@@ -235,3 +235,14 @@ body.board-workspace-page .board-hyresadmin-panel .boot-screen img.brand-logo{
   padding:0!important;
   border-radius:0!important;
 }
+
+
+/* Integrated canonical HYRESADMIN: keep the original two-column apartment register on desktop. */
+body.board-workspace-page .board-hyresadmin-panel #apartment-list.apartment-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+@media(max-width:760px){
+  body.board-workspace-page .board-hyresadmin-panel #apartment-list.apartment-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
