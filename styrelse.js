@@ -1,6 +1,17 @@
 const client=window.nhfSupabase;
 const loading=document.querySelector("#board-loading"),denied=document.querySelector("#board-denied"),app=document.querySelector("#board-app");
 function showDenied(){loading.hidden=true;app.hidden=true;denied.hidden=false;window.lucide?.createIcons?.();}
+function showStartupError(){
+ loading.hidden=false;app.hidden=true;denied.hidden=true;
+ loading.innerHTML='<div class="board-error" role="alert"><h2>Det gick inte att kontrollera inloggningen</h2><p>Styrelseportalen kunde inte verifiera din session eller behörighet just nu. Kontrollera anslutningen och försök igen.</p><p><a href="login.html">Gå till inloggningen</a> · <button type="button" id="board-retry-startup">Försök igen</button></p></div>';
+ loading.querySelector("#board-retry-startup")?.addEventListener("click",()=>location.reload());
+ window.lucide?.createIcons?.();
+}
+function withStartupTimeout(promise,label,timeoutMs=15000){
+ let timer;
+ const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+" tog för lång tid.")),timeoutMs);});
+ return Promise.race([promise,timeout]).finally(()=>clearTimeout(timer));
+}
 // Behåll föreningens namn i webbläsarfliken även när HYRESADMIN byter sidtitel.
 const boardDocumentTitle="Styrelseportal | Nyköpings Fabriks- och Hantverksförening";
 const enforceBoardDocumentTitle=()=>{
@@ -146,11 +157,12 @@ async function loadOriginalHyresadmin(){
 }
 async function bootBoardWorkspace(){
  if(!client){showDenied();return;}
- const {data:{session},error:sessionError}=await client.auth.getSession();
+ const {data:{session},error:sessionError}=await withStartupTimeout(client.auth.getSession(),"Kontroll av inloggningen");
  if(sessionError||!session){window.location.replace("login.html");return;}
  if(session.user?.app_metadata?.portal_disabled===true||session.user?.app_metadata?.must_change_password===true){window.location.replace("konto.html");return;}
- const {data:roles,error}=await client.from("association_user_roles").select("role").eq("user_id",session.user.id).eq("is_active",true).in("role",["board","master","association_admin"]);
- if(error||!roles?.length){showDenied();return;}
+ const {data:roles,error}=await withStartupTimeout(client.from("association_user_roles").select("role").eq("user_id",session.user.id).eq("is_active",true).in("role",["board","master","association_admin"]),"Kontroll av styrelsebehörigheten");
+ if(error)throw error;
+ if(!roles?.length){showDenied();return;}
  const sidebar=document.querySelector(".board-sidebar");
  const mobileMenu=document.querySelector("#board-mobile-menu-toggle");
  const closeMobileMenu=()=>{sidebar?.classList.remove("is-open");mobileMenu?.setAttribute("aria-expanded","false");};
@@ -182,4 +194,4 @@ client?.auth?.onAuthStateChange((event,session)=>{
  if(event==="SIGNED_OUT"&&!session)window.location.replace("/");
 });
 
-document.addEventListener("DOMContentLoaded",bootBoardWorkspace);
+document.addEventListener("DOMContentLoaded",()=>{bootBoardWorkspace().catch(error=>{console.error("Styrelseportalens startkontroll misslyckades:",error);showStartupError();});});
