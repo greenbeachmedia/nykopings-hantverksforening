@@ -119,7 +119,10 @@ async function bootBoardWorkspace(){
  document.querySelector("#board-greeting").textContent="Hej "+first+"!";
  loading.hidden=true;app.hidden=false;window.lucide?.createIcons?.();
  showBoardSection("hyresadmin");
- if(!location.hash.startsWith("#hyresadmin"))history.replaceState({boardPage:"hyresadmin"},"",location.pathname+location.search+"#hyresadmin");
+ // Keep the original HYRESADMIN route in the address bar as a clean path.
+ const legacyHyresadminRoute=location.hash.startsWith("#hyresadmin")?location.hash.slice("#hyresadmin".length)||"/":"/";
+ const cleanHyresadminPath=location.pathname.startsWith("/hyresadmin/")?location.pathname:"/hyresadmin"+(legacyHyresadminRoute.startsWith("/")?legacyHyresadminRoute:"/"+legacyHyresadminRoute);
+ if(location.pathname!==cleanHyresadminPath||location.hash.startsWith("#hyresadmin"))history.replaceState({boardPage:"hyresadmin"},"",cleanHyresadminPath+location.search);
  loadOriginalHyresadmin().catch(()=>{});
 }
 document.addEventListener("DOMContentLoaded",bootBoardWorkspace);
