@@ -103,7 +103,7 @@ export async function onRequest({ request }) {
   // must receive the canonical app shell, while assets and API requests keep
   // their original upstream paths.
   const acceptsHtml = (request.headers.get("Accept") || "").includes("text/html");
-  const isClientRoute = acceptsHtml && upstreamPath !== "/" && !/\\.[a-z0-9]+$/i.test(upstreamPath);
+  const isClientRoute = acceptsHtml && upstreamPath !== "/" && !/\.[a-z0-9]+$/i.test(upstreamPath);
   const fetchPath = isClientRoute ? "/" : upstreamPath;
   const upstreamUrl = new URL(fetchPath + incoming.search, UPSTREAM_ORIGIN);
   const upstreamRequest = new Request(upstreamUrl.toString(), request);
