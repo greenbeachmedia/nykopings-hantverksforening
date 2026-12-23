@@ -7,6 +7,8 @@ function showBoardSection(page){
  const overview=[...document.querySelectorAll("#board-app > .board-welcome-card, #board-app > .board-section-heading, #board-app > .board-live-summary, #board-app > .board-info-panel, #board-app > .board-footer")];
  const panels=[...document.querySelectorAll("#board-app > [data-board-panel]")];
  const isHyresadmin=page==="hyresadmin";
+ document.body.classList.toggle("board-hyresadmin-active",isHyresadmin);
+ const navHost=document.querySelector("#board-hyresadmin-nav");if(navHost)navHost.hidden=!isHyresadmin;
  overview.forEach(el=>el.hidden=isHyresadmin);
  panels.forEach(el=>el.hidden=isHyresadmin || el.dataset.boardPanel!==page);
  if(hyresadmin)hyresadmin.hidden=!isHyresadmin;
@@ -17,9 +19,9 @@ function showBoardSection(page){
 function loadScript(src,type="text/javascript"){
  return new Promise((resolve,reject)=>{
   const existing=[...document.scripts].find(s=>s.src===new URL(src,location.href).href);
-  if(existing){resolve();return;}
+  if(existing){if(existing.dataset.loaded==="true")resolve();else{existing.addEventListener("load",resolve,{once:true});existing.addEventListener("error",()=>reject(new Error("Kunde inte ladda "+src)),{once:true});}return;}
   const s=document.createElement("script");s.src=src;if(type==="module")s.type="module";
-  s.onload=resolve;s.onerror=()=>reject(new Error("Kunde inte ladda "+src));document.body.appendChild(s);
+  s.onload=()=>{s.dataset.loaded="true";resolve();};s.onerror=()=>reject(new Error("Kunde inte ladda "+src));document.body.appendChild(s);
  });
 }
 async function loadOriginalHyresadmin(){
@@ -35,6 +37,7 @@ async function loadOriginalHyresadmin(){
   await loadScript("https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/index.js");
   await loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
   window.__HYRESADMIN_EMBEDDED__=true;
+  window.__HYRESADMIN_PORTAL_SYNC__=()=>{const source=document.querySelector("#app-sidebar");const nav=source?.querySelector(".main-nav");const host=document.querySelector("#board-hyresadmin-nav");const footer=source?.querySelector(".sidebar-bottom");const footerHost=document.querySelector("#board-hyresadmin-footer");if(nav&&host&&nav.parentElement!==host)host.replaceChildren(nav);if(footer&&footerHost&&footer.parentElement!==footerHost)footerHost.replaceChildren(footer);source?.setAttribute("aria-hidden","true");document.querySelector("#mobile-nav-toggle")?.setAttribute("hidden","");document.querySelector("#board-hyresadmin-panel")?.classList.add("is-integrated");};
   await import("/hyresadmin/app.js?v=20261223-embedded-portal1");
  })().catch(error=>{
   const root=document.querySelector("#app");
@@ -82,6 +85,6 @@ async function bootBoardWorkspace(){
  document.querySelector("#board-avatar").textContent=fullName.split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
  document.querySelector("#board-greeting").textContent="Hej "+first+"!";
  loading.hidden=true;app.hidden=false;window.lucide?.createIcons?.();
- if(location.hash==="#hyresadmin"){showBoardSection("hyresadmin");loadOriginalHyresadmin().catch(()=>{});}
+ if(location.hash.startsWith("#hyresadmin")){showBoardSection("hyresadmin");loadOriginalHyresadmin().catch(()=>{});}
 }
 document.addEventListener("DOMContentLoaded",bootBoardWorkspace);
