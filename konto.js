@@ -213,7 +213,7 @@ async function loadAccount() {
   const switcher=document.querySelector("#role-view-switcher");
   if(switcher)switcher.hidden=!canSwitchWorkspace;
   const boardLink=document.querySelector("#open-board-workspace");
-  if(boardLink)boardLink.hidden=!viewRoles.some(role=>["board","master","association_admin"].includes(role));
+  if(boardLink)boardLink.hidden=!viewRoles.includes("board")||canSwitchWorkspace;
   refreshPortalLucide();
   if(!data.profile){status.textContent="Ditt konto är inte kopplat till ett personkort. Kontakta föreningen.";return;}
   document.querySelector("#profile-name").value=data.profile.full_name||"";
