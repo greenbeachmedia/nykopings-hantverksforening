@@ -49,6 +49,18 @@ function rewriteAppRoutes(source) {
   output = output.replace(/function tenantIdFromLocation\(\) \{[\s\S]*?\n\}/, tenantIdFromLocation);
   output = output.replace(/function updatePageUrl\(page, replace = false\) \{[\s\S]*?\n\}/, updatePageUrl);
   output = output.replace("  refreshLucideIcons();\n  lockRolePreviewContent();", "  window.__HYRESADMIN_PORTAL_SYNC__?.();\n  refreshLucideIcons();\n  lockRolePreviewContent();");
+
+  // In the integrated board workspace, association board roles are admitted to
+  // the canonical app. They receive the union of their association permissions
+  // and any explicitly assigned HYRESADMIN permissions; RLS remains authoritative.
+  output = output.replace(
+    '  const hasHyresAdminRole = Boolean(data && data.is_active && ["master","cashier","viewer","accounting"].includes(data.role));',
+    '  const hasHyresAdminRole = Boolean((data && data.is_active && ["master","cashier","viewer","accounting"].includes(data.role)) || currentAssociationBoard || currentAssociationAdmin);'
+  );
+  output = output.replace(
+    '  currentRole = data.role;',
+    '  currentRole = data?.role || (currentAssociationAdmin ? "association_admin" : currentAssociationBoard ? "viewer" : null);'
+  );
   output = output
     .replaceAll("./HYRESADMIN%20LOGOS/", "/hyresadmin/HYRESADMIN%20LOGOS/")
     .replaceAll('"/"+pageSlugs.', '"#hyresadmin/"+pageSlugs.')
