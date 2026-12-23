@@ -49,6 +49,8 @@ function rewriteAppRoutes(source) {
   output = output.replace(/function tenantIdFromLocation\(\) \{[\s\S]*?\n\}/, tenantIdFromLocation);
   output = output.replace(/function updatePageUrl\(page, replace = false\) \{[\s\S]*?\n\}/, updatePageUrl);
   output = output.replace("  refreshLucideIcons();\n  lockRolePreviewContent();", "  window.__HYRESADMIN_PORTAL_SYNC__?.();\n  refreshLucideIcons();\n  lockRolePreviewContent();");
+  // Keep the canonical breadcrumb label in standalone HYRESADMIN, but brand the same app as the association portal when proxied.
+  output = output.replace('<div class="breadcrumb">HYRESADMIN <span>/</span>', '<div class="breadcrumb">${window.__HYRESADMIN_EMBEDDED__ ? "Styrelseportal" : "HYRESADMIN"} <span>/</span>');
 
   // In the integrated board workspace, association board roles are admitted to
   // the canonical app. They receive the union of their association permissions
