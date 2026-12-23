@@ -6,20 +6,50 @@ const PREFIX = "/hyresadmin";
 
 function rewriteAppRoutes(source) {
   let output = source;
-  // Parse the HYRESADMIN route after removing the proxy prefix.
-  output = output.replace(
-    /window\.location\.pathname\.split\("\/"\)\.filter\(Boolean\)/g,
-    'window.location.pathname.replace(/^\\/hyresadmin\\/?/, "/").split("/").filter(Boolean)'
-  );
-
-  // Prefix generated navigation URLs, while keeping pagePaths canonical so
-  // the app's internal route lookup continues to use its original paths.
-  output = output
-    .replace('let path = pagePaths[page] || pagePaths.overview;', 'let path = "/hyresadmin" + (pagePaths[page] || pagePaths.overview);')
-    .replaceAll('"/"+pageSlugs.', '"/hyresadmin/"+pageSlugs.')
-    .replaceAll('"/"+base', '"/hyresadmin/"+base')
-    .replaceAll('"/register/"+base', '"/hyresadmin/register/"+base');
-
+  // The original app runs inside the existing board portal DOM. Its own
+  // navigation is represented by a hash route so it never replaces the portal.
+  const pageFromLocation = `function pageFromLocation() {
+  const route = window.__HYRESADMIN_EMBEDDED__
+    ? (window.location.hash.startsWith("#hyresadmin") ? window.location.hash.slice("#hyresadmin".length) || "/" : "/")
+    : "/" + window.location.pathname.split("/").filter(Boolean).map(part=>decodeURIComponent(part)).join("/");
+  const path = route.startsWith("/") ? route : "/" + route;
+  if (pagesByPath[path]) return pagesByPath[path];
+  const parts = path.split("/").filter(Boolean);
+  if(parts[0]==="register"&&parts[1]==="lagenheter")return "apartments";
+  if(parts[0]==="register"&&parts[1]==="hyresgaster")return "tenants";
+  if(parts[0]==="register"&&parts[1]==="losa-kort")return "loose";
+  const slug = (parts[0] || "").toLocaleLowerCase("sv-SE");
+  return pagesBySlug[slug] || "overview";
+}`;
+  const apartmentIdFromLocation = `function apartmentIdFromLocation() {
+  const route = window.__HYRESADMIN_EMBEDDED__ ? (window.location.hash.startsWith("#hyresadmin") ? window.location.hash.slice("#hyresadmin".length) : "/") : window.location.pathname;
+  const parts = route.split("/").filter(Boolean);
+  if(parts[0]==="register"&&parts[1]==="lagenheter"&&parts.length>2)return decodeURIComponent(parts[2]);
+  return parts[0] === pageSlugs.apartments ? decodeURIComponent(parts[1] || "") || null : null;
+}`;
+  const tenantIdFromLocation = `function tenantIdFromLocation() {
+  const route = window.__HYRESADMIN_EMBEDDED__ ? (window.location.hash.startsWith("#hyresadmin") ? window.location.hash.slice("#hyresadmin".length) : "/") : window.location.pathname;
+  const parts=route.split("/").filter(Boolean);
+  if(parts[0]==="register"&&["hyresgaster","losa-kort"].includes(parts[1])&&parts.length>2)return decodeURIComponent(parts[2]);
+  return ["hyresgaster","losa-kort"].includes(parts[0])?decodeURIComponent(parts[1] || "") || null:null;
+}`;
+  const updatePageUrl = `function updatePageUrl(page, replace = false) {
+  let path = pagePaths[page] || pagePaths.overview;
+  if (page === "apartments" && selectedApartmentId) path += "/" + encodeURIComponent(selectedApartmentId);
+  else if (["tenants", "loose"].includes(page) && selectedTenantDetailId) path += "/" + encodeURIComponent(selectedTenantDetailId);
+  if (window.__HYRESADMIN_EMBEDDED__) {
+    const next = "#hyresadmin" + path;
+    if (window.location.hash === next) return;
+    window.history[replace ? "replaceState" : "pushState"]({ page }, "", window.location.pathname + window.location.search + next);
+    return;
+  }
+  if (window.location.pathname === path) return;
+  window.history[replace ? "replaceState" : "pushState"]({ page }, "", path);
+}`;
+  output = output.replace(/function pageFromLocation\\(\\) \\{[\\s\\S]*?\\n\\}/, pageFromLocation);
+  output = output.replace(/function apartmentIdFromLocation\\(\\) \\{[\\s\\S]*?\\n\\}/, apartmentIdFromLocation);
+  output = output.replace(/function tenantIdFromLocation\\(\\) \\{[\\s\\S]*?\\n\\}/, tenantIdFromLocation);
+  output = output.replace(/function updatePageUrl\\(page, replace = false\\) \\{[\\s\\S]*?\\n\\}/, updatePageUrl);
   return output;
 }
 
