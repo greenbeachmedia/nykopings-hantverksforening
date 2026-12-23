@@ -49,7 +49,6 @@ function rewriteAppRoutes(source) {
   output = output.replace(/function tenantIdFromLocation\(\) \{[\s\S]*?\n\}/, tenantIdFromLocation);
   output = output.replace(/function updatePageUrl\(page, replace = false\) \{[\s\S]*?\n\}/, updatePageUrl);
   output = output.replace("  refreshLucideIcons();\n  lockRolePreviewContent();", "  window.__HYRESADMIN_PORTAL_SYNC__?.();\n  refreshLucideIcons();\n  lockRolePreviewContent();");
-  output = output.replace("  refreshLucideIcons();", "  window.__HYRESADMIN_PORTAL_SYNC__?.();\\n  refreshLucideIcons();");
   output = output
     .replaceAll("./HYRESADMIN%20LOGOS/", "/hyresadmin/HYRESADMIN%20LOGOS/")
     .replaceAll('"/"+pageSlugs.', '"#hyresadmin/"+pageSlugs.')
