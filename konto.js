@@ -178,8 +178,14 @@ async function loadAccount() {
     document.querySelector(".account-actions").hidden=true;return;
   }
   const {data,error}=await client.functions.invoke("admin-users",{body:{action:"portal_data"}});
-  if(error||data?.error){status.textContent=data?.error||"Dina föreningsuppgifter kunde inte hämtas just nu.";return;}
+  if(error||data?.error){
+    const usernameNode=document.querySelector("#account-login-username");
+    if(usernameNode)usernameNode.textContent="Kunde inte hämtas";
+    status.textContent=data?.error||"Dina föreningsuppgifter kunde inte hämtas just nu.";return;
+  }
   portalData=data;
+  const usernameNode=document.querySelector("#account-login-username");
+  if(usernameNode)usernameNode.textContent=data.login_username||accountUser.app_metadata?.login_username||"Användarnamn saknas";
   const viewRoleResult=await client.from("association_user_roles").select("role").eq("user_id",accountUser.id).eq("is_active",true).in("role",["association_admin","master","board"]);
   const viewRoles=viewRoleResult.error?[]:(viewRoleResult.data||[]).map(row=>row.role);
   const canSwitchWorkspace=viewRoles.includes("association_admin")||viewRoles.includes("master");
@@ -195,8 +201,6 @@ async function loadAccount() {
       actions.prepend(link);refreshPortalLucide();
     }
   }
-  const usernameNode=document.querySelector("#account-login-username");
-  if(usernameNode)usernameNode.textContent=accountUser.app_metadata?.login_username||"Inget användarnamn tilldelat";
   if(!data.profile){status.textContent="Ditt konto är inte kopplat till ett personkort. Kontakta föreningen.";return;}
   document.querySelector("#profile-name").value=data.profile.full_name||"";
   document.querySelector("#profile-email").value=data.profile.email||"";
