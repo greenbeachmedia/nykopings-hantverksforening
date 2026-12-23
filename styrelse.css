@@ -1291,3 +1291,17 @@ body.board-workspace-page .board-hyresadmin-person-card .tenant-duration-detail 
 body.board-workspace-page .tenant-detail-badges{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
 body.board-workspace-page .tenant-detail-badges .member-tag{display:inline-flex;padding:5px 9px;border-radius:20px;background:#e8edf4;color:#536a87;font-size:9px;font-weight:700;letter-spacing:.05em}
 @media(max-width:620px){body.board-workspace-page .board-hyresadmin-person-card .member-details{grid-template-columns:1fr;gap:9px}body.board-workspace-page .tenant-detail-badges{align-items:flex-start}}
+
+
+/* Personkort: klickbara kontaktuppgifter och tydlig åldersrad */
+body.board-workspace-page .board-hyresadmin-person-card .person-contact-item{width:fit-content;max-width:100%;text-decoration:none;color:#718075;cursor:pointer}
+body.board-workspace-page .board-hyresadmin-person-card .person-contact-item:hover .person-contact-value{text-decoration:underline;color:#315b43}
+body.board-workspace-page .tenant-detail-hero h2 .tenant-age{vertical-align:middle;margin-left:8px;font-size:13px;font-weight:600;white-space:nowrap}
+body.board-workspace-page .tenant-detail-hero .person-detail-contact{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px}
+body.board-workspace-page .tenant-detail-hero .person-detail-contact a{display:inline-flex;align-items:center;gap:6px;color:#526b59;text-decoration:none;font-size:11px;overflow-wrap:anywhere}
+body.board-workspace-page .tenant-detail-hero .person-detail-contact a:hover{text-decoration:underline}
+body.board-workspace-page .tenant-detail-hero .person-detail-contact svg{width:13px;height:13px;flex:none}
+body.board-workspace-page .board-detail-content .detail-facts a{color:#315b43;text-decoration:none;overflow-wrap:anywhere}
+body.board-workspace-page .board-detail-content .detail-facts a:hover{text-decoration:underline}
+body.board-workspace-page .board-apartment-create-form{margin:0 0 16px}
+body.board-workspace-page .board-apartment-create-form h3{margin:0 0 13px;color:#304638;font:750 13px Manrope,sans-serif}
