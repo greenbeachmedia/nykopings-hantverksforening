@@ -16,7 +16,10 @@ async function bootBoardWorkspace(){
   sidebar?.classList.toggle("is-open",open);
   mobileMenu?.setAttribute("aria-expanded",String(Boolean(open)));
  });
- sidebar?.querySelectorAll(".board-side-link").forEach(link=>link.addEventListener("click",closeMobileMenu));
+ // Fånga alla menylänkar centralt, även interna modullänkar som hanteras av annan kod.
+ document.addEventListener("click",event=>{if(event.target.closest(".board-sidebar .board-side-link"))closeMobileMenu();},true);
+ window.addEventListener("hashchange",closeMobileMenu);
+ window.addEventListener("popstate",closeMobileMenu);
  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMobileMenu();});
  window.addEventListener("resize",()=>{if(window.innerWidth>760)closeMobileMenu();});
  const viewSwitcher=document.querySelector("#board-role-view-switcher");
