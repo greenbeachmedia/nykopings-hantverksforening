@@ -37,6 +37,19 @@ async function loadOriginalHyresadmin(){
   await loadScript("https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/index.js");
   await loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
   window.__HYRESADMIN_EMBEDDED__=true;
+  // Byt endast laddningslogotyp i den inbäddade föreningsvyn; HYRESADMIN behåller sin egen logotyp fristående.
+  const replaceEmbeddedBootLogo=()=>{
+   const image=root.querySelector(".boot-screen img.brand-logo");
+   if(image){
+    image.src="/assets/fabriklogo_black.png";
+    image.alt="Nyköpings Fabriks- och Hantverksförening";
+    image.style.cssText="display:block;width:176px;height:110px;object-fit:contain;background:#fff;padding:10px;border:0;outline:0;box-shadow:none;border-radius:12px;margin:0 auto 18px";
+   }
+  };
+  replaceEmbeddedBootLogo();
+  const bootLogoObserver=new MutationObserver(replaceEmbeddedBootLogo);
+  bootLogoObserver.observe(root,{childList:true,subtree:true});
+
   window.__HYRESADMIN_PORTAL_SYNC__=()=>{const source=document.querySelector("#app-sidebar");const nav=source?.querySelector(".main-nav");const host=document.querySelector("#board-hyresadmin-nav");const footer=source?.querySelector(".sidebar-bottom");const footerHost=document.querySelector("#board-hyresadmin-footer");if(nav&&host&&nav.parentElement!==host)host.replaceChildren(nav);if(footer&&footerHost&&footer.parentElement!==footerHost)footerHost.replaceChildren(footer);source?.setAttribute("aria-hidden","true");document.querySelector("#mobile-nav-toggle")?.setAttribute("hidden","");document.querySelector("#board-hyresadmin-panel")?.classList.add("is-integrated");};
   await import("/hyresadmin/app.js?v=20261223-embedded-portal1");
  })().catch(error=>{
