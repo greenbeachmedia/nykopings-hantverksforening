@@ -119,7 +119,6 @@ async function loadOriginalHyresadmin(){
    }
    document.querySelector("#mobile-nav-toggle")?.setAttribute("hidden","");
    document.querySelector("#board-hyresadmin-panel")?.classList.add("is-integrated");
-   const host=document.querySelector("#board-hyresadmin-nav");
    if(host&&host.dataset.canonicalNavBridge!=="true"){
     host.dataset.canonicalNavBridge="true";
     // Capture before the original buttons' local handlers. This delegates
