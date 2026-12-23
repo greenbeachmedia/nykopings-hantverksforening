@@ -124,7 +124,7 @@ export async function onRequest({ request }) {
       // The old jsDelivr URLs pointed to the association repo, where these files do not exist.
       .replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/greenbeachmedia\/nykopings-hantverksforening@main\/shared-apartment-card\.js(?:\?[^"']*)?/g, '/hyresadmin/shared-apartment-card.js?v=20261223-card-proxy-fix1')
       .replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/greenbeachmedia\/nykopings-hantverksforening@main\/shared-apartment-card\.css(?:\?[^"']*)?/g, '/hyresadmin/shared-apartment-card.css?v=20261223-card-proxy-fix1')
-      .replace(/(?:\\.\\/|)app\\.js(?:\\?[^"']*)?(?=["'])/g, '/hyresadmin/app.js?v=20261223-card-proxy-fix1');
+      .replace(/(?:\.\/|)app\.js(?:\?[^"']*)?(?=["'])/g, '/hyresadmin/app.js?v=20261223-card-proxy-fix1');
     headers.delete("Content-Length");
     headers.delete("Content-Encoding");
     headers.delete("ETag");
