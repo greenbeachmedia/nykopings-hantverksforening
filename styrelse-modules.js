@@ -40,7 +40,7 @@ function renderGlobalSearch(){
  if(q.length<2){host.hidden=true;host.innerHTML="";return;}
  const hits=[],aptById=new Map(state.apartments.map(x=>[x.id,x])),tenantById=new Map(state.tenants.map(x=>[x.id,x])),systems=new Map(state.lockSystems.map(x=>[x.id,x])),spaces=new Map(state.parkingSpaces.map(x=>[x.id,x]));
  const add=(kind,id,title,detail,haystack,openKind=null)=>{
-  if(!String(haystack||"").toLocaleLowerCase("sv-SE").includes(q))return;
+  if(![kind,title,detail,haystack].join(" ").toLocaleLowerCase("sv-SE").includes(q))return;
   hits.push({kind,id,title,detail,openKind});
  };
  if(canViewRegister)state.apartments.forEach(a=>{
