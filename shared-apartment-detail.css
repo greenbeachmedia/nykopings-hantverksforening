@@ -14,3 +14,182 @@
 .shared-apartment-detail-finance .shared-detail-total{padding-left:12px;border-left:1px solid #e8ece6}
 .shared-apartment-detail-finance .shared-detail-total strong{font:700 16px Manrope,sans-serif;color:#294536}
 @media(max-width:600px){.shared-apartment-detail-summary .detail-hero{flex-direction:column}.shared-apartment-detail-summary .detail-hero>.apartment-type{align-self:flex-start}.shared-apartment-detail-finance{grid-template-columns:repeat(2,minmax(0,1fr))}.shared-apartment-detail-finance .shared-detail-total{padding-left:0;border-left:0}}
+
+
+/* Apartment detail in the board portal: use the HYRESADMIN detail-page shell and proportions. */
+body.board-workspace-page .board-detail-overlay{
+ position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-start;justify-content:stretch;
+ padding:0;background:#f7f8f6;overflow-y:auto
+}
+body.board-workspace-page .board-detail-dialog.board-apartment-detail-dialog{
+ position:relative;display:block;width:100%;max-width:none;min-height:100vh;min-height:100dvh;
+ max-height:none;margin:0;padding:28px clamp(16px,4vw,48px) 48px;
+ overflow:visible;border:0;border-radius:0;background:#f7f8f6;box-shadow:none
+}
+body.board-workspace-page .board-apartment-detail-dialog .board-detail-content{
+ width:100%;max-width:1160px;margin:0 auto
+}
+body.board-workspace-page .board-apartment-detail-dialog>.board-edit-close{
+ position:fixed;top:14px;right:18px;z-index:5;width:36px;height:36px;
+ border:1px solid #e3e9e1;border-radius:9px;background:#fff;color:#5b6d5f;
+ box-shadow:0 2px 8px #243b2c12
+}
+body.board-workspace-page .board-apartment-detail-dialog .apartment-detail{
+ display:flex;flex-direction:column;gap:15px
+}
+body.board-workspace-page .board-apartment-detail-dialog .apartment-detail-toolbar{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px
+}
+body.board-workspace-page .board-apartment-detail-dialog .detail-back-button{
+ display:inline-flex;align-items:center;gap:7px;align-self:flex-start;padding:8px 0;
+ border:0;background:transparent;color:#56715e;font:600 11px "DM Sans",sans-serif;cursor:pointer
+}
+body.board-workspace-page .board-apartment-detail-dialog .detail-back-button .lucide{width:15px;height:15px}
+body.board-workspace-page .board-apartment-detail-dialog .shared-apartment-detail-summary{
+ display:grid;gap:14px;margin:0 0 1px
+}
+body.board-workspace-page .board-apartment-detail-dialog .shared-apartment-detail-summary .detail-hero{
+ display:flex;align-items:center;justify-content:space-between;gap:15px;
+ min-width:0;padding:24px;background:#edf2ec;border:1px solid #e1e9df;border-radius:12px
+}
+body.board-workspace-page .board-apartment-detail-dialog .detail-hero .eyebrow{color:#879787}
+body.board-workspace-page .board-apartment-detail-dialog .detail-hero h2{
+ margin:7px 0 4px;color:#294536;font:700 25px Manrope,sans-serif;letter-spacing:normal
+}
+body.board-workspace-page .board-apartment-detail-dialog .detail-hero .detail-property-meta{
+ display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 9px
+}
+body.board-workspace-page .board-apartment-detail-dialog .detail-hero .apartment-spec-badge{
+ display:inline-flex;align-items:center;padding:5px 9px;border:1px solid #dfe7dc;
+ border-radius:7px;background:#fff;color:#526455;font-size:10px;font-weight:650
+}
+body.board-workspace-page .board-apartment-detail-dialog .detail-hero-occupancy{
+ margin-top:9px;color:#294536;font-size:11px;line-height:1.5
+}
+body.board-workspace-page .board-apartment-detail-dialog .apartment-type{
+ flex:none;display:inline-flex;align-items:center;justify-content:center;
+ padding:7px 10px;border-radius:7px;font-size:9px;font-weight:750;letter-spacing:.04em
+}
+body.board-workspace-page .board-apartment-detail-dialog .apartment-type.status-occupied{
+ border:1px solid #dce7da;background:#e8f0e6;color:#3e6948
+}
+body.board-workspace-page .board-apartment-detail-dialog .apartment-type.status-vacant{
+ border:1px solid #eadbb8;background:#f8f0df;color:#92713a
+}
+body.board-workspace-page .board-apartment-detail-dialog .apartment-type.status-notice{
+ border:1px solid #ead8c7;background:#f8eee5;color:#98613e
+}
+body.board-workspace-page .board-apartment-detail-dialog .apartment-type.status-upcoming{
+ border:1px solid #dce2ed;background:#eef1f7;color:#526887
+}
+body.board-workspace-page .board-apartment-detail-dialog .shared-apartment-detail-finance{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+ padding:15px 17px;border:1px solid #e6eae3;border-radius:10px;background:#fff
+}
+body.board-workspace-page .board-apartment-detail-dialog .shared-apartment-detail-finance>div{min-width:0}
+body.board-workspace-page .board-apartment-detail-dialog .shared-apartment-detail-finance span,
+body.board-workspace-page .board-apartment-detail-dialog .shared-apartment-detail-finance strong{
+ display:block;overflow-wrap:anywhere
+}
+body.board-workspace-page .board-apartment-detail-dialog .shared-apartment-detail-finance span{
+ margin-bottom:5px;color:#829087;font-size:10px
+}
+body.board-workspace-page .board-apartment-detail-dialog .shared-apartment-detail-finance strong{
+ color:#344a3a;font-size:13px;font-weight:700
+}
+body.board-workspace-page .board-apartment-detail-dialog .shared-apartment-detail-finance .discount-value{color:#a16c57}
+body.board-workspace-page .board-apartment-detail-dialog .shared-apartment-detail-finance .shared-detail-total{
+ padding-left:12px;border-left:1px solid #e8ece6
+}
+body.board-workspace-page .board-apartment-detail-dialog .shared-apartment-detail-finance .shared-detail-total strong{
+ color:#294536;font:700 16px Manrope,sans-serif
+}
+body.board-workspace-page .board-apartment-detail-dialog .tenant-detail-grid.apartment-detail-sections{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px
+}
+body.board-workspace-page .board-apartment-detail-dialog .apartment-detail-sections>.detail-panel{
+ min-width:0;padding:20px;background:#fff;border:1px solid #e6eae3;border-radius:11px;box-shadow:none
+}
+body.board-workspace-page .board-apartment-detail-dialog .apartment-detail-sections>.detail-panel h3{
+ margin:6px 0 14px;color:#354b3c;font:700 16px Manrope,sans-serif;letter-spacing:normal;text-transform:none
+}
+body.board-workspace-page .board-apartment-detail-dialog .apartment-detail-sections .section-title{
+ display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+body.board-workspace-page .board-apartment-detail-dialog .apartment-detail-sections .section-title p{
+ margin:0;color:#879188;font-size:10px;line-height:1.5
+}
+body.board-workspace-page .board-apartment-detail-dialog .detail-history-row{
+ padding:11px 0;border-bottom:1px solid #edf0ec
+}
+body.board-workspace-page .board-apartment-detail-dialog .detail-history-row:last-child{border-bottom:0}
+body.board-workspace-page .board-apartment-detail-dialog .detail-history-row strong{
+ display:block;color:#405448;font-size:11px
+}
+body.board-workspace-page .board-apartment-detail-dialog .detail-history-row span,
+body.board-workspace-page .board-apartment-detail-dialog .detail-history-row p{
+ margin:4px 0 0;color:#879188;font-size:10px;line-height:1.5
+}
+body.board-workspace-page .board-apartment-detail-dialog .editor-accordion{
+ grid-column:1/-1;min-width:0;margin:0 0 10px;border:1px solid #e6ebe4;
+ border-radius:10px;background:#fff;overflow:hidden
+}
+body.board-workspace-page .board-apartment-detail-dialog .editor-accordion>summary{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;
+ padding:13px 15px;list-style:none;cursor:pointer;background:#fafbf9;color:#344b3b
+}
+body.board-workspace-page .board-apartment-detail-dialog .editor-accordion>summary::-webkit-details-marker{display:none}
+body.board-workspace-page .board-apartment-detail-dialog .editor-accordion>summary::after{
+ content:"＋";flex:none;color:#718575;font-size:17px;font-weight:400
+}
+body.board-workspace-page .board-apartment-detail-dialog .editor-accordion[open]>summary::after{content:"−"}
+body.board-workspace-page .board-apartment-detail-dialog .editor-accordion>summary span{
+ font:700 12px Manrope,sans-serif
+}
+body.board-workspace-page .board-apartment-detail-dialog .editor-accordion>summary small{
+ margin-left:auto;color:#89958b;font-size:10px;text-align:right
+}
+body.board-workspace-page .board-apartment-detail-dialog .editor-accordion-body{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:15px
+}
+body.board-workspace-page .board-apartment-detail-dialog .apartment-board-residents,
+body.board-workspace-page .board-apartment-detail-dialog .linked-contracts-host{
+ grid-column:1/-1;min-width:0
+}
+body.board-workspace-page .board-apartment-detail-dialog .detail-person{
+ display:flex;flex-direction:column;gap:4px;padding:11px 0;border-top:1px solid #edf0ec
+}
+body.board-workspace-page .board-apartment-detail-dialog .detail-person strong{color:#405448;font-size:11px}
+body.board-workspace-page .board-apartment-detail-dialog .detail-person small,
+body.board-workspace-page .board-apartment-detail-dialog .detail-muted{color:#879188;font-size:10px}
+body.board-workspace-page .board-apartment-detail-dialog .apartment-other-info-group h4{
+ margin:0 0 7px;color:#405448;font:700 11px Manrope,sans-serif
+}
+body.board-workspace-page .board-apartment-detail-dialog .apartment-other-info-group p{
+ margin:0;color:#78867c;font-size:11px;line-height:1.5;white-space:pre-wrap
+}
+@media(max-width:700px){
+ body.board-workspace-page .board-detail-dialog.board-apartment-detail-dialog{
+  padding:18px 15px 28px
+ }
+ body.board-workspace-page .board-apartment-detail-dialog>.board-edit-close{top:9px;right:10px}
+ body.board-workspace-page .board-apartment-detail-dialog .apartment-detail-toolbar{padding-right:40px}
+ body.board-workspace-page .board-apartment-detail-dialog .shared-apartment-detail-summary .detail-hero{
+  align-items:flex-start;flex-direction:column;padding:18px
+ }
+ body.board-workspace-page .board-apartment-detail-dialog .apartment-type{align-self:flex-start}
+ body.board-workspace-page .board-apartment-detail-dialog .shared-apartment-detail-finance{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:12px
+ }
+ body.board-workspace-page .board-apartment-detail-dialog .shared-apartment-detail-finance>div{padding:5px}
+ body.board-workspace-page .board-apartment-detail-dialog .shared-apartment-detail-finance .shared-detail-total{
+  padding-left:5px;border-left:0
+ }
+ body.board-workspace-page .board-apartment-detail-dialog .tenant-detail-grid.apartment-detail-sections{
+  grid-template-columns:1fr;gap:11px
+ }
+ body.board-workspace-page .board-apartment-detail-dialog .apartment-detail-sections>.detail-panel{padding:15px}
+ body.board-workspace-page .board-apartment-detail-dialog .editor-accordion-body{
+  grid-template-columns:1fr;padding:13px;gap:12px
+ }
+}
