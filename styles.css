@@ -1136,3 +1136,12 @@
 .account-form .password-toggle:hover{background:#edf2eb;color:var(--forest)}
 .account-form .password-toggle:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
 .account-form .password-toggle svg{width:18px;height:18px}
+
+
+/* Tydlig genväg till styrelsens arbetsyta på Mina sidor */
+.account-board-entry{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:48px;margin-top:18px;padding:13px 19px;border-radius:10px;font-size:13px;font-weight:750;letter-spacing:.01em;box-shadow:0 7px 18px rgba(23,59,50,.13)}
+.account-board-entry .lucide{width:17px;height:17px;flex:0 0 auto}
+.account-board-entry .lucide:last-child{width:15px;height:15px;opacity:.8}
+.account-board-entry:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(23,59,50,.18)}
+.account-board-entry[hidden]{display:none!important}
+@media(max-width:600px){.account-board-entry{width:100%;min-height:50px;margin-top:16px}}
