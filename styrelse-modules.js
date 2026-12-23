@@ -213,7 +213,7 @@ function openRegisterDetail(kind,id){
    tenants:residents.map(x=>x.full_name),emptyOccupancyLabel:status,
    rent,discount,hasParking:parking.length>0,parkingLabel,parkingFee,total:rent-discount+parkingFee,occupancyNotes
   })+'<div class="tenant-detail-grid"><section class="detail-panel"><h3>Hyresuppgifter</h3><div class="detail-facts">'+(terms.length?terms.slice(0,3).map(x=>'<div><small>Gäller från '+esc(x.valid_from||"")+'</small><strong>'+moneyLabel(x.ordinary_rent)+'</strong><span>Grundhyra'+(Number(x.discount_amount)>0?" · rabatt "+moneyLabel(x.discount_amount):"")+'</span></div>').join(""):empty("Inga hyresvillkor hittades."))+'</div></section><section class="detail-panel"><h3>Boendeperioder</h3>'+(periods.length?periods.map(p=>'<div class="detail-history-row"><strong>'+esc(p.start_date||"Startdatum saknas")+'</strong><span>'+esc(p.end_date?"Avslutas "+p.end_date:"Pågående")+'</span><p>'+esc(state.links.filter(l=>l.tenancy_id===p.id).map(l=>(state.tenants.find(t=>t.id===l.tenant_id)||{}).full_name).filter(Boolean).join(", "))+'</p></div>').join(""):empty("Inga boendeperioder registrerade."))+'</section></div>';
-else{
+ }else{
   const links=state.links.filter(l=>l.tenant_id===id).map(l=>({...l,tenancy:state.tenancies.find(t=>t.id===l.tenancy_id)})).filter(x=>x.tenancy).sort((a,b)=>String(b.move_in_date||b.tenancy.start_date||"").localeCompare(String(a.move_in_date||a.tenancy.start_date||"")));
   const active=links.filter(x=>(!x.move_in_date||x.move_in_date<=today)&&(!x.move_out_date||x.move_out_date>=today)&&activeTenancy(x.tenancy));
   const member=state.memberships.filter(m=>m.tenant_id===id&&(!m.start_date||m.start_date<=today)&&(!m.end_date||m.end_date>=today));
