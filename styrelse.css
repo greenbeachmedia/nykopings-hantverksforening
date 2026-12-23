@@ -160,3 +160,12 @@
  .board-apartment-detail-dialog .detail-hero h2{font-size:clamp(20px,5vw,25px);overflow-wrap:anywhere}
  .board-apartment-detail-dialog .detail-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* HYRESADMIN is the sole landing workspace; remove the former portal shell chrome. */
+body.board-workspace-page .topline,body.board-workspace-page>.site-header{display:none!important}
+body.board-workspace-page.board-hyresadmin-active .board-sidebar-brand{padding:18px 22px 14px}
+body.board-workspace-page.board-hyresadmin-active .board-sidebar-brand strong{font:800 17px Manrope,sans-serif;letter-spacing:.04em;color:#294536}
+body.board-workspace-page.board-hyresadmin-active .board-sidebar-brand small{display:none}
+body.board-workspace-page.board-hyresadmin-active .board-sidebar-label{display:none}
+body.board-workspace-page.board-hyresadmin-active .board-sidebar-foot{display:none}
+body.board-workspace-page.board-hyresadmin-active .board-content>.board-topbar{display:none!important}
