@@ -1,0 +1,31 @@
+/* Shared HYRESADMIN apartment card — used by both admin and board workspace */
+.shared-apartment-card{display:flex;flex-direction:column;gap:0;min-width:0;padding:18px 19px 15px;background:#fff;border:1px solid #e1e4dc;border-radius:11px;cursor:pointer;transition:border-color .18s,box-shadow .18s}
+.shared-apartment-card:hover{border-color:#cbd7cc;box-shadow:0 9px 24px #20352b0a}
+.shared-apartment-card:focus-visible{outline:2px solid #789786;outline-offset:2px}
+.shared-apartment-card .apartment-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shared-apartment-card .apartment-number{margin:0;color:#263b30;font:700 22px Manrope,sans-serif;letter-spacing:-.7px}
+.shared-apartment-card .apartment-type{flex:0 0 auto;padding:5px 9px;border-radius:20px;font-size:9px;font-weight:700;white-space:nowrap}
+.shared-apartment-card .apartment-type.status-vacant{background:#f8f0df;color:#987a43}
+.shared-apartment-card .apartment-type.status-notice{background:#f8ece5;color:#98634b}
+.shared-apartment-card .apartment-type.status-upcoming{background:#edf1f8;color:#5d6d91}
+.shared-apartment-card .apartment-type.status-inactive{background:#f0f0ee;color:#777d76}
+.shared-apartment-card .apartment-type.guest{background:#f5ece1;color:#947348}
+.shared-apartment-card .apartment-address{margin:4px 0 15px;min-height:14px;color:#8a968e;font-size:10px;line-height:1.45}
+.shared-apartment-card .apartment-specs{display:flex;flex-wrap:wrap;gap:6px;margin:-8px 0 12px;color:#718075;font-size:10px;font-weight:600}
+.shared-apartment-card .apartment-spec-badge{padding:0;border:0;background:transparent;color:#718075;font-size:10px;font-weight:600}
+.shared-apartment-card .apartment-tenant{display:flex;align-items:center;gap:0;min-width:0;padding:11px 0;border-top:1px solid #eef0ec;border-bottom:1px solid #eef0ec;background:transparent}
+.shared-apartment-card .apartment-tenant-content{width:100%;min-width:0}
+.shared-apartment-card .apartment-tenant-label{display:block;margin-bottom:3px;color:#9aa39c;font-size:9px;font-weight:700;letter-spacing:.08em}
+.shared-apartment-card .apartment-tenant strong{display:block;margin:0;color:#3e5145;font-size:11px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.shared-apartment-card .apartment-occupancy-status{display:grid;gap:3px;margin-top:3px;color:#879188;font-size:10px;line-height:1.4}
+.shared-apartment-card .apartment-finance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 0 12px}
+.shared-apartment-card .apartment-finance>div{min-width:0}
+.shared-apartment-card .apartment-finance span,.shared-apartment-card .apartment-finance strong{display:block;overflow-wrap:anywhere}
+.shared-apartment-card .apartment-finance span{margin-bottom:5px;color:#8b978e;font-size:9px}
+.shared-apartment-card .apartment-finance strong{color:#3e5145;font-size:11px;font-weight:600}
+.shared-apartment-card .apartment-finance .discount-value{color:#a16c57}
+.shared-apartment-card .apartment-total{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid #edf0eb}
+.shared-apartment-card .apartment-total span{color:#77857a;font-size:10px}
+.shared-apartment-card .apartment-total strong{color:#294536;font:700 16px Manrope,sans-serif}
+.shared-apartment-card .apartment-moveout-notice{display:block;margin-top:2px;color:#98634b;font-size:10px}
+@media(max-width:600px){.shared-apartment-card .apartment-finance{grid-template-columns:repeat(2,minmax(0,1fr))}}
