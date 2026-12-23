@@ -217,13 +217,33 @@ function openRegisterDetail(kind,id){
   const sharedModel={
    apartment_number:item.apartment_number,street_address:item.street_address,postal_code:item.postal_code,city:item.city,
    area_sqm:item.area_sqm,rooms:item.rooms,floor:item.floor,
-   tenants:residents.map(x=>({full_name:x.full_name})),previousTenants,
+   tenants:residents.map(x=>({id:x.id,full_name:x.full_name,email:x.email,phone:x.phone})),previousTenants,
    rent:{ordinary_rent:rent,discount_amount:discount},parkingAssignments:parking,
    activeTenancy:occupancy.current,householdMoveOutPlanned:occupancy.notice,
    plannedMoveOuts:occupancy.plannedMoveOuts,futureTenancy:occupancy.future?{start_date:occupancy.future.start_date}:null,
    vacantFrom:occupancy.vacantFrom,website_published:false,available_from:null,website_description:"",
    storageUnits:state.storageUnits?.filter(x=>x.apartment_id===id)||[],notes:item.notes||""
   };
+
+  const rentHistoryRows=terms.map((term,index)=>{
+   const older=terms[index+1],amount=Number(term.ordinary_rent||0),change=older?amount-Number(older.ordinary_rent||0):null;
+   const pct=older&&Number(older.ordinary_rent)?change/Number(older.ordinary_rent)*100:null;
+   return '<tr><td>'+esc(date(term.valid_from))+'</td><td>'+moneyLabel(amount)+'</td><td>'+(change===null?'Startvärde':(change>=0?'+':'')+moneyLabel(change))+'</td><td>'+(pct===null?'—':(pct>=0?'+':'')+pct.toLocaleString('sv-SE',{maximumFractionDigits:2})+'%')+'</td></tr>';
+  }).join('');
+  const oldest=Number(terms[terms.length-1]?.ordinary_rent||0),latest=Number(terms[0]?.ordinary_rent||0),change=latest-oldest,pct=oldest?change/oldest*100:0;
+  const rentHistoryHtml=terms.length?'<div class="rent-history-summary"><div><span>Förändring sedan första registreringen</span><strong>'+(change>=0?'+':'')+moneyLabel(change)+'</strong></div><div><span>Total utveckling</span><strong>'+(pct>=0?'+':'')+pct.toLocaleString('sv-SE',{maximumFractionDigits:2})+'%</strong></div><div><span>Registrerade hyresperioder</span><strong>'+terms.length+'</strong></div></div><div class="rent-table-wrap"><table class="rent-table"><thead><tr><th>Gäller från</th><th>Grundhyra</th><th>Förändring</th><th>Procent</th></tr></thead><tbody>'+rentHistoryRows+'</tbody></table></div><p class="rent-warning">Statistiken gäller endast grundhyran. Individuella rabatter och parkering ingår inte.</p>':'<div class="empty-state compact-empty"><p>Ingen hyreshistorik registrerad ännu.</p></div>';
+  const cohabitantsHtml=(residents.length?residents.map(person=>'<article class="detail-person"><strong>'+esc(person.full_name)+'</strong><small>Nuvarande boende</small>'+(person.email?'<a href="mailto:'+encodeURIComponent(person.email)+'">'+esc(person.email)+'</a>':'')+(person.phone?'<a href="tel:'+encodeURIComponent(person.phone)+'">'+esc(person.phone)+'</a>':'')+'</article>').join(''):'<p class="detail-muted">Ingen aktiv hyresgäst registrerad.</p>')+'<div class="apartment-board-periods"><h4>Boendeperioder</h4>'+(periods.length?periods.map(period=>'<div class="detail-history-row"><strong>'+esc(date(period.start_date))+'</strong><span>'+esc(period.end_date?'Avslutas '+date(period.end_date):'Pågående')+'</span><p>'+esc(state.links.filter(l=>l.tenancy_id===period.id).map(l=>(state.tenants.find(t=>t.id===l.tenant_id)||{}).full_name).filter(Boolean).join(', '))+'</p></div>').join(''):'<p class="detail-muted">Inga boendeperioder registrerade.</p>')+'</div>';
+  const contractHtml='<p class="detail-muted">Hämtar registrerade kontrakt…</p>';
+  const systems=canManageKeys?state.lockSystems.filter(system=>system.apartment_id===id):[];
+  const keysHtml=canManageKeys?(systems.length?systems.map(system=>{
+   const items=state.keyItems.filter(key=>key.lock_system_id===system.id);
+   return '<section class="apartment-key-group"><h4>'+esc(system.system_name)+'</h4>'+(items.length?items.map(key=>'<div class="detail-history-row"><strong>'+esc(key.item_type==='tag'?'Tagg':key.item_type==='code'?'Portkod':'Nyckel')+'</strong><span>'+esc(key.marking||'Märkning saknas')+'</span><small>'+esc(state.tenants.find(person=>person.id===key.tenant_id)?.full_name||'Ej personkopplad')+'</small></div>').join(''):'<p class="detail-muted">Inga nycklar eller taggar registrerade.</p>')+'</section>';
+  }).join(''):'<p class="detail-muted">Inga nyckelsystem registrerade.</p>'):'<p class="detail-muted">Nyckeluppgifter visas endast för behöriga roller.</p>';
+  sharedModel.website_published=Boolean(item.website_published);
+  sharedModel.available_from=item.available_from||null;
+  sharedModel.website_description=item.website_description||'';
+  sharedModel.notes=item.notes||'';
+  sharedModel.detailSlots={rentHistory:rentHistoryHtml,cohabitants:cohabitantsHtml,contracts:contractHtml,keys:keysHtml};
   body=window.HyresadminApartmentDetail.renderFull(sharedModel,{
    escapeHtml:esc,displaySwedishDate:value=>value?new Date(value+"T12:00:00").toLocaleDateString("sv-SE"): "",
    money:moneyLabel,hasPermission:()=>false,storageTextForApartment:()=> ""
@@ -313,12 +333,12 @@ async function load(){
  $("#lagenheter").hidden=!canManageRegister;$("#nycklar").hidden=!canManageKeys;document.querySelector('[data-board-page="nycklar"]')?.toggleAttribute("hidden",!canManageKeys);
  $("#hyresgaster").hidden=!canManageRegister;$("#medlemmar").hidden=!canManageRegister;document.querySelector('[data-board-page="medlemmar"]')?.toggleAttribute("hidden",!canManageRegister);
  const tasks=[
- safeQuery(canManageRegister?db.from("apartments").select("id,apartment_number,apartment_type,street_address,postal_code,city,is_active,area_sqm,rooms,floor").order("street_address").order("apartment_number"):db.rpc("get_key_register_apartment_labels"),"#board-apartments-list","Lägenhetsregistret"),
+ safeQuery(canManageRegister?db.from("apartments").select("id,apartment_number,apartment_type,street_address,postal_code,city,is_active,area_sqm,rooms,floor,notes,website_published,available_from,website_description").order("street_address").order("apartment_number"):db.rpc("get_key_register_apartment_labels"),"#board-apartments-list","Lägenhetsregistret"),
  safeQuery(db.from("tenants").select("id,full_name,email,phone,birth_date").order("full_name"),"#board-tenants-list","Hyresgästregistret"),
  safeQuery(db.from("tenancies").select("id,apartment_id,start_date,end_date").order("start_date",{ascending:false}),"#board-apartments-list","Boendeperioder"),
  safeQuery(db.from("tenancy_tenants").select("tenancy_id,tenant_id,is_primary_contact,move_in_date,move_out_date"),"#board-apartments-list","Boendekopplingar"),
   safeQuery(db.from("memberships").select("tenant_id,start_date,end_date"),"#board-tenants-list","Medlemskap"),
-  safeQuery(db.from("rent_terms").select("apartment_id,valid_from,valid_to,ordinary_rent,discount_amount").lte("valid_from",new Date().toISOString().slice(0,10)).or("valid_to.is.null,valid_to.gte."+new Date().toISOString().slice(0,10)).order("valid_from",{ascending:false}),"#board-apartments-list","Hyresvillkor"),
+  safeQuery(db.from("rent_terms").select("apartment_id,valid_from,valid_to,ordinary_rent,discount_amount").order("valid_from",{ascending:false}),"#board-apartments-list","Hyresvillkor"),
  safeQuery(db.from("parking_assignments").select("id,tenant_id,apartment_id,parking_space_id,monthly_fee,valid_from,valid_to"),"#board-apartments-list","Parkeringskopplingar"),
  safeQuery(db.from("parking_spaces").select("id,parking_number,space_type"),"#board-apartments-list","Parkeringsplatser"),
  canManageKeys?safeQuery(db.from("apartment_keys").select("id,apartment_id,key_number").order("key_number"),"#board-keys-list","Lägenhetsnycklar"):Promise.resolve([]),
