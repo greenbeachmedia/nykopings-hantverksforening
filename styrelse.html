@@ -109,8 +109,17 @@ body.board-hyresadmin-active .board-hyresadmin-panel .app-footer{padding:14px cl
 body.board-hyresadmin-active .board-sidebar-links{min-width:0}
 body.board-hyresadmin-active #board-hyresadmin-launch{display:none!important}
 @media(max-width:760px){
- body.board-hyresadmin-active .board-content{padding:0 12px 18px}
- body.board-hyresadmin-active .board-hyresadmin-panel .page-content{padding:20px 2px 30px}
+ /* Match canonical HYRESADMIN mobile gutters; avoid nested portal padding. */
+ body.board-hyresadmin-active .board-content{padding:0 0 18px}
+ body.board-hyresadmin-active .board-hyresadmin-panel .page-content{
+   width:100%;max-width:100%;
+   padding:20px clamp(14px,4vw,20px) calc(30px + env(safe-area-inset-bottom));
+ }
+ body.board-hyresadmin-active .board-hyresadmin-panel .page-content>*{min-width:0;max-width:100%}
+ body.board-hyresadmin-active .board-hyresadmin-panel .page-content .apartment-detail-sections,
+ body.board-hyresadmin-active .board-hyresadmin-panel .page-content .tenant-detail-grid{
+   grid-template-columns:minmax(0,1fr)!important;
+ }
  .board-hyresadmin-nav .main-nav{max-height:48vh}
 }
 </style>
