@@ -27,7 +27,7 @@ function rewriteAppRoutes(source) {
 }`;
   const tenantIdFromLocation = `function tenantIdFromLocation() {
   const pathname = window.location.pathname;
-  const route = pathname === "/hyresadmin" ? "/" : pathname.startsWith("/hyresadmin/") ? pathname.slice("/hyresadmin".length) : (window.location.hash.startsWith("#hyresadmin") ? window.location.hash.slice("#hyresadmin".length) : "/");
+  const route = pathname === "/styrelse" ? "/" : pathname.startsWith("/styrelse/") ? pathname.slice("/styrelse".length) : pathname === "/hyresadmin" ? "/" : pathname.startsWith("/hyresadmin/") ? pathname.slice("/hyresadmin".length) : (window.location.hash.startsWith("#hyresadmin") ? window.location.hash.slice("#hyresadmin".length) : "/");
   const parts=route.split("/").filter(Boolean);
   if(parts[0]==="register"&&["hyresgaster","losa-kort"].includes(parts[1])&&parts.length>2)return decodeURIComponent(parts[2]);
   return ["hyresgaster","losa-kort"].includes(parts[0])?decodeURIComponent(parts[1] || "") || null:null;
