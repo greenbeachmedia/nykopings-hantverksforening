@@ -6,23 +6,16 @@ const PREFIX = "/hyresadmin";
 
 function rewriteAppRoutes(source) {
   let output = source;
-  const start = output.indexOf("const pagePaths = {");
-  if (start !== -1) {
-    const end = output.indexOf("\n};", start);
-    if (end !== -1) {
-      const block = output.slice(start, end + 3).replace(/:\s*"\/(?!\/)([^"]*)"/g, ': "/hyresadmin/$1"');
-      output = output.slice(0, start) + block + output.slice(end + 3);
-    }
-  }
-
   // Parse the HYRESADMIN route after removing the proxy prefix.
   output = output.replace(
     /window\.location\.pathname\.split\("\/"\)\.filter\(Boolean\)/g,
     'window.location.pathname.replace(/^\\/hyresadmin\\/?/, "/").split("/").filter(Boolean)'
   );
 
-  // Keep history navigation and deep links inside the proxied app.
+  // Prefix generated navigation URLs, while keeping pagePaths canonical so
+  // the app's internal route lookup continues to use its original paths.
   output = output
+    .replace('let path = pagePaths[page] || pagePaths.overview;', 'let path = "/hyresadmin" + (pagePaths[page] || pagePaths.overview);')
     .replaceAll('"/"+pageSlugs.', '"/hyresadmin/"+pageSlugs.')
     .replaceAll('"/"+base', '"/hyresadmin/"+base')
     .replaceAll('"/register/"+base', '"/hyresadmin/register/"+base');
