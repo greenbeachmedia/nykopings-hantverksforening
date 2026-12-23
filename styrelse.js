@@ -8,7 +8,7 @@ function showBoardSection(page){
  const panels=[...document.querySelectorAll("#board-app > [data-board-panel]")];
  const isHyresadmin=page==="hyresadmin";
  document.body.classList.toggle("board-hyresadmin-active",isHyresadmin);
- const navHost=document.querySelector("#board-hyresadmin-nav");if(navHost)navHost.hidden=!isHyresadmin;
+ const navHost=document.querySelector("#board-hyresadmin-nav");if(navHost)navHost.hidden=!isHyresadmin;const footerHost=document.querySelector("#board-hyresadmin-footer");if(footerHost)footerHost.hidden=!isHyresadmin;
  overview.forEach(el=>el.hidden=isHyresadmin);
  panels.forEach(el=>el.hidden=isHyresadmin || el.dataset.boardPanel!==page);
  if(hyresadmin)hyresadmin.hidden=!isHyresadmin;
