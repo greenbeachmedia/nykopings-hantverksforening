@@ -356,15 +356,15 @@ function renderArvodes(){
  setHtml("#board-arvodes-list",html||empty("Du har inga registrerade arvodesposter ännu."));
 }
 function showBoardPage(page){
- const allowed=["oversikt","nycklar","lagenheter","hyresgaster","medlemmar","arvoden","styrelseinfo","anslag","bostadskö","utveckling"];
+ const allowed=["oversikt","hyresadmin","nycklar","lagenheter","hyresgaster","medlemmar","arvoden","styrelseinfo","anslag","bostadskö","utveckling"];
  if(!allowed.includes(page))page="oversikt";
  if(["lagenheter","hyresgaster","medlemmar"].includes(page)&&!canManageRegister)page="oversikt";
  if(page==="nycklar"&&!canManageKeys)page="oversikt";
  const overview=page==="oversikt";
  ["#board-overview-welcome","#board-overview-heading","#register"].forEach(sel=>{const el=$(sel);if(el)el.hidden=!overview;});
- document.querySelectorAll("[data-board-panel]").forEach(el=>{el.hidden=el.dataset.boardPanel!==page;});
+ document.querySelectorAll("[data-board-panel]").forEach(el=>{el.hidden=el.id==="board-hyresadmin-panel"?page!=="hyresadmin":el.dataset.boardPanel!==page;});
  document.querySelectorAll("[data-board-page]").forEach(el=>{const active=el.dataset.boardPage===page;el.classList.toggle("active",active);if(active)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");});
- const titles={oversikt:"Styrelsens arbetsyta",nycklar:"Nyckelregister",lagenheter:"Lägenhetsregister",hyresgaster:"Hyresgästregister",arvoden:"Mina arvodeskort",styrelseinfo:"Styrelseinformation",anslag:"Anslag och information","bostadskö":"Bostadskö",utveckling:"Utvecklingsplan"};
+ const titles={oversikt:"Styrelsens arbetsyta",hyresadmin:"HYRESADMIN",nycklar:"Nyckelregister",lagenheter:"Lägenhetsregister",hyresgaster:"Hyresgästregister",arvoden:"Mina arvodeskort",styrelseinfo:"Styrelseinformation",anslag:"Anslag och information","bostadskö":"Bostadskö",utveckling:"Utvecklingsplan"};
  const heading=document.querySelector(".board-topbar h1");if(heading)heading.textContent=titles[page]||titles.oversikt;
  if(page!=="oversikt")history.replaceState(null,"","#"+page);else history.replaceState(null,"",location.pathname);
  window.lucide?.createIcons?.();
