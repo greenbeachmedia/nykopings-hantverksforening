@@ -114,29 +114,36 @@ function renderApartments(){
   },"data-open-apartment");
  }).join("");
  setHtml("#board-apartments-list",html||empty(q?"Inga lägenheter matchar sökningen.":"Inga lägenheter matchar filtreringen."));
- // Use pointer-up for touch screens and click for mouse/keyboard. Some mobile
- // browsers delay or suppress synthetic click events on article-based cards.
+ // Delegate from the document in capture phase so taps still work if a
+ // nested element or mobile browser prevents the card's own click handler.
  document.querySelectorAll("#board-apartments-list [data-open-apartment]").forEach(card=>{
   card.setAttribute("role","button");card.setAttribute("tabindex","0");
-  let lastOpenAt=0;
-  const activate=event=>{
-   if(event?.target?.closest?.("[data-edit-apartment]"))return;
-   const now=Date.now();
-   if(now-lastOpenAt<650)return;
-   lastOpenAt=now;
-   event?.preventDefault?.();event?.stopPropagation?.();
-   const apartmentId=card.getAttribute("data-open-apartment");
-   if(apartmentId)openRegisterDetail("apartment",apartmentId);
-  };
-  card.addEventListener("pointerup",event=>{
-   if(event.pointerType==="touch"||event.pointerType==="pen")activate(event);
-  });
-  card.addEventListener("click",activate);
-  card.addEventListener("keydown",event=>{
-   if(event.key!=="Enter"&&event.key!==" ")return;
-   activate(event);
-  });
  });
+ if(!window.__boardApartmentTapHandler){
+  window.__boardApartmentTapHandler=true;
+  let lastApartmentOpen={id:"",at:0};
+  const activateApartmentCard=event=>{
+   const card=event.target?.closest?.("#board-apartments-list [data-open-apartment]");
+   if(!card||event.target?.closest?.("[data-edit-apartment]"))return;
+   const apartmentId=card.getAttribute("data-open-apartment");
+   if(!apartmentId)return;
+   const now=Date.now();
+   if(lastApartmentOpen.id===apartmentId&&now-lastApartmentOpen.at<800)return;
+   lastApartmentOpen={id:apartmentId,at:now};
+   event.preventDefault?.();
+   event.stopPropagation?.();
+   openRegisterDetail("apartment",apartmentId);
+  };
+  document.addEventListener("pointerup",event=>{
+   if(event.pointerType==="touch"||event.pointerType==="pen")activateApartmentCard(event);
+  },true);
+  document.addEventListener("click",activateApartmentCard,true);
+  document.addEventListener("keydown",event=>{
+   if(event.key!=="Enter"&&event.key!==" ")return;
+   const card=event.target?.closest?.("#board-apartments-list [data-open-apartment]");
+   if(card){event.preventDefault();activateApartmentCard(event);}
+  },true);
+ }
  window.lucide?.createIcons?.();
 }
 
