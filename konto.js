@@ -185,6 +185,26 @@ async function loadAccount() {
     Array.from(dashboard.children).forEach(node=>{if(node!==resetPanel)node.hidden=true;});
     document.querySelector(".account-actions").hidden=true;return;
   }
+  // Styrelseåtkomst ska inte vara beroende av att Mina sidor kan läsa boendeuppgifter.
+  // Kontrollera rollerna separat innan portal_data hämtas, så att länken finns även vid serverfel.
+  const viewRoleResult=await client.from("association_user_roles").select("role").eq("user_id",accountUser.id).eq("is_active",true).in("role",["association_admin","master","board"]);
+  const viewRoles=viewRoleResult.error?[]:(viewRoleResult.data||[]).map(row=>row.role);
+  const canSwitchWorkspace=viewRoles.includes("association_admin")||viewRoles.includes("master");
+  const switcher=document.querySelector("#role-view-switcher");
+  if(switcher)switcher.hidden=!canSwitchWorkspace;
+  if(!viewRoleResult.error&&viewRoles.some(role=>["board","master","association_admin"].includes(role))){
+    const actions=document.querySelector(".account-actions");
+    if(actions&&!document.querySelector("#open-board-workspace")){
+      const link=document.createElement("a");
+      link.id="open-board-workspace";
+      link.className="button button-dark";
+      link.href="styrelse.html";
+      link.innerHTML='<i data-lucide="layout-dashboard"></i> Öppna styrelsens arbetsyta';
+      actions.prepend(link);
+      refreshPortalLucide();
+    }
+  }
+
   const portalRequest=client.functions.invoke("admin-users",{body:{action:"portal_data"}});
   const portalTimeout=new Promise(resolve=>setTimeout(()=>resolve({
     data:{error:"Servern svarar inte på boendeförfrågan ännu. Försök igen om en liten stund."},
@@ -207,21 +227,6 @@ async function loadAccount() {
   portalData=data;
   const usernameNode=document.querySelector("#account-login-username");
   if(usernameNode)usernameNode.textContent=data.login_username||accountUser.app_metadata?.login_username||"Användarnamn saknas";
-  const viewRoleResult=await client.from("association_user_roles").select("role").eq("user_id",accountUser.id).eq("is_active",true).in("role",["association_admin","master","board"]);
-  const viewRoles=viewRoleResult.error?[]:(viewRoleResult.data||[]).map(row=>row.role);
-  const canSwitchWorkspace=viewRoles.includes("association_admin")||viewRoles.includes("master");
-  const switcher=document.querySelector("#role-view-switcher");
-  if(switcher)switcher.hidden=!canSwitchWorkspace;
-  const boardRoleResult={data:viewRoles.some(role=>["board","master","association_admin"].includes(role))?[{role:"board"}]:[],error:null};
-  if(!boardRoleResult.error&&boardRoleResult.data?.length){
-    const actions=document.querySelector(".account-actions");
-    if(actions&&!document.querySelector("#open-board-workspace")){
-      const link=document.createElement("a");
-      link.id="open-board-workspace";link.className="button button-dark";link.href="styrelse.html";
-      link.innerHTML='<i data-lucide="layout-dashboard"></i> Öppna styrelsens arbetsyta';
-      actions.prepend(link);refreshPortalLucide();
-    }
-  }
   if(!data.profile){status.textContent="Ditt konto är inte kopplat till ett personkort. Kontakta föreningen.";return;}
   document.querySelector("#profile-name").value=data.profile.full_name||"";
   document.querySelector("#profile-email").value=data.profile.email||"";
