@@ -108,11 +108,34 @@ async function loadOriginalHyresadmin(){
    }
    document.querySelector("#mobile-nav-toggle")?.setAttribute("hidden","");
    document.querySelector("#board-hyresadmin-panel")?.classList.add("is-integrated");
+   const host=document.querySelector("#board-hyresadmin-nav");
+   if(host&&host.dataset.canonicalNavBridge!=="true"){
+    host.dataset.canonicalNavBridge="true";
+    // Capture before the original buttons' local handlers. This delegates
+    // navigation through the guarded HYRESADMIN bridge after the menu is moved.
+    host.addEventListener("click",event=>{
+     const control=event.target.closest(".nav-link[data-page], .nav-section-toggle[data-nav-toggle]");
+     if(!control||!host.contains(control))return;
+     event.preventDefault();
+     event.stopPropagation();
+     event.stopImmediatePropagation();
+     const api=window.__HYRESADMIN_NAV__;
+     if(control.matches(".nav-link[data-page]")){
+      const navigated=api?.navigate?.(control.dataset.page);
+      if(navigated){
+       document.querySelector(".board-sidebar")?.classList.remove("is-open");
+       document.querySelector("#board-mobile-menu-toggle")?.setAttribute("aria-expanded","false");
+      }
+     }else{
+      api?.toggleSection?.(control.dataset.navToggle);
+     }
+    },true);
+   }
   };
   window.__HYRESADMIN_PORTAL_SYNC__=syncCanonicalNavigation;
   const canonicalNavObserver=new MutationObserver(syncCanonicalNavigation);
   canonicalNavObserver.observe(root,{childList:true,subtree:true});
-  await import("/hyresadmin/app.js?v=20261223-card-proxy-fix1");
+  await import("/hyresadmin/app.js?v=20261224-embedded-nav-bridge1");
   syncCanonicalNavigation();
  })().catch(error=>{
   const root=document.querySelector("#app");
