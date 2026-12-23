@@ -63,7 +63,7 @@ function renderGlobalSearch(){
  state.parkingAssignments.forEach(p=>{
   const space=spaces.get(p.parking_space_id)||{},a=aptById.get(p.apartment_id)||{},t=tenantById.get(p.tenant_id)||{};
   const title=(space.space_type==="garage"?"Garage":space.space_type==="carport"?"Carport":"P-plats")+" "+(space.parking_number||"");
-  add("Parkering",p.id,title,[a.street_address,a.apartment_number?"Lgh "+a.apartment_number:"",p.monthly_fee?p.monthly_fee+" kr/mån":""].filter(Boolean).join(" · "),[title,a.street_address,a.apartment_number,t.full_name,p.monthly_fee].join(" "),"apartment");
+  add("Parkering",p.apartment_id||p.id,title,[a.street_address,a.apartment_number?"Lgh "+a.apartment_number:"",p.monthly_fee?p.monthly_fee+" kr/mån":""].filter(Boolean).join(" · "),[title,a.street_address,a.apartment_number,t.full_name,p.monthly_fee].join(" "),p.apartment_id?"apartment":null);
  });
  state.notices.forEach(x=>add("Styrelsemeddelande",x.id,x.title||"Meddelande",x.created_at?new Date(x.created_at).toLocaleDateString("sv-SE"):"",[x.title,x.body].join(" "),null));
  state.documents.forEach(x=>add("Styrelsedokument",x.id,x.title||x.file_name||"Dokument",[x.category,x.description].filter(Boolean).join(" · "),[x.title,x.file_name,x.category,x.description].join(" "),null));
