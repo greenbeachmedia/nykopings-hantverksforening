@@ -317,7 +317,7 @@ function openEdit(kind,id){
  if(!item||!canManageRegister)return;
  const fields=kind==="apartment"?[
   ["street_address","Adress","text"],["apartment_number","Lägenhetsnummer","text"],["postal_code","Postnummer","text"],["city","Ort","text"],["area_sqm","Yta (m²)","number"],["rooms","Antal rum","number"],["floor","Våningsplan","number"]
- ]:[["full_name","Namn","text"],["email","E-post","email"],["phone","Telefon","tel"]];
+ ]:[["full_name","Namn","text"],["email","E-post","email"],["phone","Telefon","tel"],["birth_date","Födelsedatum","date"]];
  const overlay=document.createElement("div");overlay.className="board-edit-overlay";
  overlay.innerHTML='<section class="board-edit-dialog" role="dialog" aria-modal="true"><button type="button" class="board-edit-close" aria-label="Stäng">×</button><span class="board-kicker">REGISTER</span><h2>'+(kind==="apartment"?"Redigera lägenhet":"Redigera hyresgäst")+'</h2><form id="board-edit-form">'+fields.map(f=>'<label>'+f[1]+'<input name="'+f[0]+'" type="'+f[2]+'" value="'+esc(item[f[0]]??"")+'"></label>').join("")+'<div class="board-edit-actions"><button type="button" class="board-edit-cancel">Avbryt</button><button type="submit" class="board-edit-save">Spara ändringar</button></div><p class="board-edit-feedback" role="status"></p></form></section>';
  document.body.appendChild(overlay);
