@@ -58,8 +58,29 @@ async function loadOriginalHyresadmin(){
   const bootLogoObserver=new MutationObserver(replaceEmbeddedBootLogo);
   bootLogoObserver.observe(root,{childList:true,subtree:true});
 
-  window.__HYRESADMIN_PORTAL_SYNC__=()=>{const source=document.querySelector("#app-sidebar");const nav=source?.querySelector(".main-nav");const host=document.querySelector("#board-hyresadmin-nav");const footer=source?.querySelector(".sidebar-bottom");const footerHost=document.querySelector("#board-hyresadmin-footer");if(nav&&host&&nav.parentElement!==host)host.replaceChildren(nav);if(footer&&footerHost&&footer.parentElement!==footerHost)footerHost.replaceChildren(footer);source?.setAttribute("aria-hidden","true");document.querySelector("#mobile-nav-toggle")?.setAttribute("hidden","");document.querySelector("#board-hyresadmin-panel")?.classList.add("is-integrated");};
-  await import("/hyresadmin/app.js?v=20261223-embedded-portal1");
+  // Flytta originalets meny och sidfot när HYRESADMIN faktiskt har renderat dem.
+  // Originalappen renderar om sin sidebar vid sidbyten, därför bevakar vi #app.
+  const syncCanonicalNavigation=()=>{
+   const source=root.querySelector("#app-sidebar");
+   const nav=source?.querySelector(".main-nav");
+   const host=document.querySelector("#board-hyresadmin-nav");
+   const footer=source?.querySelector(".sidebar-bottom");
+   const footerHost=document.querySelector("#board-hyresadmin-footer");
+   if(nav&&host&&nav.parentElement!==host)host.replaceChildren(nav);
+   if(footer&&footerHost&&footer.parentElement!==footerHost)footerHost.replaceChildren(footer);
+   if(source){
+    source.setAttribute("aria-hidden","true");
+    source.querySelector(".sidebar-brand")?.setAttribute("hidden","");
+    source.querySelector(".workspace-label")?.setAttribute("hidden","");
+   }
+   document.querySelector("#mobile-nav-toggle")?.setAttribute("hidden","");
+   document.querySelector("#board-hyresadmin-panel")?.classList.add("is-integrated");
+  };
+  window.__HYRESADMIN_PORTAL_SYNC__=syncCanonicalNavigation;
+  const canonicalNavObserver=new MutationObserver(syncCanonicalNavigation);
+  canonicalNavObserver.observe(root,{childList:true,subtree:true});
+  await import("/hyresadmin/app.js?v=20261223-embedded-portal2");
+  syncCanonicalNavigation();
  })().catch(error=>{
   const root=document.querySelector("#app");
   if(root)root.innerHTML='<div class="board-error">HYRESADMIN kunde inte starta. Ladda om sidan och försök igen. '+String(error.message||error)+'</div>';
