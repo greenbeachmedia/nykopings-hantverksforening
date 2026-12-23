@@ -201,3 +201,33 @@
  .board-global-search-results{left:10px;right:10px;max-height:55vh}
  .board-global-search-result{padding:12px 10px}
 }
+
+
+/* Mobilmeny: samma utskjutande sidopanel och beteende som HYRESADMIN. */
+body.board-workspace-page.board-menu-open{overflow:hidden}
+body.board-workspace-page .board-mobile-menu-backdrop{display:none}
+body.board-workspace-page .board-mobile-menu-close{display:none}
+@media(max-width:760px){
+ body.board-workspace-page .board-shell{overflow:visible}
+ body.board-workspace-page .board-sidebar{
+  position:fixed;z-index:1000;inset:0 auto 0 0;width:min(86vw,330px);height:100dvh;max-height:100dvh;
+  min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:12px;
+  padding:20px 16px 16px;overflow-y:auto;overscroll-behavior:contain;
+  border:0;border-radius:0 14px 14px 0;box-shadow:18px 0 50px rgba(16,39,29,.22);
+  transform:translateX(-110%);transition:transform .24s ease;background:#183c31;
+ }
+ body.board-workspace-page .board-sidebar.mobile-open{transform:translateX(0)}
+ body.board-workspace-page .board-sidebar-brand{grid-column:auto;padding:0 2px 20px;min-height:48px;flex:0 0 auto}
+ body.board-workspace-page .board-mobile-menu-close{display:grid;place-items:center;margin-left:auto;flex:0 0 40px;width:40px;height:40px;padding:0;border:1px solid #ffffff30;border-radius:10px;background:#ffffff10;color:#fff;cursor:pointer}
+ body.board-workspace-page .board-mobile-menu-close .lucide{width:20px;height:20px}
+ body.board-workspace-page .board-mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;width:auto;min-height:40px;padding:0 12px;border:1px solid #dfe6de;border-radius:9px;background:#f8faf7;color:#183c31;font:700 12px Manrope,sans-serif}
+ body.board-workspace-page .board-sidebar-links{display:flex;flex-direction:column;gap:4px;min-width:0;overflow:visible}
+ body.board-workspace-page .board-sidebar-links .board-sidebar-label{display:block;padding:12px 10px 6px}
+ body.board-workspace-page .board-sidebar-links .board-side-link{display:flex;width:100%;margin:0;padding:10px 12px;min-height:44px;font-size:12px}
+ body.board-workspace-page .board-sidebar-links .board-sidebar-foot{display:block;margin-top:auto;padding:16px 9px 0}
+ body.board-workspace-page .board-mobile-menu-backdrop:not([hidden]){display:block;position:fixed;z-index:999;inset:0;background:rgba(20,37,29,.80);backdrop-filter:blur(2px)}
+ body.board-workspace-page .board-topbar{position:sticky;top:0;z-index:15;justify-content:flex-start;gap:10px}
+ body.board-workspace-page .board-topbar>div:first-of-type{min-width:0;flex:1}
+ body.board-workspace-page .board-user{flex:0 0 auto}
+}
+@media(prefers-reduced-motion:reduce){body.board-workspace-page .board-sidebar{transition:none}}

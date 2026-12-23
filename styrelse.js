@@ -8,15 +8,29 @@ async function bootBoardWorkspace(){
  if(session.user?.app_metadata?.portal_disabled===true||session.user?.app_metadata?.must_change_password===true){window.location.replace("konto.html");return;}
  const {data:roles,error}=await client.from("association_user_roles").select("role").eq("user_id",session.user.id).eq("is_active",true).in("role",["board","master","association_admin"]);
  if(error||!roles?.length){showDenied();return;}
- const sidebar=document.querySelector(".board-sidebar");
+ const sidebar=document.querySelector("#board-sidebar");
  const mobileMenu=document.querySelector("#board-mobile-menu-toggle");
- const closeMobileMenu=()=>{sidebar?.classList.remove("is-open");mobileMenu?.setAttribute("aria-expanded","false");};
+ const mobileMenuClose=document.querySelector("#board-mobile-menu-close");
+ const menuBackdrop=document.querySelector("#board-mobile-menu-backdrop");
+ const closeMobileMenu=()=>{
+  sidebar?.classList.remove("mobile-open");
+  menuBackdrop?.setAttribute("hidden","");
+  mobileMenu?.setAttribute("aria-expanded","false");
+  document.body.classList.remove("board-menu-open");
+ };
+ const openMobileMenu=()=>{
+  sidebar?.classList.add("mobile-open");
+  menuBackdrop?.removeAttribute("hidden");
+  mobileMenu?.setAttribute("aria-expanded","true");
+  document.body.classList.add("board-menu-open");
+ };
  mobileMenu?.addEventListener("click",()=>{
-  const open=!sidebar?.classList.contains("is-open");
-  sidebar?.classList.toggle("is-open",open);
-  mobileMenu?.setAttribute("aria-expanded",String(Boolean(open)));
+  if(sidebar?.classList.contains("mobile-open"))closeMobileMenu();
+  else openMobileMenu();
  });
- // Fånga alla menylänkar centralt, även interna modullänkar som hanteras av annan kod.
+ mobileMenuClose?.addEventListener("click",closeMobileMenu);
+ menuBackdrop?.addEventListener("click",closeMobileMenu);
+ // Stäng menyn efter navigering, även när modullänkar hanteras av annan kod.
  document.addEventListener("click",event=>{if(event.target.closest(".board-sidebar .board-side-link"))closeMobileMenu();},true);
  window.addEventListener("hashchange",closeMobileMenu);
  window.addEventListener("popstate",closeMobileMenu);
