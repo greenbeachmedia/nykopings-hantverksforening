@@ -37,9 +37,11 @@ async function loadOriginalHyresadmin(){
  hyresadminLoadPromise=(async()=>{
   const root=document.querySelector("#app");
   root.innerHTML='<div class="boot-screen"><img class="brand-mark brand-logo" src="/assets/fabriklogo_black.png" alt="Nyköpings Fabriks- och Hantverksförening" style="display:block;width:176px;height:110px;object-fit:contain;object-position:center center;margin:0 auto 0"><p>Startar HYRESADMIN…</p></div>';
-  const styles=["/hyresadmin/styles.css?v=20261223-embedded1","https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css","https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/style.css"];
+  const styles=["/hyresadmin/styles.css?v=20261223-embedded1","/hyresadmin/shared-apartment-card.css?v=20261223-card-proxy-fix1","https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css","https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/style.css"];
   for(const href of styles){if(![...document.styleSheets].some(x=>x.href===new URL(href,location.href).href)){const l=document.createElement("link");l.rel="stylesheet";l.href=href;document.head.appendChild(l);}}
   await loadScript("/hyresadmin/config.js");
+  // The portal imports app.js directly, so load the canonical shared card renderer first.
+  await loadScript("/hyresadmin/shared-apartment-card.js?v=20261223-card-proxy-fix1");
   await loadScript("https://cdn.jsdelivr.net/npm/flatpickr");
   await loadScript("https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/sv.js");
   await loadScript("https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/index.js");
