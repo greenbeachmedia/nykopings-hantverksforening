@@ -422,11 +422,22 @@ function subscribePortalRealtime() {
   portalChannels.push(client.channel("portal-notifications-"+accountUser.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"app_notifications"},loadNotifications).subscribe());
   if(canManageTasks)portalChannels.push(client.channel("portal-tasks-"+accountUser.id).on("postgres_changes",{event:"*",schema:"public",table:"work_tasks"},loadTasks).subscribe());
 }
-logout.addEventListener("click",async()=>{
-  logout.disabled=true;const {error}=await client.auth.signOut();
-  if(error){logout.disabled=false;status.textContent="Det gick inte att logga ut just nu. Försök igen.";return;}
-  window.location.replace("login.html");
-});
+async function signOutAccount(button) {
+  const buttons=[logout,document.querySelector("#menu-logout-button")].filter(Boolean);
+  buttons.forEach(item=>{item.disabled=true;});
+  if(button)button.setAttribute("aria-busy","true");
+  try {
+    const {error}=await client.auth.signOut({scope:"local"});
+    if(error)throw error;
+    window.location.replace("login.html");
+  } catch(error) {
+    buttons.forEach(item=>{item.disabled=false;item.removeAttribute("aria-busy");});
+    status.hidden=false;
+    status.textContent="Det gick inte att logga ut just nu. Kontrollera anslutningen och försök igen.";
+  }
+}
+logout?.addEventListener("click",()=>signOutAccount(logout));
+document.querySelector("#menu-logout-button")?.addEventListener("click",()=>signOutAccount(document.querySelector("#menu-logout-button")));
 if(new URLSearchParams(window.location.search).get("reset")==="1")resetPanel.hidden=false;
 document.querySelector("#account-password-form")?.addEventListener("submit",async event=>{
   event.preventDefault();
