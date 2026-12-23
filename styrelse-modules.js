@@ -134,6 +134,11 @@ function renderApartments(){
    event.stopPropagation?.();
    openRegisterDetail("apartment",apartmentId);
   };
+  // iOS Safari fallback: listen for the native touchend event as well as
+  // Pointer Events. Keep capture enabled so child markup cannot swallow taps.
+  document.addEventListener("touchend",event=>{
+   activateApartmentCard(event);
+  },{capture:true,passive:false});
   document.addEventListener("pointerup",event=>{
    if(event.pointerType==="touch"||event.pointerType==="pen")activateApartmentCard(event);
   },true);
