@@ -73,7 +73,7 @@ function renderApartments(){
   return text.includes(q);
  });
  const compareNumber=(a,b)=>String(a.apartment_number||"").localeCompare(String(b.apartment_number||""),"sv-SE",{numeric:true,sensitivity:"base"});
- const rent=a=>Number(state.rentTerms.filter(x=>x.apartment_id===a.id&&x.valid_from<=today&&(!x.valid_to||x.valid_to>=today)).sort((x,y)=>String(y.valid_from||"").localeCompare(String(x.valid_from||"")))[0]?.ordinary_rent||0);
+ const rent=a=>{const terms=state.rentTerms.filter(x=>x.apartment_id===a.id).sort((x,y)=>String(y.valid_from||"").localeCompare(String(x.valid_from||"")));return Number((terms.find(x=>(!x.valid_from||x.valid_from<=today)&&(!x.valid_to||x.valid_to>=today))||terms[0]||{}).ordinary_rent||0);};
  const statusOrder={occupied:0,notice:1,upcoming:2,vacant:3,inactive:4};
  filtered.sort((a,b)=>{
   if(apartmentSort==="number_desc")return compareNumber(b,a);
@@ -87,10 +87,10 @@ function renderApartments(){
  const count=$("#board-apartment-count");
  if(count)count.textContent=filtered.length+" av "+statusFiltered.length+" visade lägenheter · "+counts.vacant+" lediga · "+counts.occupied+" uthyrda";
  const html=filtered.map(a=>{
-  const o=apartmentOccupancy(a),people=o.occupants,term=state.rentTerms.filter(x=>x.apartment_id===a.id&&x.valid_from<=today&&(!x.valid_to||x.valid_to>=today)).sort((x,y)=>String(y.valid_from||"").localeCompare(String(x.valid_from||"")))[0]||{};
+  const o=apartmentOccupancy(a),people=o.occupants,rentTerms=state.rentTerms.filter(x=>x.apartment_id===a.id).sort((x,y)=>String(y.valid_from||"").localeCompare(String(x.valid_from||""))),term=rentTerms.find(x=>(!x.valid_from||x.valid_from<=today)&&(!x.valid_to||x.valid_to>=today))||rentTerms[0]||{};
   const rent=Number(term.ordinary_rent||0),discount=Number(term.discount_amount||0);
   const spaces=new Map(state.parkingSpaces.map(x=>[x.id,x]));
-  const parking=state.parkingAssignments.filter(p=>p.valid_from<=today&&(!p.valid_to||p.valid_to>=today)&&(p.apartment_id===a.id||(p.tenant_id&&o.occupants.some(x=>x.person.id===p.tenant_id)))).map(p=>({...p,space:spaces.get(p.parking_space_id)||{}}));
+  const parking=state.parkingAssignments.filter(p=>(!p.valid_from||p.valid_from<=today)&&(!p.valid_to||p.valid_to>=today)&&(p.apartment_id===a.id||(p.tenant_id&&o.occupants.some(x=>x.person.id===p.tenant_id)))).map(p=>({...p,space:spaces.get(p.parking_space_id)||{}}));
   const parkingFee=parking.reduce((sum,p)=>sum+Number(p.monthly_fee||0),0),total=rent-discount+parkingFee;
   const parkingLabel=parking.map(p=>p.space?.parking_number?(({parking:"Parkeringsplats",garage:"Garageplats",carport:"Carportplats"}[p.space.space_type]||"Parkeringsplats")+" "+p.space.parking_number):"").filter(Boolean).join(", ");
   const realPeople=people.filter(x=>String(x.person.full_name||"").trim().toLocaleLowerCase("sv-SE")!=="gästlägenhet");
@@ -256,10 +256,10 @@ function openRegisterDetail(kind,id){
  let title="",body="",contractContext=null;
  if(kind==="apartment"){
   const terms=state.rentTerms.filter(x=>x.apartment_id===id).sort((a,b)=>String(b.valid_from||"").localeCompare(String(a.valid_from||"")));
-  const currentTerm=terms.find(x=>x.valid_from<=today&&(!x.valid_to||x.valid_to>=today))||terms[0]||{};
+  const currentTerm=terms.find(x=>(!x.valid_from||x.valid_from<=today)&&(!x.valid_to||x.valid_to>=today))||terms[0]||{};
   const occupancy=apartmentOccupancy(item),periods=occupancy.periods,residents=occupancy.occupants.map(x=>x.person);
   const parkingSpaces=new Map(state.parkingSpaces.map(x=>[x.id,x]));
-  const parking=state.parkingAssignments.filter(p=>p.valid_from<=today&&(!p.valid_to||p.valid_to>=today)&&(p.apartment_id===id||(p.tenant_id&&occupancy.occupants.some(x=>x.person.id===p.tenant_id)))).map(p=>({...p,space:parkingSpaces.get(p.parking_space_id)||{}}));
+  const parking=state.parkingAssignments.filter(p=>(!p.valid_from||p.valid_from<=today)&&(!p.valid_to||p.valid_to>=today)&&(p.apartment_id===id||(p.tenant_id&&occupancy.occupants.some(x=>x.person.id===p.tenant_id)))).map(p=>({...p,space:parkingSpaces.get(p.parking_space_id)||{}}));
   const rent=Number(currentTerm.ordinary_rent||0),discount=Number(currentTerm.discount_amount||0),parkingFee=parking.reduce((sum,p)=>sum+Number(p.monthly_fee||0),0);
   const parkingLabel=parking.map(p=>p.space?.parking_number?(({parking:"Parkeringsplats",garage:"Garageplats",carport:"Carportplats"}[p.space.space_type]||"Parkeringsplats")+" "+p.space.parking_number):"").filter(Boolean).join(", ");
   const status=occupancy.notice?"UPPSAGD":occupancy.plannedMoveOuts.length?"UTFYTT PLANERAD":residents.length?"UTHYRD":occupancy.future?"KOMMANDE INFLYTT":"LEDIG";
