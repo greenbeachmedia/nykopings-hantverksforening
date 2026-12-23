@@ -23,6 +23,7 @@
 <div class="board-sidebar-links" id="board-sidebar-links">
 <div class="board-sidebar-label">ARBETSYTA</div>
 <a class="board-side-link active" href="#oversikt" data-board-page="oversikt"><i data-lucide="layout-dashboard"></i> Styrelseöversikt</a>
+<a class="board-side-link" id="board-hyresadmin-launch" href="#hyresadmin" data-board-page="hyresadmin"><i data-lucide="app-window"></i> HYRESADMIN</a>
 <div class="board-sidebar-label">HYRESADMIN</div>
 <div id="board-hyresadmin-nav" class="board-hyresadmin-nav" hidden></div>
 <div id="board-hyresadmin-footer" class="board-hyresadmin-footer" hidden></div>
@@ -117,6 +118,7 @@ body.board-hyresadmin-active .board-hyresadmin-panel .app-footer{padding:14px cl
 .board-hyresadmin-footer .secure-note small{display:block;color:#aab9ad}
 .board-hyresadmin-footer .logout-button,.board-hyresadmin-footer .portal-sidebar-link{display:flex;align-items:center;gap:9px;width:100%;padding:10px;border:0;border-radius:8px;background:#ffffff0d;color:#e8eee8;font:600 11px "DM Sans",sans-serif;text-align:left;cursor:pointer}
 body.board-hyresadmin-active .board-sidebar-links{min-width:0}
+body.board-hyresadmin-active #board-hyresadmin-launch{display:none!important}
 @media(max-width:760px){
  body.board-hyresadmin-active .board-content{padding:0 12px 18px}
  body.board-hyresadmin-active .board-hyresadmin-panel .page-content{padding:20px 2px 30px}
