@@ -188,12 +188,48 @@ function renderMembers(){
  }).join("");
  setHtml("#board-members-list",html||empty(q?"Inga medlemmar matchar sökningen.":"Inga medlemmar matchar filtreringen."));
 }
+async function loadBoardApartmentContracts(overlay,apartment){
+ const host=overlay.querySelector("#apartment-contracts-host");if(!host)return;
+ const historyIds=(apartment.previousTenants||[]).map(x=>x.tenancy_id).filter(Boolean);
+ const parkingIds=(apartment.parkingAssignments||[]).map(x=>x.id).filter(Boolean);
+ const parkingSpaceIds=(apartment.parkingAssignments||[]).map(x=>x.parking_space_id).filter(Boolean);
+ const residentIds=(apartment.tenants||[]).map(x=>x.id).filter(Boolean);
+ const tenancyIds=[...new Set([apartment.activeTenancy?.id,...historyIds].filter(Boolean))];
+ const fields="id,object_type,object_id,tenant_id,tenancy_id,rental_lease_id,parking_assignment_id,document_type,title,original_filename,storage_path,document_date,valid_from,valid_to,record_status";
+ const requests=[];
+ if(tenancyIds.length)requests.push(db.from("contract_documents").select(fields).in("tenancy_id",tenancyIds));
+ requests.push(db.from("contract_documents").select(fields).eq("object_type","apartment").eq("object_id",apartment.id));
+ if(parkingIds.length)requests.push(db.from("contract_documents").select(fields).in("parking_assignment_id",parkingIds));
+ if(parkingSpaceIds.length)requests.push(db.from("contract_documents").select(fields).eq("object_type","parking_space").in("object_id",parkingSpaceIds));
+ if(residentIds.length)requests.push(db.from("contract_documents").select(fields).in("tenant_id",residentIds));
+ const results=await Promise.all(requests),failed=results.find(x=>x.error);
+ if(failed){host.innerHTML='<span class="detail-muted">Kontrakten kunde inte hämtas med din nuvarande behörighet.</span>';return;}
+ const documents=[...new Map(results.flatMap(x=>x.data||[]).map(x=>[x.id,x])).values()];
+ const currentDocs=documents.filter(doc=>(apartment.activeTenancy?.id&&doc.tenancy_id===apartment.activeTenancy.id)||(doc.tenant_id&&residentIds.includes(doc.tenant_id)&&!doc.tenancy_id)||(doc.object_type==="apartment"&&doc.object_id===apartment.id&&!doc.tenancy_id&&!doc.tenant_id)||(doc.parking_assignment_id&&parkingIds.includes(doc.parking_assignment_id))||(doc.object_type==="parking_space"&&parkingSpaceIds.includes(doc.object_id)&&!doc.parking_assignment_id&&!doc.tenancy_id&&!doc.tenant_id));
+ const sameAgreement=(a,b)=>a.object_type===b.object_type&&a.object_id===b.object_id&&a.document_type===b.document_type;
+ const visible=currentDocs.filter(doc=>doc.record_status!=="paper_seen"||!currentDocs.some(other=>other.id!==doc.id&&other.storage_path&&sameAgreement(doc,other)));
+ const label=doc=>doc.record_status==="paper_seen"||!doc.storage_path?(doc.object_type==="parking_space"?"Parkeringsavtal · Analogt · Kontrollerat och godkänt":"Hyresavtal · Analogt · Kontrollerat och godkänt"):(doc.title||doc.original_filename||"Hyresavtal");
+ const renderDoc=doc=>'<div class="linked-contract-row"><div class="linked-contract-main"><strong>'+esc(label(doc))+'</strong>'+(doc.valid_from?'<small>'+esc(new Date(doc.valid_from+"T12:00:00").toLocaleDateString("sv-SE"))+(doc.valid_to?' – '+esc(new Date(doc.valid_to+"T12:00:00").toLocaleDateString("sv-SE")):'')+'</small>':'')+'</div>'+(doc.storage_path?'<button type="button" class="linked-contract-open" data-contract-open="'+esc(doc.id)+'"><i data-lucide="file-text"></i><span>Visa PDF</span></button>':'<span class="detail-muted">Analogt avtal</span>')+'</div>';
+ host.innerHTML=visible.length?'<div class="linked-contracts-list">'+visible.map(renderDoc).join("")+'</div>':'<p class="linked-contracts-empty">Kontrakt finns inte i digital form i systemet ännu.</p>';
+ overlay.querySelectorAll("[data-previous-contracts]").forEach(row=>{
+  const related=documents.filter(doc=>doc.tenancy_id===row.dataset.previousContracts);
+  row.innerHTML=related.length?related.map(doc=>doc.storage_path?'<button type="button" class="previous-contract-link" data-contract-open="'+esc(doc.id)+'"><i data-lucide="file-text"></i><span>Visa PDF</span></button>':'<span class="previous-contract-paper">Tidigare hyresavtal · Analogt</span>').join(""):'<span class="detail-muted">Inget avtal kopplat.</span>';
+ });
+ overlay.querySelectorAll("[data-contract-open]").forEach(button=>button.addEventListener("click",async()=>{
+  button.disabled=true;
+  const result=await db.storage.from("contract-documents").createSignedUrl(documents.find(x=>x.id===button.dataset.contractOpen)?.storage_path||"",60);
+  button.disabled=false;
+  if(result.error||!result.data?.signedUrl){button.textContent="PDF kunde inte öppnas";return;}
+  window.open(result.data.signedUrl,"_blank","noopener");
+ }));
+ window.lucide?.createIcons?.();
+}
 function openRegisterDetail(kind,id){
  const item=kind==="apartment"?state.apartments.find(x=>x.id===id):state.tenants.find(x=>x.id===id);
  if(!item)return;
  const today=new Date().toISOString().slice(0,10);
  const moneyLabel=value=>new Intl.NumberFormat("sv-SE",{style:"currency",currency:"SEK",maximumFractionDigits:0}).format(Number(value||0));
- let title="",body="";
+ let title="",body="",contractContext=null;
  if(kind==="apartment"){
   const terms=state.rentTerms.filter(x=>x.apartment_id===id).sort((a,b)=>String(b.valid_from||"").localeCompare(String(a.valid_from||"")));
   const currentTerm=terms.find(x=>x.valid_from<=today&&(!x.valid_to||x.valid_to>=today))||terms[0]||{};
@@ -244,6 +280,7 @@ function openRegisterDetail(kind,id){
   sharedModel.website_description=item.website_description||'';
   sharedModel.notes=item.notes||'';
   sharedModel.detailSlots={rentHistory:rentHistoryHtml,cohabitants:cohabitantsHtml,contracts:contractHtml,keys:keysHtml};
+  contractContext={id,activeTenancy:occupancy.current,previousTenants,tenants:sharedModel.tenants,parkingAssignments:parking};
   body=window.HyresadminApartmentDetail.renderFull(sharedModel,{
    escapeHtml:esc,displaySwedishDate:value=>value?new Date(value+"T12:00:00").toLocaleDateString("sv-SE"): "",
    money:moneyLabel,hasPermission:()=>false,storageTextForApartment:()=> ""
@@ -261,6 +298,7 @@ function openRegisterDetail(kind,id){
  const overlay=document.createElement("div");overlay.className="board-edit-overlay board-detail-overlay";
  overlay.innerHTML=kind==="apartment"?'<section class="board-edit-dialog board-detail-dialog board-apartment-detail-dialog" role="dialog" aria-modal="true"><button type="button" class="board-edit-close" aria-label="Stäng">×</button><div class="board-detail-content">'+body+'</div></section>':'<section class="board-edit-dialog board-detail-dialog" role="dialog" aria-modal="true"><button type="button" class="board-edit-close" aria-label="Stäng">×</button><span class="board-kicker">HYRESADMIN · REGISTER</span><h2>'+title+'</h2><div class="board-detail-content">'+body+'</div></section>';
  document.body.appendChild(overlay);
+ if(contractContext)loadBoardApartmentContracts(overlay,contractContext);
  const close=()=>overlay.remove();
  overlay.querySelector(".board-edit-close").addEventListener("click",close);
  const apartmentBack=overlay.querySelector("#board-apartment-detail-back, #back-to-apartments");if(apartmentBack)apartmentBack.addEventListener("click",close);
