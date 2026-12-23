@@ -284,3 +284,19 @@ body.board-workspace-page .board-mobile-menu-close{display:none}
  body.board-workspace-page .board-mobile-menu-close{display:grid!important}
  body.board-workspace-page .board-mobile-menu-backdrop:not([hidden]){display:block!important;position:fixed!important;z-index:999!important;inset:0!important}
 }
+
+
+/* Mobilmeny: smalare drawer, tydlig sidkontext och lättare backdrop. */
+@media (max-width:760px){
+ body.board-workspace-page .board-sidebar{
+  width:min(290px,78vw)!important;
+  max-width:290px!important;
+ }
+ body.board-workspace-page .board-mobile-menu-backdrop:not([hidden]){
+  background:rgba(20,37,29,.38)!important;
+  backdrop-filter:blur(1px)!important;
+ }
+ body.board-workspace-page.board-menu-open{
+  overflow:hidden;
+ }
+}
