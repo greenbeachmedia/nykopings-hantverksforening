@@ -212,16 +212,22 @@ function openRegisterDetail(kind,id){
   const residentRows=residents.length?residents.map(x=>'<div class="detail-person"><strong>'+esc(x.full_name)+'</strong><small>Nuvarande boende</small></div>').join(""):empty("Ingen aktiv hyresgäst registrerad.");
   const previousRows=periods.filter(p=>p.end_date&&p.end_date<today).length?periods.filter(p=>p.end_date&&p.end_date<today).map(p=>'<div class="detail-history-row"><strong>'+esc(p.start_date||"Startdatum saknas")+' – '+esc(date(p.end_date))+'</strong><p>'+esc(state.links.filter(l=>l.tenancy_id===p.id).map(l=>(state.tenants.find(t=>t.id===l.tenant_id)||{}).full_name).filter(Boolean).join(", "))+'</p></div>').join(""):empty("Ingen tidigare boendeperiod registrerad.");
   title="Lägenhetskort";
-  body='<section class="apartment-detail"><div class="apartment-detail-toolbar"><button type="button" class="detail-back-button" id="board-apartment-detail-back"><i data-lucide="arrow-left"></i> Tillbaka till lägenheter</button></div>'+
-   window.HyresadminApartmentDetail.render({
-    number:item.apartment_number,address:[item.street_address,item.postal_code,item.city].filter(Boolean).join(", "),specs,status,statusClass:heroClass,
-    tenants:residents.map(x=>x.full_name),emptyOccupancyLabel:status,
-    rent,discount,hasParking:parking.length>0,parkingLabel,parkingFee,total:rent-discount+parkingFee,occupancyNotes
-   })+
-   '<div class="tenant-detail-grid apartment-detail-sections"><section class="detail-panel apartment-rent-history"><div class="section-title"><div><span class="eyebrow">EKONOMI</span><h3>Hyresutveckling</h3><p>Följ grundhyran och tidigare justeringar för lägenheten.</p></div></div><div>'+rentRows+'</div></section>'+
-   '<details class="editor-accordion apartment-detail-accordion apartment-residents-accordion" open><summary><span>Boende och medboende</span><small>Nuvarande boende och boendeperioder</small></summary><div class="editor-accordion-body"><div class="apartment-board-residents">'+residentRows+'</div><details class="editor-accordion apartment-contract-accordion"><summary><span>Boendeperioder</span><small>Aktuella och historiska perioder</small></summary><div class="editor-accordion-body"><div class="linked-contracts-host">'+periodRows+'</div></div></details></div></details>'+
-   '<details class="editor-accordion apartment-detail-accordion"><summary><span>Tidigare boende</span><small>Tidigare boendeperioder</small></summary><div class="editor-accordion-body">'+previousRows+'</div></details>'+
-   '<details class="editor-accordion apartment-detail-accordion apartment-other-info"><summary><span>Övrigt</span><small>Övrig lägenhetsinformation</small></summary><div class="editor-accordion-body">'+(item.notes?'<div class="apartment-other-info-group"><h4>Intern anteckning</h4><p>'+esc(item.notes)+'</p></div>': '<p class="detail-muted">Ingen övrig information registrerad.</p>')+'</div></details></div></section>';
+  const pastPeriods=periods.filter(p=>p.end_date&&p.end_date<today);
+  const previousTenants=pastPeriods.flatMap(p=>state.links.filter(l=>l.tenancy_id===p.id).map(l=>({full_name:(state.tenants.find(t=>t.id===l.tenant_id)||{}).full_name,tenancyStart:p.start_date,tenancyEnd:p.end_date,tenancy_id:p.id})).filter(x=>x.full_name));
+  const sharedModel={
+   apartment_number:item.apartment_number,street_address:item.street_address,postal_code:item.postal_code,city:item.city,
+   area_sqm:item.area_sqm,rooms:item.rooms,floor:item.floor,
+   tenants:residents.map(x=>({full_name:x.full_name})),previousTenants,
+   rent:{ordinary_rent:rent,discount_amount:discount},parkingAssignments:parking,
+   activeTenancy:occupancy.current,householdMoveOutPlanned:occupancy.notice,
+   plannedMoveOuts:occupancy.plannedMoveOuts,futureTenancy:occupancy.future?{start_date:occupancy.future.start_date}:null,
+   vacantFrom:occupancy.vacantFrom,website_published:false,available_from:null,website_description:"",
+   storageUnits:state.storageUnits?.filter(x=>x.apartment_id===id)||[],notes:item.notes||""
+  };
+  body=window.HyresadminApartmentDetail.renderFull(sharedModel,{
+   escapeHtml:esc,displaySwedishDate:value=>value?new Date(value+"T12:00:00").toLocaleDateString("sv-SE"): "",
+   money:moneyLabel,hasPermission:()=>false,storageTextForApartment:()=> ""
+  });
  }else{
   const links=state.links.filter(l=>l.tenant_id===id).map(l=>({...l,tenancy:state.tenancies.find(t=>t.id===l.tenancy_id)})).filter(x=>x.tenancy).sort((a,b)=>String(b.move_in_date||b.tenancy.start_date||"").localeCompare(String(a.move_in_date||a.tenancy.start_date||"")));
   const active=links.filter(x=>(!x.move_in_date||x.move_in_date<=today)&&(!x.move_out_date||x.move_out_date>=today)&&activeTenancy(x.tenancy));
@@ -237,7 +243,7 @@ function openRegisterDetail(kind,id){
  document.body.appendChild(overlay);
  const close=()=>overlay.remove();
  overlay.querySelector(".board-edit-close").addEventListener("click",close);
- const apartmentBack=overlay.querySelector("#board-apartment-detail-back");if(apartmentBack)apartmentBack.addEventListener("click",close);
+ const apartmentBack=overlay.querySelector("#board-apartment-detail-back, #back-to-apartments");if(apartmentBack)apartmentBack.addEventListener("click",close);
  overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
 }
 function renderArvodes(){
