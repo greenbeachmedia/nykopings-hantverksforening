@@ -51,7 +51,7 @@ function rewriteAppRoutes(source) {
   output = output.replace("  refreshLucideIcons();\n  lockRolePreviewContent();", "  window.__HYRESADMIN_PORTAL_SYNC__?.();\n  refreshLucideIcons();\n  lockRolePreviewContent();");
 
   // Bound the nine parallel apartment-register reads so one stalled request cannot leave the page in an infinite loading state.
-  const apartmentTimeoutHelper = 'function withApartmentReadTimeout(query, table) { return Promise.race([Promise.resolve(query), new Promise(resolve => setTimeout(() => resolve({ data: null, error: { message: "Tidsgräns vid hämtning av " + table + " (15 sekunder)." } }), 15000))]); }\n';
+  const apartmentTimeoutHelper = 'function withApartmentReadTimeout(query, table) { return Promise.race([Promise.resolve(query).catch(error => ({ data: null, error: { message: String(error?.message || error) } })), new Promise(resolve => setTimeout(() => resolve({ data: null, error: { message: "Tidsgräns vid hämtning av " + table + " (15 sekunder)." } }), 15000))]); }\n';
   output = output.replace("async function loadApartments() {", apartmentTimeoutHelper + "async function loadApartments() {");
   const apartmentQueries = [
     ['supabase.from("apartments").select("id,apartment_number,apartment_type,street_address,postal_code,city,area_sqm,rooms,notes,is_active,website_published,website_description,available_from,floor,entrance_board_enabled")', "apartments"],
@@ -67,6 +67,7 @@ function rewriteAppRoutes(source) {
   for (const [query, table] of apartmentQueries) {
     output = output.replace(query, 'withApartmentReadTimeout(' + query + ', "' + table + '")');
   }
+  output = output.replace("Kontrollera databasbehörigheten och försök igen.", "En registerförfrågan misslyckades eller tog för lång tid. Försök igen.");
 
   // Keep the canonical breadcrumb label in standalone HYRESADMIN, but brand the same app as the association portal when proxied.
   output = output.replace('<div class="breadcrumb">HYRESADMIN <span>/</span>', '<div class="breadcrumb">${window.__HYRESADMIN_EMBEDDED__ ? "Styrelseportal" : "HYRESADMIN"} <span>/</span>');
