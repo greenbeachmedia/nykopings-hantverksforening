@@ -114,20 +114,25 @@ function renderApartments(){
   },"data-open-apartment");
  }).join("");
  setHtml("#board-apartments-list",html||empty(q?"Inga lägenheter matchar sökningen.":"Inga lägenheter matchar filtreringen."));
- // Bind directly to each rendered card. This avoids relying on document-level
- // delegation for iOS Safari touch/click dispatch.
+ // Bind activation directly to each card. iOS Safari can dispatch touch,
+ // pointer and synthetic click events differently, so support all three and
+ // suppress duplicate opens from the same physical tap.
  document.querySelectorAll("#board-apartments-list [data-open-apartment]").forEach(card=>{
   card.setAttribute("role","button");card.setAttribute("tabindex","0");
   let lastOpenAt=0;
   const open=event=>{
    if(event?.target?.closest?.("[data-edit-apartment]"))return;
    const now=Date.now();
-   if(now-lastOpenAt<900)return;
+   if(now-lastOpenAt<1000)return;
    lastOpenAt=now;
    event?.preventDefault?.();
    event?.stopPropagation?.();
    openRegisterDetail("apartment",card.getAttribute("data-open-apartment"));
   };
+  card.addEventListener("touchend",open,{passive:false});
+  card.addEventListener("pointerup",event=>{
+   if(event.pointerType==="touch"||event.pointerType==="pen")open(event);
+  });
   card.addEventListener("click",open);
   card.addEventListener("keydown",event=>{
    if(event.key==="Enter"||event.key===" "){event.preventDefault();open(event);}
