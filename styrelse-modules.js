@@ -493,7 +493,6 @@ document.addEventListener("keydown",e=>{
 document.addEventListener("DOMContentLoaded",()=>{
  if(!db)return;
  document.querySelectorAll("[data-board-page]").forEach(link=>link.addEventListener("click",e=>{e.preventDefault();showBoardPage(link.dataset.boardPage);}));
- showBoardPage(location.hash.replace("#","")||"oversikt");
  resetArvodeForm();
  $("#board-arvode-cancel")?.addEventListener("click",resetArvodeForm);
  resetEntranceForm();
@@ -594,6 +593,6 @@ document.addEventListener("DOMContentLoaded",()=>{
  $("#board-development-form")?.addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,d=new FormData(f),button=$("#board-development-save"),feedback=$("#board-development-feedback");const title=String(d.get("title")||"").trim();if(title.length<3){feedback.textContent="Ange en tydlig rubrik.";return;}button.disabled=true;feedback.textContent="Sparar idén…";const result=await db.from("board_development_ideas").insert({title,description:String(d.get("description")||"").trim()||null,area:String(d.get("area")||"Övrigt"),priority:String(d.get("priority")||"normal"),status:"idea",source_context:"Föreslagen från styrelsens utvecklingsplan",proposed_by:currentUserId});button.disabled=false;if(result.error){feedback.textContent="Kunde inte spara: "+result.error.message;return;}f.reset();feedback.textContent="Idén är sparad.";await load();});
  document.addEventListener("change",async e=>{const select=e.target.closest("[data-idea-status]");if(!select)return;const result=await db.from("board_development_ideas").update({status:select.value,updated_at:new Date().toISOString()}).eq("id",select.dataset.ideaStatus);if(result.error){alert("Statusen kunde inte uppdateras: "+result.error.message);return;}await load();});
  document.addEventListener("click",async e=>{const button=e.target.closest("[data-idea-delete]");if(!button)return;if(!confirm("Vill du ta bort den här utvecklingspunkten?"))return;const result=await db.from("board_development_ideas").delete().eq("id",button.dataset.ideaDelete);if(result.error){alert("Punkten kunde inte tas bort: "+result.error.message);return;}await load();});
- load().catch(e=>{console.error(e);});
+ load().then(()=>{showBoardPage(location.hash.replace("#","")||"oversikt");}).catch(e=>{console.error(e);});
 });
 })();
