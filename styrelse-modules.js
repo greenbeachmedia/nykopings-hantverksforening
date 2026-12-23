@@ -356,6 +356,10 @@ function renderArvodes(){
  setHtml("#board-arvodes-list",html||empty("Du har inga registrerade arvodesposter ännu."));
 }
 function showBoardPage(page){
+ // Stäng mobilmenyn när en intern portalsida väljs.
+ const sidebar=document.querySelector(".board-sidebar");
+ sidebar?.classList.remove("is-open");
+ document.querySelector("#board-mobile-menu-toggle")?.setAttribute("aria-expanded","false");
  const allowed=["oversikt","nycklar","lagenheter","hyresgaster","medlemmar","arvoden","styrelseinfo","anslag","bostadskö","utveckling"];
  if(!allowed.includes(page))page="oversikt";
  if(["lagenheter","hyresgaster","medlemmar"].includes(page)&&!canManageRegister)page="oversikt";
