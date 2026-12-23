@@ -8,7 +8,7 @@ function rewriteAppRoutes(source) {
   let output = source;
   const pageFromLocation = `function pageFromLocation() {
   const pathname = window.location.pathname;
-  const route = pathname === "/hyresadmin" ? "/" : pathname.startsWith("/hyresadmin/") ? pathname.slice("/hyresadmin".length) : (window.location.hash.startsWith("#hyresadmin") ? window.location.hash.slice("#hyresadmin".length) || "/" : "/");
+  const route = pathname === "/styrelse" ? "/" : pathname.startsWith("/styrelse/") ? pathname.slice("/styrelse".length) : pathname === "/hyresadmin" ? "/" : pathname.startsWith("/hyresadmin/") ? pathname.slice("/hyresadmin".length) : "/";
   const path = route.startsWith("/") ? route : "/" + route;
   if (pagesByPath[path]) return pagesByPath[path];
   const parts = path.split("/").filter(Boolean);
@@ -20,7 +20,7 @@ function rewriteAppRoutes(source) {
 }`;
   const apartmentIdFromLocation = `function apartmentIdFromLocation() {
   const pathname = window.location.pathname;
-  const route = pathname === "/hyresadmin" ? "/" : pathname.startsWith("/hyresadmin/") ? pathname.slice("/hyresadmin".length) : (window.location.hash.startsWith("#hyresadmin") ? window.location.hash.slice("#hyresadmin".length) : "/");
+  const route = pathname === "/styrelse" ? "/" : pathname.startsWith("/styrelse/") ? pathname.slice("/styrelse".length) : pathname === "/hyresadmin" ? "/" : pathname.startsWith("/hyresadmin/") ? pathname.slice("/hyresadmin".length) : "/";
   const parts = route.split("/").filter(Boolean);
   if(parts[0]==="register"&&parts[1]==="lagenheter"&&parts.length>2)return decodeURIComponent(parts[2]);
   return parts[0] === pageSlugs.apartments ? decodeURIComponent(parts[1] || "") || null : null;
@@ -38,9 +38,12 @@ function rewriteAppRoutes(source) {
   else if (["tenants", "loose"].includes(page) && selectedTenantDetailId) path += "/" + encodeURIComponent(selectedTenantDetailId);
   if (window.__HYRESADMIN_EMBEDDED__) {
     // Keep the portal document mounted; canonical app navigation lives in its hash.
-    const nextHash = "#hyresadmin" + (path.startsWith("/") ? path : "/" + path);
-    if (window.location.hash === nextHash) return;
-    window.history[replace ? "replaceState" : "pushState"]({ page }, "", window.location.pathname + window.location.search + nextHash);
+    const slug = pageSlugs[page] || "oversikt";
+    let next = "/styrelse/" + slug;
+    if (page === "apartments" && selectedApartmentId) next += "/" + encodeURIComponent(selectedApartmentId);
+    else if (["tenants", "loose"].includes(page) && selectedTenantDetailId) next += "/" + encodeURIComponent(selectedTenantDetailId);
+    if (window.location.pathname === next && !window.location.hash) return;
+    window.history[replace ? "replaceState" : "pushState"]({ page }, "", next + window.location.search);
     return;
   }
   if (window.location.pathname === path) return;
