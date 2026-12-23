@@ -118,7 +118,12 @@ export async function onRequest({ request }) {
   const contentType = headers.get("Content-Type") || "";
   if (contentType.includes("text/html")) {
     const html = await upstreamResponse.text();
-    const rewritten = html.replace(/<base\s+href=["']\/["']\s*\/?\s*>/i, '<base href="/hyresadmin/">');
+    const rewritten = html
+      .replace(/<base\s+href=["']\/["']\s*\/?\s*>/i, '<base href="/hyresadmin/">')
+      // Load canonical shared HYRESADMIN card assets through this same-origin proxy.
+      // The old jsDelivr URLs pointed to the association repo, where these files do not exist.
+      .replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/greenbeachmedia\/nykopings-hantverksforening@main\/shared-apartment-card\.js(?:\?[^"']*)?/g, '/hyresadmin/shared-apartment-card.js')
+      .replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/greenbeachmedia\/nykopings-hantverksforening@main\/shared-apartment-card\.css(?:\?[^"']*)?/g, '/hyresadmin/shared-apartment-card.css');
     headers.delete("Content-Length");
     headers.delete("Content-Encoding");
     headers.delete("ETag");
