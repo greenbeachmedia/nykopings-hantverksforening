@@ -153,4 +153,10 @@ async function bootBoardWorkspace(){
  // Keep the association portal shell mounted; canonical module and detail routes use /styrelse/*.
  loadOriginalHyresadmin().catch(()=>{});
 }
+// When the embedded original HYRESADMIN signs out, return to the association portal home.
+// This is deliberately scoped to the portal shell; standalone HYRESADMIN keeps its own logout flow.
+client?.auth?.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"&&!session)window.location.replace("/");
+});
+
 document.addEventListener("DOMContentLoaded",bootBoardWorkspace);
