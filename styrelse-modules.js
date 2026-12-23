@@ -53,10 +53,10 @@ function renderApartments(){
  const labels={all:"Alla",occupied:"Uthyrda",vacant:"Lediga"};
  const all=state.apartments.slice();
  const counts={all:all.length,occupied:0,vacant:0};
- all.forEach(a=>counts[occupancyFor(a)]++);
+ if(canViewTenancyInfo)all.forEach(a=>counts[occupancyFor(a)]++);
  if(!["all","occupied","vacant"].includes(apartmentOccupancyFilter))apartmentOccupancyFilter="all";
- const statusButtons=["all","vacant","occupied"].map(key=>'<button type="button" class="occupancy-filter '+(apartmentOccupancyFilter===key?"active":"")+'" data-apartment-status="'+key+'" aria-pressed="'+(apartmentOccupancyFilter===key)+'">'+labels[key]+'<span>'+counts[key]+'</span></button>').join("");
- setHtml("#board-apartment-status-filters",statusButtons);
+ const statusButtons=canViewTenancyInfo?["all","vacant","occupied"].map(key=>'<button type="button" class="occupancy-filter '+(apartmentOccupancyFilter===key?"active":"")+'" data-apartment-status="'+key+'" aria-pressed="'+(apartmentOccupancyFilter===key)+'">'+labels[key]+'<span>'+counts[key]+'</span></button>').join(""):"";
+ const statusHost=$("#board-apartment-status-filters");if(statusHost){statusHost.hidden=!canViewTenancyInfo;statusHost.innerHTML=statusButtons;}
  const groups=new Map();
  all.forEach(a=>{const key=addressKey(a);if(!groups.has(key))groups.set(key,{key,label:baseAddress(a),count:0});groups.get(key).count++;});
  const options=[...groups.values()].sort((a,b)=>a.label.localeCompare(b.label,"sv-SE",{sensitivity:"base"}));
@@ -66,7 +66,7 @@ function renderApartments(){
   ...options.map(o=>'<button type="button" class="address-filter '+(apartmentAddressFilter===o.key?"active":"")+'" data-apartment-address="'+esc(o.key)+'">'+esc(o.label)+'<span>'+o.count+'</span></button>')
  ].join(""));
  const addressFiltered=all.filter(a=>apartmentAddressFilter==="all"||addressKey(a)===apartmentAddressFilter);
- const statusFiltered=addressFiltered.filter(a=>apartmentOccupancyFilter==="all"||occupancyFor(a)===apartmentOccupancyFilter);
+ const statusFiltered=canViewTenancyInfo?addressFiltered.filter(a=>apartmentOccupancyFilter==="all"||occupancyFor(a)===apartmentOccupancyFilter):addressFiltered;
  const filtered=statusFiltered.filter(a=>{
   const people=realOccupants(a).map(x=>x.person.full_name);
   const text=[a.apartment_number,a.street_address,a.city,...people].join(" ").toLocaleLowerCase("sv-SE");
@@ -85,7 +85,7 @@ function renderApartments(){
  });
  const sort=$("#board-apartment-sort");if(sort&&sort.value!==apartmentSort)sort.value=apartmentSort;
  const count=$("#board-apartment-count");
- if(count)count.textContent=filtered.length+" av "+statusFiltered.length+" visade lägenheter · "+counts.vacant+" lediga · "+counts.occupied+" uthyrda";
+ if(count)count.textContent=canViewTenancyInfo?filtered.length+" av "+statusFiltered.length+" visade lägenheter · "+counts.vacant+" lediga · "+counts.occupied+" uthyrda":filtered.length+" av "+statusFiltered.length+" visade lägenheter · boendeuppgifter visas inte med denna behörighet";
  const html=filtered.map(a=>{
   const o=apartmentOccupancy(a),people=o.occupants,rentTerms=state.rentTerms.filter(x=>x.apartment_id===a.id).sort((x,y)=>String(y.valid_from||"").localeCompare(String(x.valid_from||""))),term=rentTerms.find(x=>(!x.valid_from||x.valid_from<=today)&&(!x.valid_to||x.valid_to>=today))||rentTerms[0]||{};
   const rent=Number(term.ordinary_rent||0),discount=Number(term.discount_amount||0);
