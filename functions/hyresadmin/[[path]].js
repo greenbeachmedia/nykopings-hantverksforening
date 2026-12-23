@@ -49,6 +49,29 @@ function rewriteAppRoutes(source) {
   output = output.replace(/function tenantIdFromLocation\(\) \{[\s\S]*?\n\}/, tenantIdFromLocation);
   output = output.replace(/function updatePageUrl\(page, replace = false\) \{[\s\S]*?\n\}/, updatePageUrl);
   output = output.replace("  refreshLucideIcons();\n  lockRolePreviewContent();", "  window.__HYRESADMIN_PORTAL_SYNC__?.();\n  refreshLucideIcons();\n  lockRolePreviewContent();");
+
+  // Bound the nine parallel apartment-register reads so one stalled request cannot leave the page in an infinite loading state.
+  const apartmentTimeoutHelper = 'function withApartmentReadTimeout(query, table) { return Promise.race([Promise.resolve(query), new Promise(resolve => setTimeout(() => resolve({ data: null, error: { message: "Tidsgräns vid hämtning av " + table + " (15 sekunder)." } }), 15000))]); }\\n';
+  output = output.replace("async function loadApartments() {", apartmentTimeoutHelper + "async function loadApartments() {");
+  const apartmentQueries = [
+    ['supabase.from("apartments").select("id,apartment_number,apartment_type,street_address,postal_code,city,area_sqm,rooms,notes,is_active,website_published,website_description,available_from,floor,entrance_board_enabled")', "apartments"],
+    ['supabase.from("rent_terms").select("apartment_id,ordinary_rent,discount_amount,valid_from,valid_to")', "rent_terms"],
+    ['supabase.from("tenancies").select("id,apartment_id,start_date,end_date")', "tenancies"],
+    ['supabase.from("tenancy_tenants").select("tenancy_id,tenant_id,is_primary_contact,move_in_date,move_out_date")', "tenancy_tenants"],
+    ['supabase.from("tenants").select("id,full_name,email,phone")', "tenants"],
+    ['supabase.from("memberships").select("tenant_id,start_date,end_date")', "memberships"],
+    ['supabase.from("parking_assignments").select("id,tenant_id,parking_space_id,monthly_fee,valid_from,valid_to").not("tenant_id","is",null)', "parking_assignments"],
+    ['supabase.from("parking_spaces").select("id,parking_number,space_type,location_description,is_active")', "parking_spaces"],
+    ['supabase.from("apartment_storage_units").select("id,apartment_id,storage_type,storage_number,notes,building_address")', "apartment_storage_units"]
+  ];
+  for (const [query, table] of apartmentQueries) {
+    output = output.replace(query, 'withApartmentReadTimeout(' + query + ', "' + table + '")');
+  }
+  output = output.replace(
+    '<p>Kontrollera databasbehörigheten och försök igen.</p>',
+    '<p>En av registerförfrågningarna misslyckades eller tog för lång tid: '+escapeHtml(failed.error.message||"Okänt databasfel")+'. Kontrollera anslutningen och försök igen.</p>'
+  );
+
   // Keep the canonical breadcrumb label in standalone HYRESADMIN, but brand the same app as the association portal when proxied.
   output = output.replace('<div class="breadcrumb">HYRESADMIN <span>/</span>', '<div class="breadcrumb">${window.__HYRESADMIN_EMBEDDED__ ? "Styrelseportal" : "HYRESADMIN"} <span>/</span>');
 
