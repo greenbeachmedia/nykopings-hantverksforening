@@ -47,6 +47,35 @@ async function loadOriginalHyresadmin(){
   await loadScript("https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/index.js");
   await loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
   window.__HYRESADMIN_EMBEDDED__=true;
+  // Normalize every canonical app history navigation into the board-shell URL space.
+  // This catches detail-card handlers that pushState directly instead of calling updatePageUrl().
+  if(!window.__HYRESADMIN_PORTAL_HISTORY_BRIDGE__){
+   window.__HYRESADMIN_PORTAL_HISTORY_BRIDGE__=true;
+   const normalizePortalUrl=(value)=>{
+    if(typeof value!=="string"||!value.startsWith("/"))return value;
+    const url=new URL(value,location.origin);
+    if(url.origin!==location.origin)return value;
+    let path=url.pathname;
+    if(path==="/hyresadmin")path="/";
+    else if(path.startsWith("/hyresadmin/"))path=path.slice("/hyresadmin".length);
+    if(path.startsWith("/register/lagenheter"))path=path.replace(/^\/register\/lagenheter/,"/lagenheter");
+    else if(path.startsWith("/register/hyresgaster"))path=path.replace(/^\/register\/hyresgaster/,"/hyresgaster");
+    else if(path.startsWith("/register/losa-kort"))path=path.replace(/^\/register\/losa-kort/,"/losa-kort");
+    if(path!=="/"&&!path.startsWith("/styrelse/")&&path!=="/styrelse")path="/styrelse"+path;
+    const hash=url.hash.startsWith("#hyresadmin")?"":url.hash;
+    return path+url.search+hash;
+   };
+   for(const method of ["pushState","replaceState"]){
+    const original=history[method].bind(history);
+    history[method]=(state,title,url)=>original(state,title,normalizePortalUrl(url));
+   }
+  }
+  // Migrate old hash-based portal links to clean paths and remove the legacy hash.
+  if(location.hash.startsWith("#hyresadmin")){
+   const legacy=location.hash.slice("#hyresadmin".length)||"/oversikt";
+   const clean="/styrelse"+(legacy.startsWith("/")?legacy:"/"+legacy);
+   history.replaceState(history.state,"",clean+location.search);
+  }
   // Byt endast laddningslogotyp i den inbäddade föreningsvyn; HYRESADMIN behåller sin egen logotyp fristående.
   const replaceEmbeddedBootLogo=()=>{
    const image=root.querySelector(".boot-screen img.brand-logo");
@@ -119,12 +148,7 @@ async function bootBoardWorkspace(){
  document.querySelector("#board-greeting").textContent="Hej "+first+"!";
  loading.hidden=true;app.hidden=false;window.lucide?.createIcons?.();
  showBoardSection("hyresadmin");
- // Keep the portal shell as the document; use the embedded app route until
- // a separate clean-URL namespace is routed through this shell rather than the
- // /hyresadmin/* reverse-proxy endpoint.
- const embeddedRoute=location.hash.startsWith("#hyresadmin")?location.hash.slice("#hyresadmin".length)||"/":"/";
- const embeddedHash="#hyresadmin"+(embeddedRoute.startsWith("/")?embeddedRoute:"/"+embeddedRoute);
- if(location.hash!==embeddedHash)history.replaceState({boardPage:"hyresadmin"},"",location.pathname+location.search+embeddedHash);
+ // Keep the association portal shell mounted; canonical module and detail routes use /styrelse/*.
  loadOriginalHyresadmin().catch(()=>{});
 }
 document.addEventListener("DOMContentLoaded",bootBoardWorkspace);
