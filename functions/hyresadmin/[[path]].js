@@ -70,7 +70,7 @@ function rewriteAppRoutes(source) {
   output = output.replace("Kontrollera databasbehörigheten och försök igen.", "En registerförfrågan misslyckades eller tog för lång tid. Försök igen.");
 
   // Keep the canonical breadcrumb label in standalone HYRESADMIN, but brand the same app as the association portal when proxied.
-  output = output.replace('<div class="breadcrumb">HYRESADMIN <span>/</span>', '<div class="breadcrumb">${window.__HYRESADMIN_EMBEDDED__ ? "Styrelseportal" : "HYRESADMIN"} <span>/</span>');
+  output = output.replace('<div class="breadcrumb">HYRESADMIN <span>/</span>', '<div class="breadcrumb">Styrelseportal <span>/</span>');
 
   // In the integrated board workspace, association board roles are admitted to
   // the canonical app. They receive the union of their association permissions
@@ -122,8 +122,9 @@ export async function onRequest({ request }) {
       .replace(/<base\s+href=["']\/["']\s*\/?\s*>/i, '<base href="/hyresadmin/">')
       // Load canonical shared HYRESADMIN card assets through this same-origin proxy.
       // The old jsDelivr URLs pointed to the association repo, where these files do not exist.
-      .replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/greenbeachmedia\/nykopings-hantverksforening@main\/shared-apartment-card\.js(?:\?[^"']*)?/g, '/hyresadmin/shared-apartment-card.js')
-      .replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/greenbeachmedia\/nykopings-hantverksforening@main\/shared-apartment-card\.css(?:\?[^"']*)?/g, '/hyresadmin/shared-apartment-card.css');
+      .replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/greenbeachmedia\/nykopings-hantverksforening@main\/shared-apartment-card\.js(?:\?[^"']*)?/g, '/hyresadmin/shared-apartment-card.js?v=20261223-card-proxy-fix1')
+      .replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/greenbeachmedia\/nykopings-hantverksforening@main\/shared-apartment-card\.css(?:\?[^"']*)?/g, '/hyresadmin/shared-apartment-card.css?v=20261223-card-proxy-fix1')
+      .replace(/(?:\\.\\/|)app\\.js(?:\\?[^"']*)?(?=["'])/g, '/hyresadmin/app.js?v=20261223-card-proxy-fix1');
     headers.delete("Content-Length");
     headers.delete("Content-Encoding");
     headers.delete("ETag");
