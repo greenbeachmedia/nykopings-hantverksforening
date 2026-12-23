@@ -103,12 +103,17 @@ export async function onRequest({ request }) {
   }
 
   const upstreamPath = incoming.pathname.slice(PREFIX.length) || "/";
+  // Browser navigations to legacy HYRESADMIN page URLs must return to the
+  // association portal shell. Asset/API requests remain on the canonical proxy.
+  const acceptsHtml = (request.headers.get("Accept") || "").includes("text/html");
+  const isClientRoute = acceptsHtml && upstreamPath !== "/" && !/\\.[a-z0-9]+$/i.test(upstreamPath);
+  if (isClientRoute) {
+    return Response.redirect(incoming.origin + "/styrelse" + upstreamPath + incoming.search, 302);
+  }
   // HYRESADMIN is a client-routed app: clean deep links under /hyresadmin/
   // must receive the canonical app shell, while assets and API requests keep
   // their original upstream paths.
-  const acceptsHtml = (request.headers.get("Accept") || "").includes("text/html");
-  const isClientRoute = acceptsHtml && upstreamPath !== "/" && !/\.[a-z0-9]+$/i.test(upstreamPath);
-  const fetchPath = isClientRoute ? "/" : upstreamPath;
+  const fetchPath = upstreamPath;
   const upstreamUrl = new URL(fetchPath + incoming.search, UPSTREAM_ORIGIN);
   const upstreamRequest = new Request(upstreamUrl.toString(), request);
   const upstreamResponse = await fetch(upstreamRequest, { redirect: "manual" });
