@@ -207,3 +207,14 @@ body.board-workspace-page .board-sidebar-brand img{max-width:208px!important;hei
   font-size:10px;color:#c3d0c5
  }
 }
+
+/* Den kanoniska HYRESADMIN-menyn flyttas till föreningens skal efter varje render. */
+body.board-workspace-page.board-hyresadmin-active #board-hyresadmin-nav{display:block;width:100%}
+body.board-workspace-page.board-hyresadmin-active #board-hyresadmin-nav .main-nav{display:flex;flex-direction:column;gap:12px;width:100%}
+body.board-workspace-page.board-hyresadmin-active #board-hyresadmin-nav .nav-group{width:100%}
+body.board-workspace-page.board-hyresadmin-active #board-hyresadmin-nav .nav-group-items{display:flex;flex-direction:column;gap:5px}
+body.board-workspace-page.board-hyresadmin-active #board-hyresadmin-nav .nav-group-items[hidden]{display:none}
+body.board-workspace-page.board-hyresadmin-active #board-hyresadmin-nav .nav-link{width:100%;min-height:44px}
+body.board-workspace-page.board-hyresadmin-active #board-hyresadmin-footer{display:block;margin-top:auto}
+body.board-workspace-page.board-hyresadmin-active #app-sidebar>.sidebar-brand[hidden],
+body.board-workspace-page.board-hyresadmin-active #app-sidebar>.workspace-label[hidden]{display:none!important}
