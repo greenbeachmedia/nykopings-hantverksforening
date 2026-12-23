@@ -171,7 +171,30 @@
   <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><span>En förening i Nyköping</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
   <script src="auth-client.js?v=20261216-auth1"></script>
-  <script src="konto.js?v=20261223-session-timeout1"></script>
+  <script>
+  (() => {
+    const host = document.querySelector("#portal-housing");
+    const panel = document.querySelector("#portal-housing-panel");
+    if (panel) panel.hidden = false;
+    if (host) host.innerHTML = '<p class="portal-empty">Startar Mina sidor …</p>';
+    const showStartupError = text => {
+      if (host) host.innerHTML = '<p class="portal-empty">' + text + '</p>';
+      const status = document.querySelector("#account-status");
+      if (status) { status.hidden = false; status.classList.add("is-error"); status.textContent = text; }
+    };
+    window.addEventListener("error", event => {
+      if (event.filename && event.filename.includes("konto.js")) {
+        showStartupError("Mina sidor kunde inte starta. Ett JavaScript-fel hindrade sidan från att läsa in.");
+      }
+    });
+    setTimeout(() => {
+      if (host && host.textContent.includes("Startar Mina sidor")) {
+        showStartupError("Mina sidor kunde inte starta sin programkod. Kontrollera anslutningen och försök igen.");
+      }
+    }, 4000);
+  })();
+</script>
+<script src="konto.js?v=20261223-startup-diagnostic1" onerror="document.querySelector('#portal-housing').innerHTML='<p class=&quot;portal-empty&quot;>Mina sidor kunde inte ladda sin programfil.</p>'"></script>
   <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
 <script id="lucide-dom-ready">document.addEventListener("DOMContentLoaded",function(){window.lucide?.createIcons?.();});</script>
 </body>
