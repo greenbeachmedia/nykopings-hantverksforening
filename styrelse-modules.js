@@ -406,10 +406,15 @@ function renderArvodes(){
  setHtml("#board-arvodes-list",html||empty("Du har inga registrerade arvodesposter ännu."));
 }
 function showBoardPage(page){
- // Stäng mobilmenyn när en intern portalsida väljs.
- const sidebar=document.querySelector(".board-sidebar");
- sidebar?.classList.remove("is-open");
- document.querySelector("#board-mobile-menu-toggle")?.setAttribute("aria-expanded","false");
+ // Stäng alltid mobilmenyn när en portalvy väljs.
+ const sidebar=document.querySelector("#board-sidebar");
+ const backdrop=document.querySelector("#board-mobile-menu-backdrop");
+ const toggle=document.querySelector("#board-mobile-menu-toggle");
+ sidebar?.classList.remove("mobile-open","is-open");
+ backdrop?.setAttribute("hidden","");
+ toggle?.setAttribute("aria-expanded","false");
+ document.body.classList.remove("board-menu-open");
+
  const allowed=["oversikt","nycklar","lagenheter","hyresgaster","medlemmar","arvoden","styrelseinfo","anslag","bostadskö","utveckling"];
  if(!allowed.includes(page))page="oversikt";
  if(["lagenheter","hyresgaster","medlemmar"].includes(page)&&!canManageRegister)page="oversikt";
@@ -418,10 +423,12 @@ function showBoardPage(page){
  ["#board-overview-welcome","#board-overview-heading","#register"].forEach(sel=>{const el=$(sel);if(el)el.hidden=!overview;});
  document.querySelectorAll("[data-board-panel]").forEach(el=>{el.hidden=el.dataset.boardPanel!==page;});
  document.querySelectorAll("[data-board-page]").forEach(el=>{const active=el.dataset.boardPage===page;el.classList.toggle("active",active);if(active)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");});
- const titles={oversikt:"Styrelsens arbetsyta",nycklar:"Nyckelregister",lagenheter:"Lägenhetsregister",hyresgaster:"Hyresgästregister",arvoden:"Mina arvodeskort",styrelseinfo:"Styrelseinformation",anslag:"Anslag och information","bostadskö":"Bostadskö",utveckling:"Utvecklingsplan"};
+ const titles={oversikt:"Styrelsens arbetsyta",nycklar:"Nyckelregister",lagenheter:"Lägenhetsregister",hyresgaster:"Hyresgästregister",medlemmar:"Medlemsregister",arvoden:"Mina arvodeskort",styrelseinfo:"Styrelseinformation",anslag:"Anslag och information","bostadskö":"Bostadskö",utveckling:"Utvecklingsplan"};
  const heading=document.querySelector(".board-topbar h1");if(heading)heading.textContent=titles[page]||titles.oversikt;
  if(page!=="oversikt")history.replaceState(null,"","#"+page);else history.replaceState(null,"",location.pathname);
  window.lucide?.createIcons?.();
+ // Flytta användaren till sidans början så rubriken och den nya vyn syns direkt.
+ window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 }
 function money(v){return new Intl.NumberFormat("sv-SE",{style:"currency",currency:"SEK",maximumFractionDigits:2}).format(Number(v||0));}
 function resetArvodeForm(){
