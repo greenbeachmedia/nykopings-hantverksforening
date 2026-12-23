@@ -119,12 +119,9 @@ async function bootBoardWorkspace(){
  document.querySelector("#board-greeting").textContent="Hej "+first+"!";
  loading.hidden=true;app.hidden=false;window.lucide?.createIcons?.();
  showBoardSection("hyresadmin");
- // Keep the portal shell as the document; use the embedded app route until
- // a separate clean-URL namespace is routed through this shell rather than the
- // /hyresadmin/* reverse-proxy endpoint.
- const embeddedRoute=location.hash.startsWith("#hyresadmin")?location.hash.slice("#hyresadmin".length)||"/":"/";
- const embeddedHash="#hyresadmin"+(embeddedRoute.startsWith("/")?embeddedRoute:"/"+embeddedRoute);
- if(location.hash!==embeddedHash)history.replaceState({boardPage:"hyresadmin"},"",location.pathname+location.search+embeddedHash);
+ // The /styrelse/* namespace is rewritten to this portal shell by Pages.
+ // Keep the visible clean path; the canonical app reads it through the proxy route bridge.
+ if(location.pathname==="/styrelse")history.replaceState({boardPage:"hyresadmin"},"","/styrelse/"+location.search);
  loadOriginalHyresadmin().catch(()=>{});
 }
 document.addEventListener("DOMContentLoaded",bootBoardWorkspace);
