@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261223-board-entry1"><link rel="stylesheet" href="styrelse.css?v=20261223-mobile-detail7"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/greenbeachmedia/nykopings-hantverksforening@main/shared-apartment-card.css?v=20261223-ios-tapfix2">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/greenbeachmedia/hyresadmin@2308db822034a3d21ab4517a6a2d60e615e219f3/shared-apartment-detail.css?v=20261223-rent-history-layout1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/greenbeachmedia/hyresadmin@2308db822034a3d21ab4517a6a2d60e615e219f3/shared-apartment-detail.css?v=20261223-rent-history-layout2">
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body class="account-page board-workspace-page">
@@ -42,6 +42,12 @@
 <div id="board-loading" class="board-state"><span class="board-spinner"></span> Kontrollerar din inloggning och behörighet…</div>
 <div id="board-denied" class="board-state" hidden><i data-lucide="shield-alert"></i><strong>Du har inte behörighet till styrelsens arbetsyta.</strong><span>Logga in med ett aktivt styrelsekonto eller kontakta systemadministratören.</span><a class="board-primary-button" href="konto.html">Till Mina sidor</a></div>
 <div id="board-app" hidden>
+<div class="board-global-search">
+ <label for="board-global-search-input"><i data-lucide="search"></i><span>SÖK I STYRELSENS REGISTER</span></label>
+ <input id="board-global-search-input" type="search" autocomplete="off" placeholder="Sök lägenhet, person, nyckel, parkering eller dokument…">
+ <div id="board-global-search-results" class="board-global-search-results" role="listbox" aria-label="Sökresultat" hidden></div>
+ <small>Sökningen visar endast uppgifter som ditt konto har behörighet att läsa.</small>
+</div>
 <section class="board-welcome-card" id="board-overview-welcome"><div><span class="board-kicker">VÄLKOMMEN TILL ARBETSYTAN</span><h2 id="board-greeting">Hej!</h2><p>Här samlas styrelsens administrativa arbete. Du arbetar på föreningens webbplats med samma tydliga arbetsflöde och registerstruktur som i HYRESADMIN.</p></div><div class="board-welcome-icon"><i data-lucide="panels-top-left"></i></div></section>
 <div class="board-section-heading" id="board-overview-heading"><div><span class="board-kicker">ADMINISTRATION</span><h2>Arbetsområden</h2></div><span class="board-section-note">Behörighetsstyrt · Gemensamma register</span></div>
 <div class="board-live-summary" id="register">
@@ -91,6 +97,6 @@
 </section>
 </div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script src="auth-client.js?v=20261216-auth1"></script><script src="styrelse.js?v=20261223-account-link1"></script><script src="https://cdn.jsdelivr.net/gh/greenbeachmedia/nykopings-hantverksforening@main/shared-apartment-card.js?v=20261223-ios-tapfix2"></script>
-    <script src="https://cdn.jsdelivr.net/gh/greenbeachmedia/hyresadmin@27e9e8dee602f6e4bd498aa9d0891e64b8e010a4/shared-apartment-detail.js"></script><script src="styrelse-modules.js?v=20261223-rent-mobile1"></script><script type="module" src="styrelse-key-register.js?v=20261222-keymodule2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script src="auth-client.js?v=20261216-auth1"></script><script src="styrelse.js?v=20261223-mobile-menu-fix1"></script><script src="https://cdn.jsdelivr.net/gh/greenbeachmedia/nykopings-hantverksforening@main/shared-apartment-card.js?v=20261223-ios-tapfix2"></script>
+    <script src="https://cdn.jsdelivr.net/gh/greenbeachmedia/hyresadmin@27e9e8dee602f6e4bd498aa9d0891e64b8e010a4/shared-apartment-detail.js"></script><script src="styrelse-modules.js?v=20261223-global-search1"></script><script type="module" src="styrelse-key-register.js?v=20261222-keymodule2"></script>
 </body></html>
