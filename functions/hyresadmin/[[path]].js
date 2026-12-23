@@ -90,9 +90,9 @@ function rewriteAppRoutes(source) {
   );
   output = output
     .replaceAll("./HYRESADMIN%20LOGOS/", "/hyresadmin/HYRESADMIN%20LOGOS/")
-    .replaceAll('"/"+pageSlugs.', '"/hyresadmin/"+pageSlugs.')
-    .replaceAll('"/"+base', '"/hyresadmin/"+base')
-    .replaceAll('"/register/"+base', '"/hyresadmin/register/"+base');
+    .replaceAll('"/"+pageSlugs.', '"/styrelse/"+pageSlugs.')
+    .replaceAll('"/"+base', '"/styrelse/"+base')
+    .replaceAll('"/register/"+base', '"/styrelse/"+base');
   return output;
 }
 
