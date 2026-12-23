@@ -184,7 +184,8 @@
     };
     window.addEventListener("error", event => {
       if (event.filename && event.filename.includes("konto.js")) {
-        showStartupError("Mina sidor kunde inte starta. Ett JavaScript-fel hindrade sidan från att läsa in.");
+        const detail = [event.message || "Okänt JavaScript-fel", event.lineno ? "rad " + event.lineno : "", event.colno ? "kolumn " + event.colno : ""].filter(Boolean).join(" · ");
+        showStartupError("JavaScript-fel i Mina sidor: " + detail);
       }
     });
     setTimeout(() => {
