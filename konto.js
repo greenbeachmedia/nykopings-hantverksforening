@@ -450,22 +450,4 @@ resetForm.addEventListener("submit",async event=>{
 client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||(!session&&event==="INITIAL_SESSION"))window.location.replace("login.html");});
 document.querySelector("#portal-header-bell")?.addEventListener("click",()=>document.querySelector("#portal-notifications")?.scrollIntoView({behavior:"smooth",block:"start"}));
 
-const accountMenuToggle=document.querySelector(".account-menu-toggle");
-const accountMainNav=document.querySelector("#account-main-nav");
-function closeAccountMenu(){
-  if(!accountMenuToggle||!accountMainNav)return;
-  accountMenuToggle.setAttribute("aria-expanded","false");
-  accountMenuToggle.setAttribute("aria-label","Öppna meny");
-  accountMainNav.classList.remove("open");
-}
-accountMenuToggle?.addEventListener("click",()=>{
-  const isOpen=accountMenuToggle.getAttribute("aria-expanded")==="true";
-  accountMenuToggle.setAttribute("aria-expanded",String(!isOpen));
-  accountMenuToggle.setAttribute("aria-label",isOpen?"Öppna meny":"Stäng meny");
-  accountMainNav?.classList.toggle("open",!isOpen);
-});
-accountMainNav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeAccountMenu));
-document.addEventListener("keydown",event=>{if(event.key==="Escape")closeAccountMenu();});
-window.addEventListener("resize",()=>{if(window.innerWidth>800)closeAccountMenu();});
-
 loadAccount();
