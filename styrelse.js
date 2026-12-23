@@ -1,6 +1,14 @@
 const client=window.nhfSupabase;
 const loading=document.querySelector("#board-loading"),denied=document.querySelector("#board-denied"),app=document.querySelector("#board-app");
 function showDenied(){loading.hidden=true;app.hidden=true;denied.hidden=false;window.lucide?.createIcons?.();}
+// Behåll föreningens namn i webbläsarfliken även när HYRESADMIN byter sidtitel.
+const boardDocumentTitle="Styrelseportal | Nyköpings Fabriks- och Hantverksförening";
+const enforceBoardDocumentTitle=()=>{
+ if(document.title!==boardDocumentTitle) document.title=boardDocumentTitle;
+};
+enforceBoardDocumentTitle();
+const boardTitleObserver=new MutationObserver(enforceBoardDocumentTitle);
+boardTitleObserver.observe(document.head,{subtree:true,childList:true,characterData:true});
 let hyresadminLoadPromise=null;
 function showBoardSection(page){
  const hyresadmin=document.querySelector("#board-hyresadmin-panel");
