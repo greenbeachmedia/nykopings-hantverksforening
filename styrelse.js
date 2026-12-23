@@ -79,7 +79,7 @@ async function loadOriginalHyresadmin(){
   window.__HYRESADMIN_PORTAL_SYNC__=syncCanonicalNavigation;
   const canonicalNavObserver=new MutationObserver(syncCanonicalNavigation);
   canonicalNavObserver.observe(root,{childList:true,subtree:true});
-  await import("/hyresadmin/app.js?v=20261223-embedded-portal2");
+  await import("/hyresadmin/app.js?v=20261223-card-proxy-fix1");
   syncCanonicalNavigation();
  })().catch(error=>{
   const root=document.querySelector("#app");
