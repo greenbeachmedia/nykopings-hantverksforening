@@ -36,7 +36,7 @@ async function loadOriginalHyresadmin(){
  if(hyresadminLoadPromise)return hyresadminLoadPromise;
  hyresadminLoadPromise=(async()=>{
   const root=document.querySelector("#app");
-  root.innerHTML='<div class="boot-screen"><img class="brand-mark brand-logo" src="/assets/fabriklogo_black.png" alt="Nyköpings Fabriks- och Hantverksförening" style="display:block;width:176px;height:110px;object-fit:contain;background:#fff;padding:10px;border-radius:12px;margin:0 auto 18px"><p>Startar HYRESADMIN…</p></div>';
+  root.innerHTML='<div class="boot-screen"><img class="brand-mark brand-logo" src="/assets/fabriklogo_black.png" alt="Nyköpings Fabriks- och Hantverksförening" style="display:block;width:176px;height:110px;object-fit:contain;object-position:center center;margin:0 auto 0"><p>Startar HYRESADMIN…</p></div>';
   const styles=["/hyresadmin/styles.css?v=20261223-embedded1","https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css","https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/style.css"];
   for(const href of styles){if(![...document.styleSheets].some(x=>x.href===new URL(href,location.href).href)){const l=document.createElement("link");l.rel="stylesheet";l.href=href;document.head.appendChild(l);}}
   await loadScript("/hyresadmin/config.js");
@@ -51,7 +51,7 @@ async function loadOriginalHyresadmin(){
    if(image){
     image.src="/assets/fabriklogo_black.png";
     image.alt="Nyköpings Fabriks- och Hantverksförening";
-    image.style.cssText="display:block;justify-self:center;align-self:center;width:176px;height:110px;object-fit:contain;background:#fff;padding:10px;border:0;outline:0;box-shadow:none;border-radius:12px;margin:0 0 18px";
+    image.style.cssText="display:block;justify-self:center;align-self:center;width:176px;height:110px;object-fit:contain;object-position:center center;margin:0 auto";
    }
   };
   replaceEmbeddedBootLogo();
