@@ -49,6 +49,7 @@ function rewriteAppRoutes(source) {
   output = output.replace(/function tenantIdFromLocation\(\) \{[\s\S]*?\n\}/, tenantIdFromLocation);
   output = output.replace(/function updatePageUrl\(page, replace = false\) \{[\s\S]*?\n\}/, updatePageUrl);
   output = output
+    .replaceAll("./HYRESADMIN%20LOGOS/", "/hyresadmin/HYRESADMIN%20LOGOS/")
     .replaceAll('"/"+pageSlugs.', '"#hyresadmin/"+pageSlugs.')
     .replaceAll('"/"+base', '"#hyresadmin/"+base')
     .replaceAll('"/register/"+base', '"#hyresadmin/register/"+base');
