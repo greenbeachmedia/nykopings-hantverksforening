@@ -299,6 +299,8 @@ function openRegisterDetail(kind,id){
  overlay.innerHTML=kind==="apartment"?'<section class="board-edit-dialog board-detail-dialog board-apartment-detail-dialog" role="dialog" aria-modal="true"><button type="button" class="board-edit-close" aria-label="Stäng">×</button><div class="board-detail-content">'+body+'</div></section>':'<section class="board-edit-dialog board-detail-dialog" role="dialog" aria-modal="true"><button type="button" class="board-edit-close" aria-label="Stäng">×</button><span class="board-kicker">HYRESADMIN · REGISTER</span><h2>'+title+'</h2><div class="board-detail-content">'+body+'</div></section>';
  document.body.appendChild(overlay);
  if(contractContext)loadBoardApartmentContracts(overlay,contractContext);
+ const rentToggle=overlay.querySelector("#toggle-apartment-rent-history"),rentHost=overlay.querySelector("#apartment-rent-history-content");
+ rentToggle?.addEventListener("click",()=>{const show=rentHost.hidden;rentHost.hidden=!show;rentToggle.textContent=show?"Dölj hyreshistorik":"Visa hyreshistorik";rentToggle.setAttribute("aria-expanded",String(show));});
  const close=()=>overlay.remove();
  overlay.querySelector(".board-edit-close").addEventListener("click",close);
  if(kind==="apartment"&&canManageRegister){
