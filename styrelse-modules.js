@@ -114,41 +114,25 @@ function renderApartments(){
   },"data-open-apartment");
  }).join("");
  setHtml("#board-apartments-list",html||empty(q?"Inga lägenheter matchar sökningen.":"Inga lägenheter matchar filtreringen."));
- // Delegate from the document in capture phase so taps still work if a
- // nested element or mobile browser prevents the card's own click handler.
+ // Bind directly to each rendered card. This avoids relying on document-level
+ // delegation for iOS Safari touch/click dispatch.
  document.querySelectorAll("#board-apartments-list [data-open-apartment]").forEach(card=>{
   card.setAttribute("role","button");card.setAttribute("tabindex","0");
- });
- if(!window.__boardApartmentTapHandler){
-  window.__boardApartmentTapHandler=true;
-  let lastApartmentOpen={id:"",at:0};
-  const activateApartmentCard=event=>{
-   const card=event.target?.closest?.("#board-apartments-list [data-open-apartment]");
-   if(!card||event.target?.closest?.("[data-edit-apartment]"))return;
-   const apartmentId=card.getAttribute("data-open-apartment");
-   if(!apartmentId)return;
+  let lastOpenAt=0;
+  const open=event=>{
+   if(event?.target?.closest?.("[data-edit-apartment]"))return;
    const now=Date.now();
-   if(lastApartmentOpen.id===apartmentId&&now-lastApartmentOpen.at<800)return;
-   lastApartmentOpen={id:apartmentId,at:now};
-   event.preventDefault?.();
-   event.stopPropagation?.();
-   openRegisterDetail("apartment",apartmentId);
+   if(now-lastOpenAt<900)return;
+   lastOpenAt=now;
+   event?.preventDefault?.();
+   event?.stopPropagation?.();
+   openRegisterDetail("apartment",card.getAttribute("data-open-apartment"));
   };
-  // iOS Safari fallback: listen for the native touchend event as well as
-  // Pointer Events. Keep capture enabled so child markup cannot swallow taps.
-  document.addEventListener("touchend",event=>{
-   activateApartmentCard(event);
-  },{capture:true,passive:false});
-  document.addEventListener("pointerup",event=>{
-   if(event.pointerType==="touch"||event.pointerType==="pen")activateApartmentCard(event);
-  },true);
-  document.addEventListener("click",activateApartmentCard,true);
-  document.addEventListener("keydown",event=>{
-   if(event.key!=="Enter"&&event.key!==" ")return;
-   const card=event.target?.closest?.("#board-apartments-list [data-open-apartment]");
-   if(card){event.preventDefault();activateApartmentCard(event);}
-  },true);
- }
+  card.addEventListener("click",open);
+  card.addEventListener("keydown",event=>{
+   if(event.key==="Enter"||event.key===" "){event.preventDefault();open(event);}
+  });
+ });
  window.lucide?.createIcons?.();
 }
 
