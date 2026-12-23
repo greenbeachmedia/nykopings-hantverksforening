@@ -32,6 +32,54 @@ function renderStats(){
  $("#board-stat-keys").textContent=state.keys.length+state.keyItems.length+state.looseKeys.length;
  $("#board-stat-board").textContent=state.board.length;
 }
+
+function renderGlobalSearch(){
+ const input=$("#board-global-search-input"),host=$("#board-global-search-results");
+ if(!input||!host)return;
+ const q=String(input.value||"").trim().toLocaleLowerCase("sv-SE");
+ if(q.length<2){host.hidden=true;host.innerHTML="";return;}
+ const hits=[],aptById=new Map(state.apartments.map(x=>[x.id,x])),tenantById=new Map(state.tenants.map(x=>[x.id,x])),systems=new Map(state.lockSystems.map(x=>[x.id,x])),spaces=new Map(state.parkingSpaces.map(x=>[x.id,x]));
+ const add=(kind,id,title,detail,haystack,openKind=null)=>{
+  if(!String(haystack||"").toLocaleLowerCase("sv-SE").includes(q))return;
+  hits.push({kind,id,title,detail,openKind});
+ };
+ if(canViewRegister)state.apartments.forEach(a=>{
+  const occ=canViewTenancyInfo?apartmentOccupancy(a).occupants.map(x=>x.person?.full_name||"").join(" "):"";
+  const terms=state.rentTerms.filter(x=>x.apartment_id===a.id);
+  const rentText=terms.map(x=>[x.ordinary_rent,x.discount_amount].join(" ")).join(" ");
+  const address=[a.street_address,a.postal_code,a.city].filter(Boolean).join(", ");
+  add("Lägenhet",a.id,"Lägenhet #"+(a.apartment_number||"–"),[address,a.area_sqm?a.area_sqm+" kvm":""].filter(Boolean).join(" · "),[a.apartment_number,address,occ,rentText].join(" "),"apartment");
+ });
+ state.tenants.forEach(t=>add("Person",t.id,t.full_name||"Personkort",[t.email||"",t.phone||""].filter(Boolean).join(" · "),[t.full_name,t.email,t.phone].join(" "),canManageRegister?"tenant":null));
+ state.keys.forEach(k=>{
+  const a=aptById.get(k.apartment_id)||{};
+  add("Lägenhetsnyckel",k.id,k.key_number||"Nyckel utan nummer",["Lgh "+(a.apartment_number||"–"),a.street_address].filter(Boolean).join(" · "),[k.key_number,a.apartment_number,a.street_address].join(" "),canManageKeys?"keys":null);
+ });
+ state.keyItems.forEach(k=>{
+  const sys=systems.get(k.lock_system_id)||{},a=aptById.get(sys.apartment_id)||{},t=tenantById.get(k.tenant_id)||{};
+  add("Nyckelmärkning",k.id,k.marking||"Omärkt nyckel",[sys.system_name,a.street_address,a.apartment_number?"Lgh "+a.apartment_number:""].filter(Boolean).join(" · "),[k.marking,sys.system_name,a.street_address,a.apartment_number,t.full_name].join(" "),canManageKeys?"keys":null);
+ });
+ state.looseKeys.forEach(k=>add("Fristående nyckel",k.id,k.marking||"Omärkt fristående nyckel",[k.lock_system,k.location_description].filter(Boolean).join(" · "),[k.marking,k.lock_system,k.holder_name,k.company_name,k.location_description,k.status].join(" "),canManageKeys?"keys":null));
+ state.parkingAssignments.forEach(p=>{
+  const space=spaces.get(p.parking_space_id)||{},a=aptById.get(p.apartment_id)||{},t=tenantById.get(p.tenant_id)||{};
+  const title=(space.space_type==="garage"?"Garage":space.space_type==="carport"?"Carport":"P-plats")+" "+(space.parking_number||"");
+  add("Parkering",p.id,title,[a.street_address,a.apartment_number?"Lgh "+a.apartment_number:"",p.monthly_fee?p.monthly_fee+" kr/mån":""].filter(Boolean).join(" · "),[title,a.street_address,a.apartment_number,t.full_name,p.monthly_fee].join(" "),"apartment");
+ });
+ state.notices.forEach(x=>add("Styrelsemeddelande",x.id,x.title||"Meddelande",x.created_at?new Date(x.created_at).toLocaleDateString("sv-SE"):"",[x.title,x.body].join(" "),null));
+ state.documents.forEach(x=>add("Styrelsedokument",x.id,x.title||x.file_name||"Dokument",[x.category,x.description].filter(Boolean).join(" · "),[x.title,x.file_name,x.category,x.description].join(" "),null));
+ state.library.forEach(x=>add("Anslag",x.id,x.title||x.notice_heading||"Anslag",x.organization_name||"",[x.title,x.notice_heading,x.organization_name].join(" "),null));
+ state.entrance.forEach(x=>add("Entrétavla",x.id,x.display_name||"Entréuppgift",[x.street_address,x.apartment_number?"Lgh "+x.apartment_number:""].filter(Boolean).join(" · "),[x.street_address,x.apartment_number,x.display_name,x.description,x.floor_label].join(" "),null));
+ state.board.forEach(x=>{const t=tenantById.get(x.tenant_id)||{};add("Styrelseuppdrag",x.id,x.position_title||"Styrelseuppdrag",t.full_name||"",[x.position_title,t.full_name].join(" "),null);});
+ state.ideas.forEach(x=>add("Utvecklingsplan",x.id,x.title||"Utvecklingspunkt",[x.area,x.status].filter(Boolean).join(" · "),[x.title,x.description,x.area,x.notes].join(" "),null));
+ state.arvodes.forEach(x=>add("Arvodespost",x.id,x.title||"Arvodespost",x.entry_date||"",[x.title,x.description,x.category_key,x.entry_date].join(" "),null));
+ const ranked=hits.slice(0,14);
+ if(!ranked.length){host.innerHTML='<div class="board-global-search-empty">Inga träffar i de register du har behörighet att söka i.</div>';host.hidden=false;return;}
+ host.innerHTML=ranked.map(x=>{
+  const action=x.openKind?'<button type="button" class="board-global-search-result" data-global-search-open="'+esc(x.openKind)+'" data-global-search-id="'+esc(x.id)+'"><span class="board-global-search-result-type">'+esc(x.kind)+'</span><strong>'+esc(x.title)+'</strong><small>'+esc(x.detail||"")+'</small></button>':'<div class="board-global-search-result is-static"><span class="board-global-search-result-type">'+esc(x.kind)+'</span><strong>'+esc(x.title)+'</strong><small>'+esc(x.detail||"")+'</small></div>';
+  return action;
+ }).join("");
+ host.hidden=false;
+}
 function renderKeys(){
  const q=($("#board-key-search")?.value||"").toLocaleLowerCase("sv-SE").trim();
  const aptById=new Map(state.apartments.map(a=>[a.id,a]));
@@ -432,10 +480,10 @@ async function load(){
  safeQuery(db.from("parking_assignments").select("id,tenant_id,apartment_id,parking_space_id,monthly_fee,valid_from,valid_to"),"#board-apartments-list","Parkeringskopplingar"),
  safeQuery(db.from("parking_spaces").select("id,parking_number,space_type"),"#board-apartments-list","Parkeringsplatser"),
  safeQuery(db.from("apartment_storage_units").select("id,apartment_id,storage_type,storage_number,notes,building_address"),"#board-apartments-list","Förrådsregister"),
- canManageKeys?safeQuery(db.from("apartment_keys").select("id,apartment_id,key_number").order("key_number"),"#board-keys-list","Lägenhetsnycklar"):Promise.resolve([]),
- canManageKeys?safeQuery(db.from("apartment_key_items").select("id,lock_system_id,item_type,marking,tenant_id,issued_at").order("marking"),"#board-keys-list","Nyckelmärkningar"):Promise.resolve([]),
- canManageKeys?safeQuery(db.from("apartment_lock_systems").select("id,apartment_id,system_name").order("system_name"),"#board-keys-list","Låssystem"):Promise.resolve([]),
- canManageKeys?safeQuery(db.from("loose_key_items").select("id,lock_system,marking,holder_name,company_name,location_description,status,issued_at").order("marking"),"#board-keys-list","Fristående nycklar"):Promise.resolve([]),
+ safeQuery(db.from("apartment_keys").select("id,apartment_id,key_number").order("key_number"),"#board-keys-list","Lägenhetsnycklar"),
+ safeQuery(db.from("apartment_key_items").select("id,lock_system_id,item_type,marking,tenant_id,issued_at").order("marking"),"#board-keys-list","Nyckelmärkningar"),
+ safeQuery(db.from("apartment_lock_systems").select("id,apartment_id,system_name").order("system_name"),"#board-keys-list","Låssystem"),
+ safeQuery(db.from("loose_key_items").select("id,lock_system,marking,holder_name,company_name,location_description,status,issued_at").order("marking"),"#board-keys-list","Fristående nycklar"),
  safeQuery(db.from("board_assignments").select("id,tenant_id,position_title,start_date,end_date").lte("start_date",new Date().toISOString().slice(0,10)).or("end_date.is.null,end_date.gte."+new Date().toISOString().slice(0,10)).order("position_title"),"#board-assignments-list","Styrelseuppdrag"),
  safeQuery(db.from("board_notices").select("id,title,body,created_at").order("created_at",{ascending:false}),"#board-notices-list","Styrelsemeddelanden"),
  safeQuery(db.from("board_documents").select("id,title,category,description,file_name,storage_path,created_at").order("created_at",{ascending:false}),"#board-documents-list","Styrelsedokument"),
@@ -601,6 +649,22 @@ document.addEventListener("DOMContentLoaded",()=>{
   form.reset();feedback.textContent="Dokumentet är uppladdat.";button.disabled=false;await load();
  });
  ["#board-key-search","#board-apartment-search","#board-tenant-search"].forEach(sel=>$(sel)?.addEventListener("input",()=>({ "#board-key-search":renderKeys,"#board-apartment-search":renderApartments,"#board-tenant-search":renderTenants}[sel])()));
+ $("#board-global-search-input")?.addEventListener("input",renderGlobalSearch);
+ $("#board-global-search-input")?.addEventListener("focus",renderGlobalSearch);
+ document.addEventListener("click",event=>{
+  const result=event.target.closest("[data-global-search-open]");
+  if(result){
+   const kind=result.dataset.globalSearchOpen,id=result.dataset.globalSearchId;
+   $("#board-global-search-results").hidden=true;$("#board-global-search-input").value="";
+   if(kind==="apartment"){showBoardPage("lagenheter");openRegisterDetail("apartment",id);}
+   else if(kind==="tenant"&&canManageRegister){showBoardPage("hyresgaster");openRegisterDetail("tenant",id);}
+   else if(kind==="keys"&&canManageKeys)showBoardPage("nycklar");
+   return;
+  }
+  if(!event.target.closest(".board-global-search"))$("#board-global-search-results").hidden=true;
+ });
+ $("#board-global-search-input")?.addEventListener("keydown",event=>{if(event.key==="Escape"){$("#board-global-search-results").hidden=true;event.currentTarget.blur();}});
+
  $("#board-apartment-sort")?.addEventListener("change",e=>{apartmentSort=e.target.value;renderApartments();});
  $("#board-tenant-sort")?.addEventListener("change",e=>{tenantSort=e.target.value;renderTenants();});
  $("#board-member-search")?.addEventListener("input",renderMembers);
