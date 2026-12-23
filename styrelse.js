@@ -51,7 +51,7 @@ async function loadOriginalHyresadmin(){
    if(image){
     image.src="/assets/fabriklogo_black.png";
     image.alt="Nyköpings Fabriks- och Hantverksförening";
-    image.style.cssText="display:block;width:176px;height:110px;object-fit:contain;background:#fff;padding:10px;border:0;outline:0;box-shadow:none;border-radius:12px;margin:0 auto 18px";
+    image.style.cssText="display:block;justify-self:center;align-self:center;width:176px;height:110px;object-fit:contain;background:#fff;padding:10px;border:0;outline:0;box-shadow:none;border-radius:12px;margin:0 0 18px";
    }
   };
   replaceEmbeddedBootLogo();
