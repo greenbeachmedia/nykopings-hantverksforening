@@ -114,6 +114,19 @@ function renderApartments(){
   },"data-open-apartment");
  }).join("");
  setHtml("#board-apartments-list",html||empty(q?"Inga lägenheter matchar sökningen.":"Inga lägenheter matchar filtreringen."));
+ // Bind the apartment-card action directly after rendering. This avoids missed
+ // delegated clicks in the board portal, especially on touch devices.
+ document.querySelectorAll("#board-apartments-list [data-open-apartment]").forEach(card=>{
+  card.setAttribute("role","button");card.setAttribute("tabindex","0");
+  card.addEventListener("click",event=>{
+   if(event.target.closest("[data-edit-apartment]"))return;
+   event.stopPropagation();openRegisterDetail("apartment",card.dataset.openApartment);
+  });
+  card.addEventListener("keydown",event=>{
+   if(event.key!=="Enter"&&event.key!==" ")return;
+   event.preventDefault();event.stopPropagation();openRegisterDetail("apartment",card.dataset.openApartment);
+  });
+ });
  window.lucide?.createIcons?.();
 }
 
