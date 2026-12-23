@@ -23,14 +23,11 @@
 <div class="board-sidebar-links" id="board-sidebar-links">
 <div class="board-sidebar-label">ARBETSYTA</div>
 <a class="board-side-link active" href="#oversikt" data-board-page="oversikt"><i data-lucide="layout-dashboard"></i> Översikt</a>
-<a class="board-side-link" href="#hyresadmin" data-board-page="hyresadmin"><i data-lucide="app-window"></i> HYRESADMIN</a>
-<a class="board-side-link" href="#nycklar" data-board-page="nycklar"><i data-lucide="key-round"></i> Nyckelregister</a>
-<a class="board-side-link" href="#lagenheter" data-board-page="lagenheter"><i data-lucide="building-2"></i> Lägenheter</a>
-<a class="board-side-link" href="#hyresgaster" data-board-page="hyresgaster"><i data-lucide="contact-round"></i> Hyresgäster</a>
-<a class="board-side-link" href="#medlemmar" data-board-page="medlemmar"><i data-lucide="users-round"></i> Medlemmar</a>
-<a class="board-side-link" href="#arvoden" data-board-page="arvoden"><i data-lucide="wallet"></i> Arvoden</a>
+<div class="board-sidebar-label">HYRESADMIN</div>
+<div id="board-hyresadmin-nav" class="board-hyresadmin-nav" hidden></div>
+<div id="board-hyresadmin-footer" class="board-hyresadmin-footer"></div>
+<div class="board-sidebar-label board-portal-tools-label">STYRELSEPORTAL</div>
 <a class="board-side-link" href="#styrelseinfo" data-board-page="styrelseinfo"><i data-lucide="users"></i> Styrelseinformation</a>
-<a class="board-side-link" href="#anslag" data-board-page="anslag"><i data-lucide="image"></i> Anslag</a>
 <a class="board-side-link" href="styrelserummet.html"><i data-lucide="calendar-days"></i> Styrelserummet</a>
 <a class="board-side-link" href="#utveckling" data-board-page="utveckling"><i data-lucide="lightbulb"></i> Utvecklingsplan</a>
 <div class="board-sidebar-foot"><span class="board-live-dot"></span> Gemensam föreningsdata</div></div>
@@ -93,4 +90,38 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script src="auth-client.js?v=20261216-auth1"></script><script src="styrelse.js?v=20261223-embedded-hyresadmin1"></script><script src="https://cdn.jsdelivr.net/gh/greenbeachmedia/nykopings-hantverksforening@main/shared-apartment-card.js?v=20261223-ios-tapfix2"></script>
     <script src="https://cdn.jsdelivr.net/gh/greenbeachmedia/hyresadmin@9938313f30b63daa92a987fbf508601603cf0598/shared-apartment-detail.js"></script><script src="styrelse-modules.js?v=20261223-embedded-hyresadmin1"></script><script type="module" src="styrelse-key-register.js?v=20261222-keymodule2"></script>
 <style>.board-hyresadmin-panel{padding:0;border:0;background:transparent;overflow:visible}.board-hyresadmin-panel #app{min-height:70vh}.board-hyresadmin-panel .app-shell{min-height:calc(100vh - 190px)}</style>
+<style>
+body.board-hyresadmin-active .board-shell{width:100%;max-width:none;min-height:calc(100vh - 150px)}
+body.board-hyresadmin-active .board-content{width:100%;max-width:none;margin:0;padding:0;min-width:0}
+body.board-hyresadmin-active .board-topbar{display:none}
+body.board-hyresadmin-active .board-hyresadmin-panel{display:block;width:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;overflow:visible}
+body.board-hyresadmin-active .board-hyresadmin-panel #app{width:100%;max-width:none;min-height:calc(100vh - 170px)}
+body.board-hyresadmin-active .board-hyresadmin-panel .app-shell{display:block!important;grid-template-columns:minmax(0,1fr)!important;min-height:0!important;width:100%;max-width:none}
+body.board-hyresadmin-active .board-hyresadmin-panel #app-sidebar{display:none!important}
+body.board-hyresadmin-active .board-hyresadmin-panel .main-area{width:100%;max-width:none;min-width:0;min-height:0}
+body.board-hyresadmin-active .board-hyresadmin-panel .mobile-nav-toggle{display:none!important}
+body.board-hyresadmin-active .board-hyresadmin-panel .page-content{width:100%;max-width:none;padding:26px clamp(18px,2.5vw,38px) 38px}
+body.board-hyresadmin-active .board-hyresadmin-panel .app-footer{padding:14px clamp(18px,2.5vw,38px)}
+body.board-hyresadmin-active .board-hyresadmin-nav{display:block!important}
+.board-hyresadmin-nav .main-nav{display:flex;flex-direction:column;align-items:stretch;gap:9px;width:100%;max-height:calc(100vh - 330px);overflow-y:auto;padding:8px 0 12px}
+.board-hyresadmin-nav .nav-group{display:flex;flex-direction:column;align-items:stretch;gap:3px;margin:0}
+.board-hyresadmin-nav .nav-section-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;padding:9px 10px 6px;border:0;background:transparent;color:#aab9ad;font:750 9px Manrope,sans-serif;letter-spacing:1.2px;text-align:left;cursor:pointer}
+.board-hyresadmin-nav .nav-section-toggle:hover{color:#fff;background:#ffffff0b}
+.board-hyresadmin-nav .nav-group-items{display:flex;flex-direction:column;gap:2px}
+.board-hyresadmin-nav .nav-group-items[hidden]{display:none!important}
+.board-hyresadmin-nav .nav-link{display:flex;width:100%;min-height:39px;align-items:center;gap:10px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:#d4dfd6;font:600 11px "DM Sans",sans-serif;text-align:left;cursor:pointer}
+.board-hyresadmin-nav .nav-link:hover,.board-hyresadmin-nav .nav-link.active{background:#ffffff18;color:#fff}
+.board-hyresadmin-nav .nav-icon{display:inline-flex;width:18px;flex:0 0 18px;justify-content:center}
+.board-hyresadmin-nav .nav-icon svg{width:16px;height:16px}
+.board-hyresadmin-footer .sidebar-bottom{display:flex;flex-direction:column;gap:8px;padding:12px 0 0;border-top:1px solid #ffffff20}
+.board-hyresadmin-footer .secure-note{display:flex;gap:9px;align-items:center;color:#c5d2c7;font-size:10px}
+.board-hyresadmin-footer .secure-note small{display:block;color:#aab9ad}
+.board-hyresadmin-footer .logout-button,.board-hyresadmin-footer .portal-sidebar-link{display:flex;align-items:center;gap:9px;width:100%;padding:10px;border:0;border-radius:8px;background:#ffffff0d;color:#e8eee8;font:600 11px "DM Sans",sans-serif;text-align:left;cursor:pointer}
+body.board-hyresadmin-active .board-sidebar-links{min-width:0}
+@media(max-width:760px){
+ body.board-hyresadmin-active .board-content{padding:0 12px 18px}
+ body.board-hyresadmin-active .board-hyresadmin-panel .page-content{padding:20px 2px 30px}
+ .board-hyresadmin-nav .main-nav{max-height:48vh}
+}
+</style>
 </body></html>
