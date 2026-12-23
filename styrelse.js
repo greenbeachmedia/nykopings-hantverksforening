@@ -27,15 +27,13 @@ async function loadOriginalHyresadmin(){
  hyresadminLoadPromise=(async()=>{
   const root=document.querySelector("#app");
   root.innerHTML='<div class="boot-screen"><img class="brand-mark brand-logo" src="/hyresadmin/HYRESADMIN%20LOGOS/HYRESADMIN_LOGO_GREEN.png" alt="HYRESADMIN"><p>Startar HYRESADMIN…</p></div>';
-  const styles=["/hyresadmin/styles.css?v=20261223-embedded1"];
+  const styles=["/hyresadmin/styles.css?v=20261223-embedded1","https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css","https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/style.css"];
   for(const href of styles){if(![...document.styleSheets].some(x=>x.href===new URL(href,location.href).href)){const l=document.createElement("link");l.rel="stylesheet";l.href=href;document.head.appendChild(l);}}
   await loadScript("/hyresadmin/config.js");
   await loadScript("https://cdn.jsdelivr.net/npm/flatpickr");
   await loadScript("https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/sv.js");
   await loadScript("https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/index.js");
   await loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
-  await loadScript("https://cdn.jsdelivr.net/gh/greenbeachmedia/nykopings-hantverksforening@main/shared-apartment-card.js?v=20261223-shared-card2");
-  await loadScript("/hyresadmin/shared-apartment-detail.js?v=20261223-canonical6");
   window.__HYRESADMIN_EMBEDDED__=true;
   await import("/hyresadmin/app.js?v=20261223-embedded-portal1");
  })().catch(error=>{
