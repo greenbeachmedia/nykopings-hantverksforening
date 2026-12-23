@@ -28,7 +28,7 @@ async function loadOriginalHyresadmin(){
  if(hyresadminLoadPromise)return hyresadminLoadPromise;
  hyresadminLoadPromise=(async()=>{
   const root=document.querySelector("#app");
-  root.innerHTML='<div class="boot-screen"><img class="brand-mark brand-logo" src="/hyresadmin/HYRESADMIN%20LOGOS/HYRESADMIN_LOGO_GREEN.png" alt="HYRESADMIN"><p>Startar HYRESADMIN…</p></div>';
+  root.innerHTML='<div class="boot-screen"><img class="brand-mark brand-logo" src="/assets/fabriklogo_black.png" alt="Nyköpings Fabriks- och Hantverksförening"><p>Startar HYRESADMIN…</p></div>';
   const styles=["/hyresadmin/styles.css?v=20261223-embedded1","https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css","https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/style.css"];
   for(const href of styles){if(![...document.styleSheets].some(x=>x.href===new URL(href,location.href).href)){const l=document.createElement("link");l.rel="stylesheet";l.href=href;document.head.appendChild(l);}}
   await loadScript("/hyresadmin/config.js");
