@@ -114,17 +114,27 @@ function renderApartments(){
   },"data-open-apartment");
  }).join("");
  setHtml("#board-apartments-list",html||empty(q?"Inga lägenheter matchar sökningen.":"Inga lägenheter matchar filtreringen."));
- // Bind the apartment-card action directly after rendering. This avoids missed
- // delegated clicks in the board portal, especially on touch devices.
+ // Use pointer-up for touch screens and click for mouse/keyboard. Some mobile
+ // browsers delay or suppress synthetic click events on article-based cards.
  document.querySelectorAll("#board-apartments-list [data-open-apartment]").forEach(card=>{
   card.setAttribute("role","button");card.setAttribute("tabindex","0");
-  card.addEventListener("click",event=>{
-   if(event.target.closest("[data-edit-apartment]"))return;
-   event.stopPropagation();openRegisterDetail("apartment",card.dataset.openApartment);
+  let lastOpenAt=0;
+  const activate=event=>{
+   if(event?.target?.closest?.("[data-edit-apartment]"))return;
+   const now=Date.now();
+   if(now-lastOpenAt<650)return;
+   lastOpenAt=now;
+   event?.preventDefault?.();event?.stopPropagation?.();
+   const apartmentId=card.getAttribute("data-open-apartment");
+   if(apartmentId)openRegisterDetail("apartment",apartmentId);
+  };
+  card.addEventListener("pointerup",event=>{
+   if(event.pointerType==="touch"||event.pointerType==="pen")activate(event);
   });
+  card.addEventListener("click",activate);
   card.addEventListener("keydown",event=>{
    if(event.key!=="Enter"&&event.key!==" ")return;
-   event.preventDefault();event.stopPropagation();openRegisterDetail("apartment",card.dataset.openApartment);
+   activate(event);
   });
  });
  window.lucide?.createIcons?.();
