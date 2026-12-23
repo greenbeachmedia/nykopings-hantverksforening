@@ -37,9 +37,10 @@ function rewriteAppRoutes(source) {
   if (page === "apartments" && selectedApartmentId) path += "/" + encodeURIComponent(selectedApartmentId);
   else if (["tenants", "loose"].includes(page) && selectedTenantDetailId) path += "/" + encodeURIComponent(selectedTenantDetailId);
   if (window.__HYRESADMIN_EMBEDDED__) {
-    const next = "/hyresadmin" + (path.startsWith("/") ? path : "/" + path);
-    if (window.location.pathname === next && !window.location.hash.startsWith("#hyresadmin")) return;
-    window.history[replace ? "replaceState" : "pushState"]({ page }, "", next + window.location.search);
+    // Keep the portal document mounted; canonical app navigation lives in its hash.
+    const nextHash = "#hyresadmin" + (path.startsWith("/") ? path : "/" + path);
+    if (window.location.hash === nextHash) return;
+    window.history[replace ? "replaceState" : "pushState"]({ page }, "", window.location.pathname + window.location.search + nextHash);
     return;
   }
   if (window.location.pathname === path) return;
