@@ -283,7 +283,7 @@ function openRegisterDetail(kind,id){
   contractContext={id,activeTenancy:occupancy.current,previousTenants,tenants:sharedModel.tenants,parkingAssignments:parking};
   body=window.HyresadminApartmentDetail.renderFull(sharedModel,{
    escapeHtml:esc,displaySwedishDate:value=>value?new Date(value+"T12:00:00").toLocaleDateString("sv-SE"): "",
-   money:moneyLabel,hasPermission:()=>false,storageTextForApartment:apartment=>(apartment.storageUnits||[]).map(unit=>({kallare:"Källare",matkallare:"Matkällare",vind:"Vind",annat:"Annat"}[unit.storage_type]||"Annat")+" "+unit.storage_number).join("; ")
+   money:moneyLabel,hasPermission:permission=>permission==="apartments.manage"&&canManageRegister,storageTextForApartment:apartment=>(apartment.storageUnits||[]).map(unit=>({kallare:"Källare",matkallare:"Matkällare",vind:"Vind",annat:"Annat"}[unit.storage_type]||"Annat")+" "+unit.storage_number).join("; ")
   });
  }else{
   const links=state.links.filter(l=>l.tenant_id===id).map(l=>({...l,tenancy:state.tenancies.find(t=>t.id===l.tenancy_id)})).filter(x=>x.tenancy).sort((a,b)=>String(b.move_in_date||b.tenancy.start_date||"").localeCompare(String(a.move_in_date||a.tenancy.start_date||"")));
@@ -301,6 +301,26 @@ function openRegisterDetail(kind,id){
  if(contractContext)loadBoardApartmentContracts(overlay,contractContext);
  const close=()=>overlay.remove();
  overlay.querySelector(".board-edit-close").addEventListener("click",close);
+ if(kind==="apartment"&&canManageRegister){
+  const editButton=overlay.querySelector("#toggle-apartment-info-edit"),editPanel=overlay.querySelector("#apartment-info-edit");
+  editButton?.addEventListener("click",()=>{editPanel.hidden=false;editButton.setAttribute("aria-expanded","true");editPanel.scrollIntoView({behavior:"smooth",block:"nearest"});});
+  overlay.querySelector("#close-apartment-info-edit")?.addEventListener("click",()=>{editPanel.hidden=true;editButton?.setAttribute("aria-expanded","false");});
+  overlay.querySelector("#apartment-info-form")?.addEventListener("submit",async event=>{
+   event.preventDefault();const form=event.currentTarget,button=form.querySelector('button[type="submit"]'),feedback=overlay.querySelector("#apartment-info-feedback"),values=new FormData(form);
+   button.disabled=true;feedback.textContent="Sparar…";
+   const payload={street_address:String(values.get("street_address")||"").trim()||null,postal_code:String(values.get("postal_code")||"").trim()||null,city:String(values.get("city")||"").trim()||null,area_sqm:String(values.get("area_sqm")||"").trim()?Number(String(values.get("area_sqm")).replace(",",".")):null,rooms:String(values.get("rooms")||"").trim()?Number(String(values.get("rooms")).replace(",",".")):null,floor:String(values.get("floor")||"").trim()!==""?Number(values.get("floor")):null,notes:String(values.get("notes")||"").trim()||null};
+   const result=await db.from("apartments").update(payload).eq("id",id);
+   if(result.error){feedback.textContent="Uppgifterna kunde inte sparas: "+result.error.message;button.disabled=false;return;}
+   feedback.textContent="Sparat.";await load();close();openRegisterDetail("apartment",id);
+  });
+  overlay.querySelector("#housing-publish-form")?.addEventListener("submit",async event=>{
+   event.preventDefault();const form=event.currentTarget,button=form.querySelector('button[type="submit"]'),feedback=overlay.querySelector("#housing-publish-feedback"),values=new FormData(form);
+   button.disabled=true;feedback.textContent="Sparar…";
+   const result=await db.from("apartments").update({website_published:values.get("website_published")==="on",available_from:String(values.get("available_from")||"")||null,website_description:String(values.get("website_description")||"").trim()||null}).eq("id",id);
+   if(result.error){feedback.textContent="Publiceringen kunde inte sparas: "+result.error.message;button.disabled=false;return;}
+   feedback.textContent="Sparat.";await load();close();openRegisterDetail("apartment",id);
+  });
+ }
  const apartmentBack=overlay.querySelector("#board-apartment-detail-back, #back-to-apartments");if(apartmentBack)apartmentBack.addEventListener("click",close);
  overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
 }
