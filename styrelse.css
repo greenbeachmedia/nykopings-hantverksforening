@@ -218,3 +218,10 @@ body.board-workspace-page.board-hyresadmin-active #board-hyresadmin-nav .nav-lin
 body.board-workspace-page.board-hyresadmin-active #board-hyresadmin-footer{display:block;margin-top:auto}
 body.board-workspace-page.board-hyresadmin-active #app-sidebar>.sidebar-brand[hidden],
 body.board-workspace-page.board-hyresadmin-active #app-sidebar>.workspace-label[hidden]{display:none!important}
+
+/* Integrated HYRESADMIN is the landing workspace: suppress the legacy board heading before first paint. */
+body.board-workspace-page.board-hyresadmin-active .board-topbar{display:none!important}
+body.board-workspace-page.board-hyresadmin-active .board-hyresadmin-panel{display:block}
+body.board-workspace-page .board-hyresadmin-panel .boot-screen{width:100%;min-height:calc(100vh - 170px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+body.board-workspace-page .board-hyresadmin-panel .boot-screen img.brand-logo{display:block;width:176px;height:110px;margin:0 auto;object-fit:contain;object-position:center center;align-self:center;justify-self:center}
+body.board-workspace-page .board-hyresadmin-panel .boot-screen p{width:100%;margin:0;text-align:center}
