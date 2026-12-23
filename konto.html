@@ -39,6 +39,33 @@
         nav.classList.toggle('open', opening);
       });
       nav.querySelectorAll('a').forEach(link => link.addEventListener('click', close));
+      // Utloggning hanteras här i menyn så att den inte är beroende av portalens övriga initiering.
+      nav.addEventListener('click', async event => {
+        const button = event.target.closest('#menu-logout-button');
+        if (!button) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (button.disabled) return;
+        button.disabled = true;
+        button.setAttribute('aria-busy', 'true');
+        try {
+          const supabase = window.nhfSupabase;
+          if (!supabase?.auth?.signOut) throw new Error('Inloggningstjänsten är inte tillgänglig.');
+          const { error } = await supabase.auth.signOut();
+          if (error) throw error;
+          window.location.replace('login.html');
+        } catch (error) {
+          button.disabled = false;
+          button.removeAttribute('aria-busy');
+          const status = document.querySelector('#account-status');
+          if (status) {
+            status.hidden = false;
+            status.textContent = 'Det gick inte att logga ut just nu. Kontrollera anslutningen och försök igen.';
+          } else {
+            window.alert('Det gick inte att logga ut just nu. Kontrollera anslutningen och försök igen.');
+          }
+        }
+      });
       document.addEventListener('click', event => { if (!nav.contains(event.target) && !toggle.contains(event.target)) close(); });
       document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
       window.addEventListener('resize', () => { if (window.innerWidth > 800) close(); });
@@ -144,7 +171,7 @@
   <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><span>En förening i Nyköping</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
   <script src="auth-client.js?v=20261216-auth1"></script>
-  <script src="konto.js?v=20261223-menu-logout1"></script>
+  <script src="konto.js?v=20261223-menu-logout2"></script>
   <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
 <script id="lucide-dom-ready">document.addEventListener("DOMContentLoaded",function(){window.lucide?.createIcons?.();});</script>
 </body>
