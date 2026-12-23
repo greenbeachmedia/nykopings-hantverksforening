@@ -177,7 +177,12 @@ async function loadAccount() {
     Array.from(dashboard.children).forEach(node=>{if(node!==resetPanel)node.hidden=true;});
     document.querySelector(".account-actions").hidden=true;return;
   }
-  const {data,error}=await client.functions.invoke("admin-users",{body:{action:"portal_data"}});
+  const portalRequest=client.functions.invoke("admin-users",{body:{action:"portal_data"}});
+  const portalTimeout=new Promise(resolve=>setTimeout(()=>resolve({
+    data:{error:"Servern svarar inte på boendeförfrågan ännu. Försök igen om en liten stund."},
+    error:null
+  }),15000));
+  const {data,error}=await Promise.race([portalRequest,portalTimeout]);
   if(error||data?.error){
     const usernameNode=document.querySelector("#account-login-username");
     if(usernameNode)usernameNode.textContent="Kunde inte hämtas";
