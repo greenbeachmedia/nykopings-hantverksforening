@@ -167,7 +167,15 @@ function renderPortalData(data) {
   refreshPortalLucide();
 }
 async function loadAccount() {
-  const {data:{session},error:sessionError}=await client.auth.getSession();
+  const housingPanel=document.querySelector("#portal-housing-panel");
+  const housingHost=document.querySelector("#portal-housing");
+  if(housingPanel)housingPanel.hidden=false;
+  if(housingHost)housingHost.innerHTML='<p class="portal-empty">Kontrollerar inloggningen …</p>';
+  const sessionResult=await Promise.race([
+    client.auth.getSession(),
+    new Promise((_,reject)=>setTimeout(()=>reject(new Error("Inloggningen svarar inte. Kontrollera anslutningen och ladda om sidan.")),10000))
+  ]);
+  const {data:{session},error:sessionError}=sessionResult;
   if(sessionError||!session){window.location.replace("login.html");return;}
   accountUser=session.user;
   if(accountUser.app_metadata?.portal_disabled===true){await client.auth.signOut();window.location.replace("login.html");return;}
