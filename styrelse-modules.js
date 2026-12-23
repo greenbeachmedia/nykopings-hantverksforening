@@ -50,20 +50,22 @@ function renderGlobalSearch(){
   const address=[a.street_address,a.postal_code,a.city].filter(Boolean).join(", ");
   add("Lägenhet",a.id,"Lägenhet #"+(a.apartment_number||"–"),[address,a.area_sqm?a.area_sqm+" kvm":""].filter(Boolean).join(" · "),[a.apartment_number,address,occ,rentText].join(" "),"apartment");
  });
- state.tenants.forEach(t=>add("Person",t.id,t.full_name||"Personkort",[t.email||"",t.phone||""].filter(Boolean).join(" · "),[t.full_name,t.email,t.phone].join(" "),canManageRegister?"tenant":null));
- state.keys.forEach(k=>{
-  const a=aptById.get(k.apartment_id)||{};
-  add("Lägenhetsnyckel",k.id,k.key_number||"Nyckel utan nummer",["Lgh "+(a.apartment_number||"–"),a.street_address].filter(Boolean).join(" · "),[k.key_number,a.apartment_number,a.street_address].join(" "),canManageKeys?"keys":null);
- });
- state.keyItems.forEach(k=>{
-  const sys=systems.get(k.lock_system_id)||{},a=aptById.get(sys.apartment_id)||{},t=tenantById.get(k.tenant_id)||{};
-  add("Nyckelmärkning",k.id,k.marking||"Omärkt nyckel",[sys.system_name,a.street_address,a.apartment_number?"Lgh "+a.apartment_number:""].filter(Boolean).join(" · "),[k.marking,sys.system_name,a.street_address,a.apartment_number,t.full_name].join(" "),canManageKeys?"keys":null);
- });
- state.looseKeys.forEach(k=>add("Fristående nyckel",k.id,k.marking||"Omärkt fristående nyckel",[k.lock_system,k.location_description].filter(Boolean).join(" · "),[k.marking,k.lock_system,k.holder_name,k.company_name,k.location_description,k.status].join(" "),canManageKeys?"keys":null));
+ if(canManageRegister)state.tenants.forEach(t=>add("Person",t.id,t.full_name||"Personkort",[t.email||"",t.phone||""].filter(Boolean).join(" · "),[t.full_name,t.email,t.phone].join(" "),"tenant"));
+ if(canManageKeys){
+  state.keys.forEach(k=>{
+   const a=aptById.get(k.apartment_id)||{};
+   add("Lägenhetsnyckel",k.id,k.key_number||"Nyckel utan nummer",["Lgh "+(a.apartment_number||"–"),a.street_address].filter(Boolean).join(" · "),[k.key_number,a.apartment_number,a.street_address].join(" "),"keys");
+  });
+  state.keyItems.forEach(k=>{
+   const sys=systems.get(k.lock_system_id)||{},a=aptById.get(sys.apartment_id)||{},t=tenantById.get(k.tenant_id)||{};
+   add("Nyckelmärkning",k.id,k.marking||"Omärkt nyckel",[sys.system_name,a.street_address,a.apartment_number?"Lgh "+a.apartment_number:""].filter(Boolean).join(" · "),[k.marking,sys.system_name,a.street_address,a.apartment_number,t.full_name].join(" "),"keys");
+  });
+  state.looseKeys.forEach(k=>add("Fristående nyckel",k.id,k.marking||"Omärkt fristående nyckel",[k.lock_system,k.location_description].filter(Boolean).join(" · "),[k.marking,k.lock_system,k.holder_name,k.company_name,k.location_description,k.status].join(" "),"keys"));
+ }
  state.parkingAssignments.forEach(p=>{
   const space=spaces.get(p.parking_space_id)||{},a=aptById.get(p.apartment_id)||{},t=tenantById.get(p.tenant_id)||{};
   const title=(space.space_type==="garage"?"Garage":space.space_type==="carport"?"Carport":"P-plats")+" "+(space.parking_number||"");
-  add("Parkering",p.apartment_id||p.id,title,[a.street_address,a.apartment_number?"Lgh "+a.apartment_number:"",p.monthly_fee?p.monthly_fee+" kr/mån":""].filter(Boolean).join(" · "),[title,a.street_address,a.apartment_number,t.full_name,p.monthly_fee].join(" "),p.apartment_id?"apartment":null);
+  add("Parkering",p.apartment_id||p.id,title,[a.street_address,a.apartment_number?"Lgh "+a.apartment_number:"",p.monthly_fee?p.monthly_fee+" kr/mån":""].filter(Boolean).join(" · "),[title,a.street_address,a.apartment_number,canManageRegister?t.full_name:"",p.monthly_fee].join(" "),p.apartment_id?"apartment":null);
  });
  state.notices.forEach(x=>add("Styrelsemeddelande",x.id,x.title||"Meddelande",x.created_at?new Date(x.created_at).toLocaleDateString("sv-SE"):"",[x.title,x.body].join(" "),null));
  state.documents.forEach(x=>add("Styrelsedokument",x.id,x.title||x.file_name||"Dokument",[x.category,x.description].filter(Boolean).join(" · "),[x.title,x.file_name,x.category,x.description].join(" "),null));
