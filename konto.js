@@ -437,7 +437,6 @@ async function signOutAccount(button) {
   }
 }
 logout?.addEventListener("click",()=>signOutAccount(logout));
-document.querySelector("#menu-logout-button")?.addEventListener("click",()=>signOutAccount(document.querySelector("#menu-logout-button")));
 if(new URLSearchParams(window.location.search).get("reset")==="1")resetPanel.hidden=false;
 document.querySelector("#account-password-form")?.addEventListener("submit",async event=>{
   event.preventDefault();
