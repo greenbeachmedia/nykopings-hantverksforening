@@ -78,7 +78,10 @@ function renderPortalData(data) {
   const housingPanel=document.querySelector("#portal-housing-panel");
   const housingHost=document.querySelector("#portal-housing");
   const housing=data.housing||[], parking=data.parking||[];
-  housingPanel.hidden=!housing.length;
+  housingPanel.hidden=!(housing.length || data.roles?.tenant);
+  if (!housing.length && data.roles?.tenant) {
+    housingHost.innerHTML='<p class="portal-empty">Ditt boende är registrerat, men boendeuppgifterna kunde inte visas. Ladda om sidan eller kontakta föreningen om felet kvarstår.</p>';
+  }
   const money=value=>Number(value||0).toLocaleString("sv-SE",{maximumFractionDigits:0})+" kr";
   housingHost.innerHTML=housing.length?housing.map(item=>{
     const rooms=Number(item.rooms)===1?"1 rum med kokvrå":(item.rooms?String(item.rooms).replace(".",",")+" rum och kök":"Rum ej angivet");
@@ -181,7 +184,11 @@ async function loadAccount() {
   if(error||data?.error){
     const usernameNode=document.querySelector("#account-login-username");
     if(usernameNode)usernameNode.textContent="Kunde inte hämtas";
-    status.textContent=data?.error||"Dina föreningsuppgifter kunde inte hämtas just nu.";return;
+    status.hidden=false;
+    status.classList.add("is-error");
+    status.textContent=data?.error||"Dina föreningsuppgifter kunde inte hämtas just nu.";
+    console.error("Mina sidor: portal_data kunde inte hämtas", error||data?.error);
+    return;
   }
   portalData=data;
   const usernameNode=document.querySelector("#account-login-username");
