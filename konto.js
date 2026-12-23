@@ -212,16 +212,9 @@ async function loadAccount() {
   const canSwitchWorkspace=viewRoles.includes("association_admin")||viewRoles.includes("master");
   const switcher=document.querySelector("#role-view-switcher");
   if(switcher)switcher.hidden=!canSwitchWorkspace;
-  const boardRoleResult={data:viewRoles.some(role=>["board","master","association_admin"].includes(role))?[{role:"board"}]:[],error:null};
-  if(!boardRoleResult.error&&boardRoleResult.data?.length){
-    const actions=document.querySelector(".account-actions");
-    if(actions&&!document.querySelector("#open-board-workspace")){
-      const link=document.createElement("a");
-      link.id="open-board-workspace";link.className="button button-dark";link.href="styrelse.html";
-      link.innerHTML='<i data-lucide="layout-dashboard"></i> Öppna styrelsens arbetsyta';
-      actions.prepend(link);refreshPortalLucide();
-    }
-  }
+  const boardLink=document.querySelector("#open-board-workspace");
+  if(boardLink)boardLink.hidden=!viewRoles.some(role=>["board","master","association_admin"].includes(role));
+  refreshPortalLucide();
   if(!data.profile){status.textContent="Ditt konto är inte kopplat till ett personkort. Kontakta föreningen.";return;}
   document.querySelector("#profile-name").value=data.profile.full_name||"";
   document.querySelector("#profile-email").value=data.profile.email||"";
