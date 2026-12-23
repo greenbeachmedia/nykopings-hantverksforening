@@ -98,12 +98,20 @@ function renderApartments(){
   const address=[a.street_address,a.postal_code,a.city].filter(Boolean).join(", ");
   const rooms=Number(a.rooms)===1?"1 RUM MED KOKVRÅ":(a.rooms?String(a.rooms).replace(".",",")+" RUM OCH KÖK":"");
   const specs=[a.area_sqm?esc(a.area_sqm)+" KVM":"",rooms,a.floor!=null?(a.floor===0?"ENTRÉPLAN":"VÅN "+esc(a.floor)):""].filter(Boolean);
-  const status=!a.is_active?"INAKTIV":o.notice?"UPPSAGD":realPeople.length?"UTHYRD":o.future?"KOMMANDE INFLYTT":"LEDIG",cls=!a.is_active?"status-inactive":o.notice?"status-notice":realPeople.length?"status-occupied":o.future?"status-upcoming":"status-vacant";
-  const statusDate=value=>value?new Date(value+"T12:00:00").toLocaleDateString("sv-SE",{day:"numeric",month:"long",year:"numeric"}):"";
-  const line=o.vacantFrom?'<span class="apartment-status-date">Ledig från '+statusDate(o.vacantFrom)+'</span>':"";
-  const outs=o.plannedMoveOuts.map(x=>'<span class="apartment-moveout-notice">'+esc(x.full_name)+' flyttar ut '+statusDate(x.date)+'</span>').join("");
-  const upcoming=o.future?'<span class="apartment-status-upcoming-date">Nästa inflytt '+statusDate(o.future.start_date)+'</span>':"";
-  return '<article class="apartment-card board-apartment-card '+(!a.is_active?"inactive":"")+'" role="button" tabindex="0" data-open-apartment="'+esc(a.id)+'"><div class="apartment-card-top"><div class="apartment-number">#'+esc(a.apartment_number||"Ej numrerad")+'</div><span class="apartment-type '+cls+'">'+status+'</span></div><div class="apartment-address">'+esc(address||"Adress ej angiven")+'</div>'+(specs.length?'<div class="apartment-specs">'+specs.map(x=>'<span class="apartment-spec-badge">'+x+'</span>').join("")+'</div>':"")+'<div class="apartment-tenant"><div class="apartment-tenant-content">'+(realPeople.length?'<span class="apartment-tenant-label">'+(realPeople.length===1?"HYRESGÄST":"HYRESGÄSTER")+'</span>':"")+'<strong>'+tenantNames+'</strong><div class="apartment-occupancy-status">'+line+outs+upcoming+'</div></div></div><div class="apartment-finance"><div><span>Grundhyra</span><strong>'+money(rent)+'</strong></div>'+(discount>0?'<div><span>Rabatt</span><strong class="discount-value">− '+money(discount)+'</strong></div>':"")+(parking.length?'<div><span>Parkering'+(parkingLabel?' · '+esc(parkingLabel):"")+'</span><strong>'+money(parkingFee)+'</strong></div>':"")+'</div><div class="apartment-total"><span>Totalt per månad</span><strong>'+money(total)+'</strong></div></article>';
+  const hasPlannedMoveOut=o.plannedMoveOuts.length>0;
+  const status=!a.is_active?"INAKTIV":o.notice?"UPPSAGD":hasPlannedMoveOut?"UTFYTT PLANERAD":realPeople.length?"UTHYRD":o.future?"KOMMANDE INFLYTT":"LEDIG";
+  const cls=!a.is_active?"status-inactive":(o.notice||hasPlannedMoveOut)?"status-notice":realPeople.length?"status-occupied":o.future?"status-upcoming":"status-vacant";
+  const statusDate=value=>value?new Date(value+"T12:00:00").toLocaleDateString("sv-SE",{day:"numeric",month:"short",year:"numeric"}):"";
+  const sharedSpecs=[a.area_sqm?String(a.area_sqm)+" KVM":"",a.rooms?String(a.rooms).replace(".",",")+" RUM "+(Number(String(a.rooms).replace(",", "."))===1?"MED KOKVRÅ":"OCH KÖK"):"",a.floor!=null?(a.floor===0?"ENTRÉPLAN":"VÅN "+a.floor):""].filter(Boolean);
+  return window.HyresadminApartmentCard.render({
+   id:a.id,number:a.apartment_number,isActive:a.is_active,isGuest:a.apartment_type==="guest",status,statusClass:cls,
+   address,specs:sharedSpecs,tenants:realPeople.map(x=>x.person.full_name),
+   vacancyLabel:o.vacantFrom?'<span class="apartment-status-date">Ledig från '+statusDate(o.vacantFrom)+'</span>':"",
+   moveOuts:o.plannedMoveOuts.map(x=>({name:x.full_name,date:statusDate(x.date)})),
+   occupancyNote:hasPlannedMoveOut&&!o.notice?'<span class="apartment-status-date">Lägenheten är fortsatt uthyrd.</span>':"",
+   upcomingLabel:o.future?'<span class="apartment-status-upcoming-date">Nästa inflytt '+statusDate(o.future.start_date)+'</span>':"",
+   rent,discount,hasParking:parking.length>0,parkingLabel,parkingFee,total
+  },"data-open-apartment");
  }).join("");
  setHtml("#board-apartments-list",html||empty(q?"Inga lägenheter matchar sökningen.":"Inga lägenheter matchar filtreringen."));
  window.lucide?.createIcons?.();
