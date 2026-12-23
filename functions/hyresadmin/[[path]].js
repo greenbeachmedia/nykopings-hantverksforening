@@ -106,7 +106,7 @@ export async function onRequest({ request }) {
   // Browser navigations to legacy HYRESADMIN page URLs must return to the
   // association portal shell. Asset/API requests remain on the canonical proxy.
   const acceptsHtml = (request.headers.get("Accept") || "").includes("text/html");
-  const isClientRoute = acceptsHtml && upstreamPath !== "/" && !/\\.[a-z0-9]+$/i.test(upstreamPath);
+    const isClientRoute = acceptsHtml && upstreamPath !== "/" && !/\.[a-z0-9]+$/i.test(upstreamPath);
   if (isClientRoute) {
     return Response.redirect(incoming.origin + "/styrelse" + upstreamPath + incoming.search, 302);
   }
