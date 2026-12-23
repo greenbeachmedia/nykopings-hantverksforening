@@ -356,17 +356,19 @@ function renderArvodes(){
  setHtml("#board-arvodes-list",html||empty("Du har inga registrerade arvodesposter ännu."));
 }
 function showBoardPage(page){
- const allowed=["oversikt","hyresadmin","nycklar","lagenheter","hyresgaster","medlemmar","arvoden","styrelseinfo","anslag","bostadskö","utveckling"];
+ const allowed=["oversikt","hyresadmin","styrelseinfo","bostadskö","utveckling"];
  if(!allowed.includes(page))page="oversikt";
  if(["lagenheter","hyresgaster","medlemmar"].includes(page)&&!canManageRegister)page="oversikt";
  if(page==="nycklar"&&!canManageKeys)page="oversikt";
  const overview=page==="oversikt";
+ document.body.classList.toggle("board-hyresadmin-active",page==="hyresadmin");
+ const hyresadminNav=document.querySelector("#board-hyresadmin-nav");if(hyresadminNav)hyresadminNav.hidden=page!=="hyresadmin";
  ["#board-overview-welcome","#board-overview-heading","#register"].forEach(sel=>{const el=$(sel);if(el)el.hidden=!overview;});
  document.querySelectorAll("[data-board-panel]").forEach(el=>{el.hidden=el.id==="board-hyresadmin-panel"?page!=="hyresadmin":el.dataset.boardPanel!==page;});
  document.querySelectorAll("[data-board-page]").forEach(el=>{const active=el.dataset.boardPage===page;el.classList.toggle("active",active);if(active)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");});
  const titles={oversikt:"Styrelsens arbetsyta",hyresadmin:"HYRESADMIN",nycklar:"Nyckelregister",lagenheter:"Lägenhetsregister",hyresgaster:"Hyresgästregister",arvoden:"Mina arvodeskort",styrelseinfo:"Styrelseinformation",anslag:"Anslag och information","bostadskö":"Bostadskö",utveckling:"Utvecklingsplan"};
  const heading=document.querySelector(".board-topbar h1");if(heading)heading.textContent=titles[page]||titles.oversikt;
- if(page!=="oversikt")history.replaceState(null,"","#"+page);else history.replaceState(null,"",location.pathname);
+ if(page==="hyresadmin"){if(!location.hash.startsWith("#hyresadmin"))history.replaceState(null,"",location.pathname+location.search+"#hyresadmin");}else if(page!=="oversikt")history.replaceState(null,"","#"+page);else history.replaceState(null,"",location.pathname);
  window.lucide?.createIcons?.();
 }
 function money(v){return new Intl.NumberFormat("sv-SE",{style:"currency",currency:"SEK",maximumFractionDigits:2}).format(Number(v||0));}
@@ -604,6 +606,6 @@ document.addEventListener("DOMContentLoaded",()=>{
  $("#board-development-form")?.addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,d=new FormData(f),button=$("#board-development-save"),feedback=$("#board-development-feedback");const title=String(d.get("title")||"").trim();if(title.length<3){feedback.textContent="Ange en tydlig rubrik.";return;}button.disabled=true;feedback.textContent="Sparar idén…";const result=await db.from("board_development_ideas").insert({title,description:String(d.get("description")||"").trim()||null,area:String(d.get("area")||"Övrigt"),priority:String(d.get("priority")||"normal"),status:"idea",source_context:"Föreslagen från styrelsens utvecklingsplan",proposed_by:currentUserId});button.disabled=false;if(result.error){feedback.textContent="Kunde inte spara: "+result.error.message;return;}f.reset();feedback.textContent="Idén är sparad.";await load();});
  document.addEventListener("change",async e=>{const select=e.target.closest("[data-idea-status]");if(!select)return;const result=await db.from("board_development_ideas").update({status:select.value,updated_at:new Date().toISOString()}).eq("id",select.dataset.ideaStatus);if(result.error){alert("Statusen kunde inte uppdateras: "+result.error.message);return;}await load();});
  document.addEventListener("click",async e=>{const button=e.target.closest("[data-idea-delete]");if(!button)return;if(!confirm("Vill du ta bort den här utvecklingspunkten?"))return;const result=await db.from("board_development_ideas").delete().eq("id",button.dataset.ideaDelete);if(result.error){alert("Punkten kunde inte tas bort: "+result.error.message);return;}await load();});
- load().then(()=>{showBoardPage(location.hash.replace("#","")||"oversikt");}).catch(e=>{console.error(e);});
+ load().then(()=>{const route=location.hash.replace(/^#/,"");showBoardPage(route.startsWith("hyresadmin")?"hyresadmin":route||"oversikt");}).catch(e=>{console.error(e);});
 });
 })();
