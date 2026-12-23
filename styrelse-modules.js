@@ -4,7 +4,7 @@ const db=window.nhfSupabase;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let canManageRegister=false,canManageKeys=false,currentTenantId=null,currentUserId=null;
-let state={apartments:[],tenants:[],tenancies:[],links:[],memberships:[],rentTerms:[],parkingAssignments:[],parkingSpaces:[],keys:[],keyItems:[],lockSystems:[],looseKeys:[],board:[],notices:[],documents:[],library:[],entrance:[],arvodes:[],ideas:[]};
+let state={apartments:[],tenants:[],tenancies:[],links:[],memberships:[],rentTerms:[],parkingAssignments:[],parkingSpaces:[],storageUnits:[],keys:[],keyItems:[],lockSystems:[],looseKeys:[],board:[],notices:[],documents:[],library:[],entrance:[],arvodes:[],ideas:[]};
 let apartmentOccupancyFilter="all",apartmentAddressFilter="all",apartmentSort="number_asc",tenantStatusFilter="all",tenantSort="name_asc";
 const setHtml=(sel,html)=>{const el=$(sel);if(el)el.innerHTML=html;};
 const fail=(sel,msg)=>setHtml(sel,'<div class="board-error">'+esc(msg)+'</div>');
@@ -283,7 +283,7 @@ function openRegisterDetail(kind,id){
   contractContext={id,activeTenancy:occupancy.current,previousTenants,tenants:sharedModel.tenants,parkingAssignments:parking};
   body=window.HyresadminApartmentDetail.renderFull(sharedModel,{
    escapeHtml:esc,displaySwedishDate:value=>value?new Date(value+"T12:00:00").toLocaleDateString("sv-SE"): "",
-   money:moneyLabel,hasPermission:()=>false,storageTextForApartment:()=> ""
+   money:moneyLabel,hasPermission:()=>false,storageTextForApartment:apartment=>(apartment.storageUnits||[]).map(unit=>({kallare:"Källare",matkallare:"Matkällare",vind:"Vind",annat:"Annat"}[unit.storage_type]||"Annat")+" "+unit.storage_number).join("; ")
   });
  }else{
   const links=state.links.filter(l=>l.tenant_id===id).map(l=>({...l,tenancy:state.tenancies.find(t=>t.id===l.tenancy_id)})).filter(x=>x.tenancy).sort((a,b)=>String(b.move_in_date||b.tenancy.start_date||"").localeCompare(String(a.move_in_date||a.tenancy.start_date||"")));
@@ -379,6 +379,7 @@ async function load(){
   safeQuery(db.from("rent_terms").select("apartment_id,valid_from,valid_to,ordinary_rent,discount_amount").order("valid_from",{ascending:false}),"#board-apartments-list","Hyresvillkor"),
  safeQuery(db.from("parking_assignments").select("id,tenant_id,apartment_id,parking_space_id,monthly_fee,valid_from,valid_to"),"#board-apartments-list","Parkeringskopplingar"),
  safeQuery(db.from("parking_spaces").select("id,parking_number,space_type"),"#board-apartments-list","Parkeringsplatser"),
+ safeQuery(db.from("apartment_storage_units").select("id,apartment_id,storage_type,storage_number,notes,building_address"),"#board-apartments-list","Förrådsregister"),
  canManageKeys?safeQuery(db.from("apartment_keys").select("id,apartment_id,key_number").order("key_number"),"#board-keys-list","Lägenhetsnycklar"):Promise.resolve([]),
  canManageKeys?safeQuery(db.from("apartment_key_items").select("id,lock_system_id,item_type,marking,tenant_id,issued_at").order("marking"),"#board-keys-list","Nyckelmärkningar"):Promise.resolve([]),
  canManageKeys?safeQuery(db.from("apartment_lock_systems").select("id,apartment_id,system_name").order("system_name"),"#board-keys-list","Låssystem"):Promise.resolve([]),
@@ -392,7 +393,7 @@ async function load(){
  safeQuery(db.from("board_development_ideas").select("id,title,description,area,priority,status,source_context,notes,proposed_by,created_at,updated_at").order("created_at",{ascending:false}),"#board-development-list","Utvecklingsplan")
  ];
  const result=await Promise.all(tasks);
- [state.apartments,state.tenants,state.tenancies,state.links,state.memberships,state.rentTerms,state.parkingAssignments,state.parkingSpaces,state.keys,state.keyItems,state.lockSystems,state.looseKeys,state.board,state.notices,state.documents,state.library,state.entrance,state.arvodes,state.ideas]=result.map(x=>x||[]);
+ [state.apartments,state.tenants,state.tenancies,state.links,state.memberships,state.rentTerms,state.parkingAssignments,state.parkingSpaces,state.storageUnits,state.keys,state.keyItems,state.lockSystems,state.looseKeys,state.board,state.notices,state.documents,state.library,state.entrance,state.arvodes,state.ideas]=result.map(x=>x||[]);
  
  renderStats();if(!canManageRegister){$("#board-stat-tenants").textContent="–";}if(!canManageKeys){$("#board-stat-keys").textContent="–";}else{renderKeys();}renderApartments();renderTenants();renderMembers();renderBoard();renderArvodes();renderDevelopmentIdeas();
 }
