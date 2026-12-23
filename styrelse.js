@@ -61,18 +61,7 @@ async function bootBoardWorkspace(){
   sidebar?.classList.toggle("is-open",open);
   mobileMenu?.setAttribute("aria-expanded",String(Boolean(open)));
  });
- sidebar?.querySelectorAll(".board-side-link").forEach(link=>link.addEventListener("click",event=>{
-  closeMobileMenu();
-  if(link.dataset.boardPage==="hyresadmin"){
-   event.preventDefault();
-   showBoardSection("hyresadmin");
-   history.replaceState({boardPage:"hyresadmin"},"",location.pathname+location.search+"#hyresadmin");
-   loadOriginalHyresadmin().catch(()=>{});
-  }else if(link.dataset.boardPage){
-   showBoardSection(link.dataset.boardPage);
-   history.replaceState({boardPage:link.dataset.boardPage},"",location.pathname+location.search+"#"+link.dataset.boardPage);
-  }
- }));
+ 
  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMobileMenu();});
  window.addEventListener("resize",()=>{if(window.innerWidth>760)closeMobileMenu();});
  const viewSwitcher=document.querySelector("#board-role-view-switcher");
@@ -85,6 +74,8 @@ async function bootBoardWorkspace(){
  document.querySelector("#board-avatar").textContent=fullName.split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
  document.querySelector("#board-greeting").textContent="Hej "+first+"!";
  loading.hidden=true;app.hidden=false;window.lucide?.createIcons?.();
- if(location.hash.startsWith("#hyresadmin")){showBoardSection("hyresadmin");loadOriginalHyresadmin().catch(()=>{});}
+ showBoardSection("hyresadmin");
+ if(!location.hash.startsWith("#hyresadmin"))history.replaceState({boardPage:"hyresadmin"},"",location.pathname+location.search+"#hyresadmin");
+ loadOriginalHyresadmin().catch(()=>{});
 }
 document.addEventListener("DOMContentLoaded",bootBoardWorkspace);
