@@ -231,3 +231,35 @@ body.board-workspace-page .board-mobile-menu-close{display:none}
  body.board-workspace-page .board-user{flex:0 0 auto}
 }
 @media(prefers-reduced-motion:reduce){body.board-workspace-page .board-sidebar{transition:none}}
+
+
+/* Korrigering: sidomenyn ska vara synlig på dator och fungera som drawer på mobil. */
+@media (min-width:761px){
+ body.board-workspace-page .board-shell{grid-template-columns:252px minmax(0,1fr)}
+ body.board-workspace-page .board-sidebar{
+  position:relative;inset:auto;width:auto;height:auto;max-height:none;min-height:0;
+  padding:26px 17px 18px;overflow:visible;overscroll-behavior:auto;
+  border:0;border-radius:0;box-shadow:none;transform:none;transition:none;
+  display:flex;flex-direction:column;align-items:stretch;gap:10px;
+ }
+ body.board-workspace-page .board-mobile-menu-toggle,
+ body.board-workspace-page .board-mobile-menu-close,
+ body.board-workspace-page .board-mobile-menu-backdrop{display:none!important}
+ body.board-workspace-page .board-sidebar-links{display:flex!important;flex-direction:column;gap:4px}
+ body.board-workspace-page .board-sidebar-links .board-sidebar-label,
+ body.board-workspace-page .board-sidebar-links .board-sidebar-foot{display:block}
+}
+@media (max-width:760px){
+ body.board-workspace-page .board-shell{grid-template-columns:1fr}
+ body.board-workspace-page .board-sidebar{
+  position:fixed;z-index:1000;inset:0 auto 0 0;width:min(86vw,330px);height:100dvh;max-height:100dvh;
+  min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:12px;
+  padding:20px 16px 16px;overflow-y:auto;overscroll-behavior:contain;
+  border:0;border-radius:0 14px 14px 0;box-shadow:18px 0 50px rgba(16,39,29,.22);
+  transform:translateX(-110%);transition:transform .24s ease;background:#183c31;
+ }
+ body.board-workspace-page .board-sidebar.mobile-open{transform:translateX(0)}
+ body.board-workspace-page .board-mobile-menu-toggle{display:inline-flex!important}
+ body.board-workspace-page .board-mobile-menu-close{display:grid!important}
+ body.board-workspace-page .board-sidebar-links{display:flex!important;flex-direction:column;gap:4px}
+}
