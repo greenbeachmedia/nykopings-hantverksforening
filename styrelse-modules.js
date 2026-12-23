@@ -362,7 +362,7 @@ function showBoardPage(page){
  if(page==="nycklar"&&!canManageKeys)page="oversikt";
  const overview=page==="oversikt";
  document.body.classList.toggle("board-hyresadmin-active",page==="hyresadmin");
- const hyresadminNav=document.querySelector("#board-hyresadmin-nav");if(hyresadminNav)hyresadminNav.hidden=page!=="hyresadmin";
+ const hyresadminNav=document.querySelector("#board-hyresadmin-nav");if(hyresadminNav)hyresadminNav.hidden=page!=="hyresadmin";const hyresadminFooter=document.querySelector("#board-hyresadmin-footer");if(hyresadminFooter)hyresadminFooter.hidden=page!=="hyresadmin";
  ["#board-overview-welcome","#board-overview-heading","#register"].forEach(sel=>{const el=$(sel);if(el)el.hidden=!overview;});
  document.querySelectorAll("[data-board-panel]").forEach(el=>{el.hidden=el.id==="board-hyresadmin-panel"?page!=="hyresadmin":el.dataset.boardPanel!==page;});
  document.querySelectorAll("[data-board-page]").forEach(el=>{const active=el.dataset.boardPage===page;el.classList.toggle("active",active);if(active)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");});
