@@ -225,3 +225,13 @@ body.board-workspace-page.board-hyresadmin-active .board-hyresadmin-panel{displa
 body.board-workspace-page .board-hyresadmin-panel .boot-screen{width:100%;min-height:calc(100vh - 170px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
 body.board-workspace-page .board-hyresadmin-panel .boot-screen img.brand-logo{display:block;width:176px;height:110px;margin:0 auto;object-fit:contain;object-position:center center;align-self:center;justify-self:center}
 body.board-workspace-page .board-hyresadmin-panel .boot-screen p{width:100%;margin:0;text-align:center}
+
+/* The association loading logo must remain frameless in the integrated workspace. */
+body.board-workspace-page .board-hyresadmin-panel .boot-screen img.brand-logo{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  padding:0!important;
+  border-radius:0!important;
+}
