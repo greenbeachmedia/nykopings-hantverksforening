@@ -5,7 +5,7 @@
 <title>Styrelseportal | Nyköpings Fabriks- och Hantverksförening</title><link rel="icon" type="image/png" href="assets/fabriklogo_gold.png"><link rel="apple-touch-icon" href="assets/fabriklogo_gold.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261223-hyresadmin-css-isolation1"><link rel="stylesheet" href="styrelse.css?v=20261224-canonical-sidebar-sticky2"><script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261223-hyresadmin-css-isolation1"><link rel="stylesheet" href="styrelse.css?v=20261224-evening-drawer1"><script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body class="account-page board-workspace-page board-hyresadmin-active">
 <div class="topline"><div class="container topline-inner"><span>NYKÖPING · SÖDERMANLAND</span><span>FÖRENINGENS ADMINISTRATION</span></div></div>
@@ -15,15 +15,16 @@
 </div></header>
 <main class="board-workspace-main">
 <div class="board-shell">
-<aside class="board-sidebar">
-<div class="board-sidebar-brand"><img src="assets/fabriklogo_gold.png" alt="Nyköpings Fabriks- och Hantverksförening" style="display:block;width:100%;max-width:208px;height:76px;margin:0 auto;object-fit:contain;object-position:center center"></div>
-<button type="button" class="board-mobile-menu-toggle" id="board-mobile-menu-toggle" aria-expanded="false" aria-controls="board-sidebar-links"><i data-lucide="menu"></i><span>Meny</span></button>
+<button type="button" class="board-mobile-menu-toggle" id="board-mobile-menu-toggle" aria-expanded="false" aria-label="Öppna menyn"><i data-lucide="menu"></i><span>Meny</span></button>
+<aside class="board-sidebar" id="board-sidebar">
+<div class="board-sidebar-brand"><img src="assets/fabriklogo_gold.png" alt="Nyköpings Fabriks- och Hantverksförening" style="display:block;width:100%;max-width:208px;height:76px;margin:0 auto;object-fit:contain;object-position:center center"><button type="button" class="board-mobile-menu-close" id="board-mobile-menu-close" aria-label="Stäng menyn"><i data-lucide="x"></i></button></div>
 <div class="board-sidebar-links" id="board-sidebar-links">
 <div class="board-sidebar-label">MENY</div>
 <div id="board-hyresadmin-nav" class="board-hyresadmin-nav" hidden></div>
 <div id="board-hyresadmin-footer" class="board-hyresadmin-footer" hidden></div>
 <div class="board-sidebar-foot"><span class="board-live-dot"></span> Gemensam föreningsdata</div></div>
 </aside>
+<div class="board-mobile-menu-backdrop" id="board-mobile-menu-backdrop" hidden></div>
 <section class="board-content">
 <div class="board-topbar"><div><span class="board-breadcrumb">FÖRENINGEN / ADMINISTRATION</span><h1>Styrelsens arbetsyta</h1><div id="board-role-view-switcher" class="role-view-switcher board-role-view-switcher" hidden aria-label="Växla visningsläge"><span>VISA WEBBPLATSEN SOM</span><a class="role-view-option" href="konto.html"><i data-lucide="house"></i> Hyresgäst / medlem</a><a class="role-view-option is-active" href="styrelse.html" aria-current="page"><i data-lucide="users"></i> Styrelse</a></div></div><div class="board-user"><span class="board-avatar" id="board-avatar">–</span><span><strong id="board-user-name">Hämtar konto…</strong><small id="board-user-role">Kontrollerar behörighet</small></span></div></div>
 <div id="board-loading" class="board-state"><span class="board-spinner"></span> Kontrollerar din inloggning och behörighet…</div>
@@ -78,7 +79,7 @@
 </section>
 </div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script src="auth-client.js?v=20261216-auth1"></script><script src="styrelse.js?v=20261224-host-fix1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script src="auth-client.js?v=20261216-auth1"></script><script src="styrelse.js?v=20261224-evening-drawer1"></script>
 <style>.board-sidebar-brand{justify-content:center!important;text-align:center}.board-sidebar-brand img{margin-left:auto!important;margin-right:auto!important;object-position:center center!important}.board-hyresadmin-panel{padding:0;border:0;background:transparent;overflow:visible}.board-hyresadmin-panel #app{min-height:70vh}.board-hyresadmin-panel .app-shell{min-height:calc(100vh - 190px)}</style>
 <style>
 body.board-hyresadmin-active .board-shell{width:100%;max-width:none;min-height:calc(100vh - 150px)}

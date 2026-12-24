@@ -133,8 +133,7 @@ async function loadOriginalHyresadmin(){
      if(control.matches(".nav-link[data-page]")){
       const navigated=api?.navigate?.(control.dataset.page);
       if(navigated){
-       document.querySelector(".board-sidebar")?.classList.remove("is-open");
-       document.querySelector("#board-mobile-menu-toggle")?.setAttribute("aria-expanded","false");
+       closeMobileMenu();
       }
      }else{
       api?.toggleSection?.(control.dataset.navToggle);
@@ -162,15 +161,31 @@ async function bootBoardWorkspace(){
  const {data:roles,error}=await withStartupTimeout(client.from("association_user_roles").select("role").eq("user_id",session.user.id).eq("is_active",true).in("role",["board","master","association_admin"]),"Kontroll av styrelsebehörigheten");
  if(error)throw error;
  if(!roles?.length){showDenied();return;}
- const sidebar=document.querySelector(".board-sidebar");
+ const sidebar=document.querySelector("#board-sidebar");
  const mobileMenu=document.querySelector("#board-mobile-menu-toggle");
- const closeMobileMenu=()=>{sidebar?.classList.remove("is-open");mobileMenu?.setAttribute("aria-expanded","false");};
+ const mobileMenuClose=document.querySelector("#board-mobile-menu-close");
+ const menuBackdrop=document.querySelector("#board-mobile-menu-backdrop");
+ const closeMobileMenu=()=>{
+  sidebar?.classList.remove("mobile-open","is-open");
+  menuBackdrop?.setAttribute("hidden","");
+  mobileMenu?.setAttribute("aria-expanded","false");
+  document.body.classList.remove("board-menu-open");
+ };
+ const openMobileMenu=()=>{
+  sidebar?.classList.add("mobile-open");
+  menuBackdrop?.removeAttribute("hidden");
+  mobileMenu?.setAttribute("aria-expanded","true");
+  document.body.classList.add("board-menu-open");
+ };
  mobileMenu?.addEventListener("click",()=>{
-  const open=!sidebar?.classList.contains("is-open");
-  sidebar?.classList.toggle("is-open",open);
-  mobileMenu?.setAttribute("aria-expanded",String(Boolean(open)));
+  if(sidebar?.classList.contains("mobile-open"))closeMobileMenu();
+  else openMobileMenu();
  });
- 
+ mobileMenuClose?.addEventListener("click",closeMobileMenu);
+ menuBackdrop?.addEventListener("click",closeMobileMenu);
+ document.addEventListener("click",event=>{
+  if(event.target.closest(".board-sidebar .nav-link,.board-sidebar .board-side-link"))closeMobileMenu();
+ },true);
  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMobileMenu();});
  window.addEventListener("resize",()=>{if(window.innerWidth>760)closeMobileMenu();});
  const viewSwitcher=document.querySelector("#board-role-view-switcher");

@@ -730,57 +730,53 @@ body.board-workspace-page .board-hyresadmin-panel .shared-detail-residents>span{
 }
 
 
-/* Mobile: keep the complete board navigation block pinned while the page scrolls.
-   The shell must not clip sticky positioning; long open menus scroll inside the sidebar. */
-@media(max-width:760px){
-  body.board-workspace-page .board-shell{
-    overflow:visible!important;
-  }
-  body.board-workspace-page .board-sidebar{
-    position:sticky!important;
-    top:0!important;
-    z-index:100!important;
-    align-self:start!important;
-    max-height:100dvh!important;
-    overflow-y:auto!important;
-    overflow-x:hidden!important;
-    overscroll-behavior:contain;
-    -webkit-overflow-scrolling:touch;
-  }
-}
 
-/* Mobile HYRESADMIN integration: keep the complete association sidebar (logo + canonical menu) in view while the document scrolls. */
-@media (max-width:760px){
-  body.board-workspace-page.board-hyresadmin-active .board-shell{
-    overflow:visible!important;
-  }
-  body.board-workspace-page.board-hyresadmin-active .board-sidebar{
-    position:sticky!important;
-    top:0!important;
-    z-index:500!important;
-    align-self:start!important;
-    display:flex!important;
-    flex-direction:column!important;
-    max-height:100dvh!important;
-    min-height:0!important;
-    overflow-y:auto!important;
-    overflow-x:hidden!important;
-    overscroll-behavior:contain;
-    -webkit-overflow-scrolling:touch;
-    background:#183c31;
-  }
-  body.board-workspace-page.board-hyresadmin-active .board-sidebar-brand{
-    flex:0 0 auto;
-  }
-  body.board-workspace-page.board-hyresadmin-active #board-sidebar-links{
-    display:flex!important;
-    flex-direction:column!important;
-    min-height:0;
-    flex:1 1 auto;
-  }
-  body.board-workspace-page.board-hyresadmin-active #board-hyresadmin-nav,
-  body.board-workspace-page.board-hyresadmin-active #board-hyresadmin-nav .main-nav{
-    min-width:0;
-    width:100%;
-  }
+
+/* Återställ mobilmenyn till den utskjutande overlay-menyn från 23 december. */
+@media(max-width:760px){
+ body.board-workspace-page.board-menu-open{overflow:hidden!important}
+ body.board-workspace-page .board-shell{display:block!important;overflow:visible!important}
+ body.board-workspace-page .board-mobile-menu-toggle{
+  display:inline-flex!important;position:fixed!important;z-index:1001!important;
+  top:12px!important;left:12px!important;width:46px!important;height:46px!important;
+  min-height:46px!important;padding:0!important;align-items:center!important;justify-content:center!important;
+  border:1px solid #ffffff35!important;border-radius:12px!important;background:#183c31!important;
+  color:#fff!important;box-shadow:0 5px 18px #10271e35!important;
+ }
+ body.board-workspace-page .board-mobile-menu-toggle span{display:none!important}
+ body.board-workspace-page .board-sidebar{
+  display:flex!important;position:fixed!important;z-index:1000!important;
+  inset:0 auto 0 0!important;width:min(290px,78vw)!important;max-width:290px!important;
+  height:100dvh!important;max-height:100dvh!important;min-height:0!important;
+  flex-direction:column!important;align-items:stretch!important;gap:12px!important;
+  padding:20px 16px 16px!important;overflow-y:auto!important;overflow-x:hidden!important;
+  border:0!important;border-radius:0 14px 14px 0!important;
+  box-shadow:18px 0 50px rgba(16,39,29,.22)!important;
+  transform:translateX(-110%)!important;transition:transform .24s ease!important;
+  background:#183c31!important;
+ }
+ body.board-workspace-page .board-sidebar.mobile-open{transform:translateX(0)!important}
+ body.board-workspace-page .board-sidebar-brand{display:flex!important;align-items:center!important;gap:10px!important;flex:0 0 auto!important;padding:0 2px 16px!important}
+ body.board-workspace-page .board-sidebar-brand img{max-width:190px!important;height:69px!important}
+ body.board-workspace-page .board-mobile-menu-close{
+  display:grid!important;place-items:center!important;margin-left:auto!important;flex:0 0 40px!important;
+  width:40px!important;height:40px!important;padding:0!important;border:1px solid #ffffff30!important;
+  border-radius:10px!important;background:#ffffff10!important;color:#fff!important;cursor:pointer!important;
+ }
+ body.board-workspace-page .board-mobile-menu-close .lucide{width:20px;height:20px}
+ body.board-workspace-page .board-sidebar-links{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important;overflow:visible!important}
+ body.board-workspace-page .board-sidebar-links .board-sidebar-label{display:block!important;padding:8px 9px!important}
+ body.board-workspace-page .board-sidebar-links .nav-link,
+ body.board-workspace-page .board-sidebar-links .board-side-link{display:flex!important;width:100%!important;min-height:44px!important;margin:0!important;padding:10px 12px!important}
+ body.board-workspace-page .board-sidebar-links .board-sidebar-foot{display:block!important;margin-top:auto!important;padding:14px 9px 0!important}
+ body.board-workspace-page .board-mobile-menu-backdrop:not([hidden]){
+  display:block!important;position:fixed!important;z-index:999!important;inset:0!important;
+  background:rgba(20,37,29,.58)!important;backdrop-filter:blur(2px)!important;
+ }
 }
+@media(min-width:761px){
+ body.board-workspace-page .board-mobile-menu-toggle,
+ body.board-workspace-page .board-mobile-menu-close,
+ body.board-workspace-page .board-mobile-menu-backdrop{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){body.board-workspace-page .board-sidebar{transition:none!important}}
