@@ -22,6 +22,16 @@ const portalModal = document.querySelector("#portal-login-modal");
 const portalForm = document.querySelector("#portal-modal-login-form");
 const portalFeedback = document.querySelector("#portal-modal-feedback");
 const portalSubmit = document.querySelector("#portal-modal-submit");
+const portalPassword = document.querySelector("#portal-modal-password");
+const portalPasswordToggle = document.querySelector("#portal-modal-password-toggle");
+portalPasswordToggle?.addEventListener("click",()=>{
+  const showPassword=portalPassword.type==="password";
+  portalPassword.type=showPassword?"text":"password";
+  portalPasswordToggle.setAttribute("aria-pressed",String(showPassword));
+  portalPasswordToggle.setAttribute("aria-label",showPassword?"Dölj lösenord":"Visa lösenord");
+  portalPasswordToggle.innerHTML=`<i data-lucide="${showPassword?"eye-off":"eye"}" aria-hidden="true"></i>`;
+  window.lucide?.createIcons?.();
+});
 let portalSession = null;
 function portalMessage(message,isError=false){if(!portalFeedback)return;portalFeedback.textContent=message;portalFeedback.classList.toggle("is-error",isError);}
 function closePortalLogin(){if(!portalModal)return;portalModal.hidden=true;document.body.classList.remove("portal-login-open");}
