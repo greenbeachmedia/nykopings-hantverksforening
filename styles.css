@@ -1219,3 +1219,7 @@ body:not(.board-workspace-page) .account-page .account-nav.main-nav{left:-14px;r
 
 /* Lediga lägenheter – guldfärgad etikett på grön hero */
 body:not(.board-workspace-page) .vacancy-hero .eyebrow.light{color:var(--gold)}
+
+
+/* Gemensam guldfärg för små överrubriker på mörk/grön bakgrund */
+body:not(.board-workspace-page) .eyebrow.light{color:var(--gold)}
