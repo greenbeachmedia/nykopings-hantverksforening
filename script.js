@@ -65,4 +65,9 @@ portalForm?.addEventListener("submit",async event=>{
   closePortalLogin();portalForm.reset();renderPortalNav(session);
 });
 if(portalClient){portalClient.auth.getSession().then(({data})=>renderPortalNav(data?.session||null));portalClient.auth.onAuthStateChange((_event,session)=>renderPortalNav(session));}
+document.querySelectorAll("[data-contact-email]").forEach(link=>{
+ const encoded={general:"6e796b66616272696b68616e747665726b73666f72656e696e6740676d61696c2e636f6d",invoice:"696e626f782e6c65762e313335303933314061726b6976706c6174732e7365"};
+ const hex=encoded[link.dataset.contactEmail],email=hex?hex.match(/.{2}/g).map(part=>String.fromCharCode(parseInt(part,16))).join(""):"";
+ if(email)link.addEventListener("click",event=>{event.preventDefault();window.location.href="mailto:"+email;});
+});
 document.addEventListener("DOMContentLoaded",()=>window.lucide?.createIcons?.());
