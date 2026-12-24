@@ -1145,3 +1145,12 @@
 .account-board-entry:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(23,59,50,.18)}
 .account-board-entry[hidden]{display:none!important}
 @media(max-width:600px){.account-board-entry{width:100%;min-height:50px;margin-top:16px}}
+
+
+/* Lösenordsknapp i medlemsportalens inloggningsruta */
+.portal-password-wrap{position:relative;display:flex;align-items:center;width:100%}
+.portal-password-wrap input{padding-right:50px!important}
+.portal-password-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:6px;background:transparent;color:#526157;cursor:pointer}
+.portal-password-toggle:hover{background:#edf2eb;color:var(--forest)}
+.portal-password-toggle:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.portal-password-toggle .lucide{width:18px;height:18px}
