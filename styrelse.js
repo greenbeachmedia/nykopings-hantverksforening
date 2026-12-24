@@ -201,7 +201,15 @@ async function bootBoardWorkspace(){
  if(viewSwitcher)viewSwitcher.hidden=!roles.some(x=>["association_admin","master"].includes(x.role));
  const meta=session.user.user_metadata||{};
  const fullName=meta.display_name||session.user.email?.split("@")[0]||"Styrelsemedlem";
- const first=fullName.trim().split(/\s+/)[0]||"Hej";
+ let birthDate=null;
+ try {
+  const {data:accountLink}=await client.from("association_account_links").select("tenant_id").eq("user_id",session.user.id).maybeSingle();
+  if(accountLink?.tenant_id){
+   const {data:linkedTenant}=await client.from("tenants").select("birth_date").eq("id",accountLink.tenant_id).maybeSingle();
+   birthDate=linkedTenant?.birth_date||null;
+  }
+ } catch(error) { console.warn("Födelsedatum kunde inte hämtas till välkomsthälsningen:",error?.message||error); }
+ const {getContextualGreeting}=await import("/hyresadmin/greeting.js?v=20261224-context-greeting1");
  document.querySelector("#board-user-name").textContent=fullName;
  document.querySelector("#board-user-role").textContent=roles.some(x=>["master","association_admin"].includes(x.role))?"Administratör – styrelsevy":"Styrelse";
  document.querySelector("#board-avatar").textContent=fullName.split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
