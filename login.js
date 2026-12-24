@@ -82,16 +82,54 @@ form.addEventListener("submit", async (event) => {
   await continueToPortal(session);
 });
 
-forgot.addEventListener("click", async () => {
+const resetView = document.querySelector("#password-reset-view");
+const resetForm = document.querySelector("#password-reset-form");
+const resetEmail = document.querySelector("#password-reset-email");
+const resetFeedback = document.querySelector("#password-reset-feedback");
+const resetSubmit = document.querySelector("#password-reset-submit");
+const resetBack = document.querySelector("#password-reset-back");
+const loginTitle = document.querySelector(".account-card h1");
+const loginLead = document.querySelector(".account-card > .account-lead");
+
+function openResetView() {
   const identity = usernameInput.value.trim();
-  if (!identity.includes("@")) {
-    return showMessage("Kontakta föreningen för att få ett nytt lösenord. Användarnamnskonton får återställning via föreningens administration.", true);
-  }
-  forgot.disabled = true;
-  const { error } = await client.auth.resetPasswordForEmail(identity, {
+  resetEmail.value = identity.includes("@") ? identity : "";
+  form.hidden = true;
+  forgot.hidden = true;
+  resetView.hidden = false;
+  showMessage("");
+  resetFeedback.textContent = "";
+  loginTitle.textContent = "Återställ lösenord";
+  loginLead.textContent = "Ange e-postadressen som är kopplad till ditt konto.";
+  window.setTimeout(() => resetEmail.focus(), 40);
+}
+function closeResetView() {
+  resetView.hidden = true;
+  form.hidden = false;
+  forgot.hidden = false;
+  loginTitle.textContent = "Välkommen tillbaka.";
+  loginLead.textContent = "Logga in med ditt personliga användarnamn och lösenord.";
+  resetFeedback.textContent = "";
+  window.setTimeout(() => usernameInput.focus(), 40);
+}
+forgot.addEventListener("click", openResetView);
+resetBack.addEventListener("click", closeResetView);
+
+resetForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const email = resetEmail.value.trim();
+  if (!email) return;
+  resetSubmit.disabled = true;
+  resetFeedback.classList.remove("is-error");
+  resetFeedback.textContent = "Skickar återställningslänk …";
+  const { error } = await client.auth.resetPasswordForEmail(email, {
     redirectTo: window.location.origin + "/konto.html?reset=1"
   });
-  forgot.disabled = false;
-  if (error) return showMessage("Kunde inte skicka återställningslänken just nu. Kontakta föreningen.", true);
-  showMessage("Om adressen har ett konto skickas instruktioner för att återställa lösenordet.");
+  resetSubmit.disabled = false;
+  resetFeedback.textContent = error
+    ? "Kunde inte skicka återställningslänken just nu. Försök igen eller kontakta föreningen."
+    : "Om adressen har ett konto skickas instruktioner för att återställa lösenordet.";
+  resetFeedback.classList.toggle("is-error", Boolean(error));
 });
+
+if (window.location.hash === "#aterstall") openResetView();
