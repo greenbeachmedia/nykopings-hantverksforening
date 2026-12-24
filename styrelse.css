@@ -748,3 +748,39 @@ body.board-workspace-page .board-hyresadmin-panel .shared-detail-residents>span{
     -webkit-overflow-scrolling:touch;
   }
 }
+
+/* Mobile HYRESADMIN integration: keep the complete association sidebar (logo + canonical menu) in view while the document scrolls. */
+@media (max-width:760px){
+  body.board-workspace-page.board-hyresadmin-active .board-shell{
+    overflow:visible!important;
+  }
+  body.board-workspace-page.board-hyresadmin-active .board-sidebar{
+    position:sticky!important;
+    top:0!important;
+    z-index:500!important;
+    align-self:start!important;
+    display:flex!important;
+    flex-direction:column!important;
+    max-height:100dvh!important;
+    min-height:0!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    background:#183c31;
+  }
+  body.board-workspace-page.board-hyresadmin-active .board-sidebar-brand{
+    flex:0 0 auto;
+  }
+  body.board-workspace-page.board-hyresadmin-active #board-sidebar-links{
+    display:flex!important;
+    flex-direction:column!important;
+    min-height:0;
+    flex:1 1 auto;
+  }
+  body.board-workspace-page.board-hyresadmin-active #board-hyresadmin-nav,
+  body.board-workspace-page.board-hyresadmin-active #board-hyresadmin-nav .main-nav{
+    min-width:0;
+    width:100%;
+  }
+}
