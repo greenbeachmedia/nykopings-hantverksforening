@@ -1295,3 +1295,18 @@ body:not(.board-workspace-page) .main-nav .nav-login-link::after{display:none}
  .contact-details-grid,.contact-form-grid{gap:24px}
  .contact-info-card,.contact-form-card{padding:21px}
 }
+
+
+/* Kontaktsidans fyra kompakta informationskort */
+.contact-details-heading{max-width:760px;margin:0 auto 28px;text-align:center}
+.contact-details-heading h2{font:500 clamp(32px,4vw,46px)/1.12 var(--serif);letter-spacing:-.03em;margin:0 0 12px}
+.contact-details-heading .contact-intro{max-width:650px;margin:0 auto;font-size:13px;line-height:1.65;color:var(--muted)}
+.contact-info-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.contact-info-tile{min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 8px 24px rgba(23,59,50,.035)}
+.contact-info-tile .contact-info-icon{width:34px;height:34px;margin:0 0 14px;border-radius:10px}
+.contact-info-tile>span{display:block;font-size:9px;letter-spacing:.14em;color:#899184;font-weight:700;margin-bottom:8px}
+.contact-info-tile .contact-email-link{font-size:12px;line-height:1.45;overflow-wrap:anywhere;margin:0 0 8px}
+.contact-info-tile p{font-size:11px;line-height:1.55;color:var(--muted);margin:7px 0 0}
+.contact-info-tile .contact-address{font-size:13px;line-height:1.6;color:var(--ink);font-weight:600}
+@media(max-width:900px){.contact-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.contact-details-heading{text-align:left;margin-bottom:20px}.contact-info-grid{gap:10px}.contact-info-tile{padding:15px}.contact-info-tile .contact-info-icon{margin-bottom:10px}.contact-info-tile>span{font-size:8px}.contact-info-tile .contact-email-link{font-size:11px}}
