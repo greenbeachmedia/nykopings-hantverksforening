@@ -63,9 +63,6 @@ portalForm?.addEventListener("submit",async event=>{
   if(session.user?.app_metadata?.portal_disabled===true){await portalClient.auth.signOut();return portalMessage("Kontot är inaktiverat. Kontakta föreningen.",true);}
   if(session.user?.app_metadata?.must_change_password===true){window.location.assign("konto.html");return;}
   portalMessage("Inloggad – öppnar din sida …");
-  const metadata=session.user?.app_metadata||{};
-  if(metadata.portal_disabled===true){await portalClient.auth.signOut();return portalMessage("Kontot är inaktiverat. Kontakta föreningen.",true);}
-  if(metadata.must_change_password===true){window.location.assign("konto.html");return;}
   const {data:roles,error:roleError}=await portalClient.from("association_user_roles").select("role").eq("user_id",session.user.id).eq("is_active",true).in("role",["board","master"]);
   window.location.assign(!roleError&&roles?.length?"styrelse.html":"index.html");
 });
