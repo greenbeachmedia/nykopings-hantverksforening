@@ -117,7 +117,11 @@ async function loadOriginalHyresadmin(){
     source.querySelector(".sidebar-brand")?.setAttribute("hidden","");
     source.querySelector(".workspace-label")?.setAttribute("hidden","");
    }
-   document.querySelector("#mobile-nav-toggle")?.setAttribute("hidden","");
+   const canonicalToggle=document.querySelector("#mobile-nav-toggle");
+   canonicalToggle?.removeAttribute("hidden");
+   canonicalToggle?.setAttribute("aria-controls","board-sidebar");
+   canonicalToggle?.setAttribute("aria-label","Öppna menyn");
+   document.querySelector("#board-mobile-menu-toggle")?.setAttribute("hidden","");
    document.querySelector("#board-hyresadmin-panel")?.classList.add("is-integrated");
    if(host&&host.dataset.canonicalNavBridge!=="true"){
     host.dataset.canonicalNavBridge="true";
@@ -162,25 +166,30 @@ async function bootBoardWorkspace(){
  if(error)throw error;
  if(!roles?.length){showDenied();return;}
  const sidebar=document.querySelector("#board-sidebar");
- const mobileMenu=document.querySelector("#board-mobile-menu-toggle");
+ const mobileMenu=()=>document.querySelector("#mobile-nav-toggle")||document.querySelector("#board-mobile-menu-toggle");
  const mobileMenuClose=document.querySelector("#board-mobile-menu-close");
  const menuBackdrop=document.querySelector("#board-mobile-menu-backdrop");
  const closeMobileMenu=()=>{
   sidebar?.classList.remove("mobile-open","is-open");
   menuBackdrop?.setAttribute("hidden","");
-  mobileMenu?.setAttribute("aria-expanded","false");
+  mobileMenu()?.setAttribute("aria-expanded","false");
   document.body.classList.remove("board-menu-open");
  };
  const openMobileMenu=()=>{
   sidebar?.classList.add("mobile-open");
   menuBackdrop?.removeAttribute("hidden");
-  mobileMenu?.setAttribute("aria-expanded","true");
+  mobileMenu()?.setAttribute("aria-expanded","true");
   document.body.classList.add("board-menu-open");
  };
- mobileMenu?.addEventListener("click",()=>{
+ document.addEventListener("click",event=>{
+  const control=event.target.closest("#mobile-nav-toggle,#board-mobile-menu-toggle");
+  if(!control)return;
+  event.preventDefault();
+  event.stopPropagation();
+  event.stopImmediatePropagation();
   if(sidebar?.classList.contains("mobile-open"))closeMobileMenu();
   else openMobileMenu();
- });
+ },true);
  mobileMenuClose?.addEventListener("click",closeMobileMenu);
  menuBackdrop?.addEventListener("click",closeMobileMenu);
  document.addEventListener("click",event=>{
