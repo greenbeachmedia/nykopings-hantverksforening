@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Glömt lösenord – Nyköpings Fabriks- och Hantverksförening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261224-password-reset4">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body class="account-page">
+  <div class="topline"><div class="container topline-inner"><span>NYKÖPING · SÖDERMANLAND</span><span>Medlemsportal</span></div></div>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/fabriklogo_black.png" alt="" aria-hidden="true"><span class="brand-name">Nyköpings Fabriks-<br>&amp; Hantverksförening</span></a>
+    <nav class="main-nav account-nav"><a href="login.html">Tillbaka till inloggningen</a></nav>
+  </div></header>
+  <main class="account-main">
+    <section class="account-card">
+      <p class="eyebrow">MEDLEMSPORTAL</p>
+      <h1>Glömt lösenordet?</h1>
+      <p class="account-lead">Ange e-postadressen som är kopplad till ditt konto. Vi skickar en återställningslänk om adressen har ett konto.</p>
+      <form id="password-reset-form" class="account-form">
+        <label for="password-reset-email">E-postadress</label>
+        <input id="password-reset-email" type="email" autocomplete="email" required placeholder="Din e-postadress">
+        <button id="password-reset-submit" class="button button-dark" type="submit">Skicka återställningslänk <span class="icon-inline"><i data-lucide="arrow-right"></i></span></button>
+        <p id="password-reset-feedback" class="account-feedback" role="status" aria-live="polite"></p>
+      </form>
+      <a class="account-text-button" href="login.html">Tillbaka till inloggningen</a>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><span>En förening i Nyköping</span></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+  <script src="auth-client.js?v=20261220-sharedauth1"></script>
+  <script>
+    const resetForm = document.querySelector("#password-reset-form");
+    const resetEmail = document.querySelector("#password-reset-email");
+    const resetSubmit = document.querySelector("#password-reset-submit");
+    const resetFeedback = document.querySelector("#password-reset-feedback");
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    resetForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const email = resetEmail.value.trim();
+      if (!email || !window.nhfSupabase) return;
+      resetSubmit.disabled = true;
+      resetFeedback.classList.remove("is-error");
+      resetFeedback.textContent = "Skickar återställningslänk …";
+      try {
+        const { error } = await window.nhfSupabase.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + "/konto.html?reset=1"
+        });
+        resetFeedback.textContent = error
+          ? "Kunde inte skicka återställningslänken just nu. Försök igen eller kontakta föreningen."
+          : "Om adressen har ett konto skickas instruktioner för att återställa lösenordet.";
+        resetFeedback.classList.toggle("is-error", Boolean(error));
+      } catch {
+        resetFeedback.textContent = "Kunde inte skicka återställningslänken just nu. Försök igen eller kontakta föreningen.";
+        resetFeedback.classList.add("is-error");
+      } finally {
+        resetSubmit.disabled = false;
+      }
+    });
+    document.addEventListener("DOMContentLoaded", () => window.lucide?.createIcons?.());
+  </script>
+</body>
+</html>
