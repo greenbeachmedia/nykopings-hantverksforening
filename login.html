@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261223-password-toggle1">
+  <link rel="stylesheet" href="styles.css?v=20261224-password-reset2">
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body class="account-page">
@@ -35,13 +35,24 @@
         <p id="login-feedback" class="account-feedback" role="status" aria-live="polite"></p>
       </form>
       <button id="forgot-password" class="account-text-button" type="button">Glömt lösenordet?</button>
+      <section id="password-reset-view" class="password-reset-view" hidden aria-labelledby="password-reset-title">
+        <h2 id="password-reset-title">Återställ lösenord</h2>
+        <p class="account-lead">Ange e-postadressen som är kopplad till ditt konto. Vi skickar en återställningslänk om adressen har ett konto.</p>
+        <form id="password-reset-form" class="account-form">
+          <label for="password-reset-email">E-postadress</label>
+          <input id="password-reset-email" type="email" autocomplete="email" required placeholder="Din e-postadress">
+          <button id="password-reset-submit" class="button button-dark" type="submit">Skicka återställningslänk <span class="icon-inline"><i data-lucide="arrow-right"></i></span></button>
+          <p id="password-reset-feedback" class="account-feedback" role="status" aria-live="polite"></p>
+        </form>
+        <button id="password-reset-back" class="account-text-button" type="button">Tillbaka till inloggningen</button>
+      </section>
       <p class="account-footnote">Har du inget konto ännu? Kontakta föreningen. Inloggningsuppgifter delas ut av föreningen. Kontakta oss om du behöver hjälp.</p>
     </section>
   </main>
   <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Nyköpings Fabriks- och Hantverksförening</span><span>En förening i Nyköping</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
   <script src="auth-client.js?v=20261216-auth1"></script>
-  <script src="login.js?v=20261223-password-toggle1"></script>
+  <script src="login.js?v=20261224-password-reset2"></script>
   <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
 <script id="lucide-dom-ready">document.addEventListener("DOMContentLoaded",function(){window.lucide?.createIcons?.();});</script>
 </body>
