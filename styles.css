@@ -50,7 +50,15 @@ body:not(.board-workspace-page) .vacancy-hero .eyebrow{color:#c6d9ce}
 .vacancy-empty,.vacancy-loading{background:#fff;border:1px solid #e4e9e3;border-radius:16px;padding:28px;color:#627067}
 .vacancy-privacy{font-size:.82rem;color:#718077;line-height:1.6;margin:0}
 .vacancy-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
-@media(max-width:640px){.vacancy-hero{padding:62px 0}.vacancy-content{padding:44px 0 64px}.vacancy-heading{display:block}.vacancy-card{padding:21px}}
+.vacancy-spontaneous{grid-column:1/-1;width:100%;max-width:760px;margin-top:8px;border-color:#dfd3b8;background:linear-gradient(145deg,#fff,#fbfaf6)}
+.vacancy-spontaneous h3{margin:14px 0 8px}
+.vacancy-spontaneous-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.vacancy-spontaneous .vacancy-form label:nth-last-of-type(3),.vacancy-spontaneous .vacancy-form label:nth-last-of-type(2),.vacancy-spontaneous .vacancy-form .consent-label,.vacancy-spontaneous .vacancy-form button,.vacancy-spontaneous .vacancy-form .vacancy-feedback,.vacancy-spontaneous .vacancy-form .vacancy-privacy{grid-column:1/-1}
+.vacancy-spontaneous .vacancy-form label{min-width:0}
+.vacancy-spontaneous .vacancy-form select{width:100%;border:1px solid #dce4dc;border-radius:9px;padding:12px 13px;font:inherit;color:#25382d;background:#fff}
+.vacancy-empty{display:block}
+.vacancy-empty p{margin:8px 0 0;line-height:1.6}
+@media(max-width:640px){.vacancy-hero{padding:62px 0}.vacancy-content{padding:44px 0 64px}.vacancy-heading{display:block}.vacancy-card{padding:21px}.vacancy-spontaneous-form{grid-template-columns:1fr}}
 
 /* Hyra föreningslokalen */
 .rental-hero{padding:82px 0 76px}
