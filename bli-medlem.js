@@ -13,6 +13,8 @@ form.addEventListener("submit", async event => {
     postal_code: String(values.get("postal_code") || "").trim(),
     city: String(values.get("city") || "").trim(),
     message: String(values.get("message") || "").trim(),
+    previously_member: values.get("previously_member") === "on",
+    previous_membership_details: String(values.get("previous_membership_details") || "").trim(),
     consent: values.get("consent") === "on",
     website: String(values.get("website") || "")
   };
