@@ -205,7 +205,7 @@ async function loadAccount() {
     }
   }
 
-  const portalRequest=client.functions.invoke("admin-users",{body:{action:"portal_data"}});
+  const portalRequest=client.functions.invoke("portal-data",{body:{}});
   const portalTimeout=new Promise(resolve=>setTimeout(()=>resolve({
     data:{error:"Servern svarar inte på boendeförfrågan ännu. Försök igen om en liten stund."},
     error:null
