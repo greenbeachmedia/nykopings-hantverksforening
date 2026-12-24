@@ -54,7 +54,7 @@
       );
       const attachments = [];
       for (const file of files) {
-        const safeName = file.name.normalize("NFKC").replace(/[^\\p{L}\\p{N}._-]+/gu, "_").slice(-120) || "handling";
+        const safeName = file.name.normalize("NFKC").replace(/[^\p{L}\p{N}._-]+/gu, "_").slice(-120) || "handling";
         const path = "incoming/" + submissionId + "/" + crypto.randomUUID() + "-" + safeName;
         const { error } = await client.storage.from("stipend-applications").upload(path, file, {
           contentType: file.type,
