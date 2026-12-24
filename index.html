@@ -67,7 +67,18 @@
         <label for="portal-modal-password">Lösenord</label><div class="portal-password-wrap"><input id="portal-modal-password" name="password" type="password" autocomplete="current-password" required placeholder="Ditt lösenord"><button id="portal-modal-password-toggle" class="portal-password-toggle" type="button" aria-label="Visa lösenord" aria-controls="portal-modal-password" aria-pressed="false"><i data-lucide="eye" aria-hidden="true"></i></button></div>
         <button class="button button-dark" id="portal-modal-submit" type="submit">Logga in <i data-lucide="arrow-right"></i></button>
         <p id="portal-modal-feedback" class="account-feedback" role="status" aria-live="polite"></p>
-      </form><a class="portal-modal-forgot" href="login.html">Glömt lösenordet?</a>
+      </form><a class="portal-modal-forgot" id="portal-modal-forgot" href="#aterstall">Glömt lösenordet?</a>
+      <section class="portal-modal-reset-view" id="portal-modal-reset-view" hidden aria-labelledby="portal-modal-reset-title">
+        <h3 id="portal-modal-reset-title">Återställ lösenord</h3>
+        <p>Ange e-postadressen som är kopplad till ditt konto. Vi skickar en återställningslänk om adressen har ett konto.</p>
+        <form id="portal-modal-reset-form" class="portal-modal-form">
+          <label for="portal-modal-reset-email">E-postadress</label>
+          <input id="portal-modal-reset-email" name="email" type="email" autocomplete="email" required placeholder="Din e-postadress">
+          <button class="button button-dark" id="portal-modal-reset-submit" type="submit">Skicka återställningslänk <i data-lucide="arrow-right"></i></button>
+          <p id="portal-modal-reset-feedback" class="account-feedback" role="status" aria-live="polite"></p>
+        </form>
+        <button type="button" class="portal-modal-reset-back" id="portal-modal-reset-back">Tillbaka till inloggningen</button>
+      </section>
     </section>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
