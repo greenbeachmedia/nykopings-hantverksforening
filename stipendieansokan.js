@@ -11,11 +11,14 @@
   const maxFiles = 5;
   const maxTotalSize = 12 * 1024 * 1024;
 
-  typeSelect.addEventListener("change", () => {
+  const syncCoApplicantField = () => {
     const joint = typeSelect.value === "joint";
     coApplicantField.hidden = !joint;
     coApplicantInput.required = joint;
-  });
+    if (!joint) coApplicantInput.value = "";
+  };
+  typeSelect.addEventListener("change", syncCoApplicantField);
+  syncCoApplicantField();
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
