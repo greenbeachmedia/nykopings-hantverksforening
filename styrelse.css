@@ -780,3 +780,40 @@ body.board-workspace-page .board-hyresadmin-panel .shared-detail-residents>span{
  body.board-workspace-page .board-mobile-menu-backdrop{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){body.board-workspace-page .board-sidebar{transition:none!important}}
+
+
+/* Mobil: använd HYRESADMIN:s originalknapp i topbaren, men låt portalens
+   befintliga overlay-drawer sköta själva navigationen. */
+@media(max-width:760px){
+ body.board-workspace-page .board-mobile-menu-toggle{display:none!important}
+ body.board-workspace-page .topbar{
+  display:grid!important;
+  grid-template-columns:auto minmax(0,1fr) auto!important;
+  grid-template-rows:auto auto!important;
+  align-items:center!important;
+  gap:9px 10px!important;
+  min-height:0!important;
+  padding:12px 14px!important;
+ }
+ body.board-workspace-page .topbar #mobile-nav-toggle{
+  display:inline-flex!important;position:static!important;grid-column:1!important;grid-row:1!important;
+  align-items:center!important;justify-content:center!important;gap:7px!important;
+  min-width:44px!important;min-height:44px!important;padding:0 11px!important;
+  border:1px solid #ffffff30!important;border-radius:11px!important;
+  background:#183c31!important;color:#fff!important;box-shadow:0 4px 14px #10271e22!important;
+ }
+ body.board-workspace-page .topbar #mobile-nav-toggle .menu-toggle-icon{display:inline-flex!important}
+ body.board-workspace-page .topbar .breadcrumb{
+  grid-column:2!important;grid-row:1!important;min-width:0!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+ }
+ body.board-workspace-page .topbar .global-search-wrap{
+  grid-column:1/-1!important;grid-row:2!important;width:100%!important;min-width:0!important;
+  margin:0!important;
+ }
+ body.board-workspace-page .topbar .top-user-wrap{
+  grid-column:3!important;grid-row:1!important;justify-self:end!important;min-width:0!important;
+ }
+ body.board-workspace-page .topbar .top-user .user-meta{display:none!important}
+ body.board-workspace-page .topbar .top-user{padding:5px!important}
+}
