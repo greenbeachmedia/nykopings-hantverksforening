@@ -159,6 +159,8 @@ function renderPortalData(data) {
     }).join(""):'<p class="portal-empty">Inga avtal är publicerade för ditt konto ännu.</p>';
   }
   const roles=data.roles||{};
+  const tenantContactPanel=document.querySelector(".account-contact-panel");
+  if(tenantContactPanel)tenantContactPanel.hidden=!Boolean(roles.tenant);
   const roleDefinitions=[["member","MEDLEM","Medlem i föreningen."],["tenant","HYRESGÄST","Aktivt hyresboende hos föreningen."],["board","STYRELSE","Uppdrag i föreningens styrelse."]];
   const activeRoleDefinitions=roleDefinitions.filter(([key])=>roles[key]);
   if(roleList){roleList.innerHTML=activeRoleDefinitions.map(([,label])=>'<span class="account-role">'+label+'</span>').join("");roleList.hidden=!activeRoleDefinitions.length;}
