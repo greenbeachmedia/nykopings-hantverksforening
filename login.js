@@ -6,6 +6,16 @@ const feedback = document.querySelector("#login-feedback");
 const submit = document.querySelector("#login-submit");
 const forgot = document.querySelector("#forgot-password");
 
+const passwordToggle = document.querySelector("#login-password-toggle");
+passwordToggle?.addEventListener("click", () => {
+  const showPassword = passwordInput.type === "password";
+  passwordInput.type = showPassword ? "text" : "password";
+  passwordToggle.setAttribute("aria-pressed", String(showPassword));
+  passwordToggle.setAttribute("aria-label", showPassword ? "Dölj lösenord" : "Visa lösenord");
+  passwordToggle.innerHTML = `<i data-lucide="${showPassword ? "eye-off" : "eye"}" aria-hidden="true"></i>`;
+  window.lucide?.createIcons?.();
+});
+
 function showMessage(message, isError = false) {
   feedback.textContent = message;
   feedback.classList.toggle("is-error", isError);
