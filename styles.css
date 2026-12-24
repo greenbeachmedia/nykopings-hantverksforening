@@ -1159,3 +1159,7 @@ body:not(.board-workspace-page) .account-page .account-nav.main-nav{left:-14px;r
     margin-top:7px;border-color:#e7e9e3;background:#f7f8f4;font-size:14px;
   }
 }
+
+
+/* Styrelsens arbetsyta visas nära välkomsthälsningen på Mina sidor. */
+.account-welcome .account-workspace-link{display:inline-flex;width:auto;min-height:42px;align-items:center;justify-content:center;gap:9px;margin:6px 0 0;padding:11px 16px;text-decoration:none}
