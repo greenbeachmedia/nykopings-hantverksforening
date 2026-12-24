@@ -109,7 +109,7 @@ function showPortalLoginView() {
 }
 portalForgot?.addEventListener("click", event => {
   event.preventDefault();
-  showPortalResetView();
+  window.location.assign("glomt-losenord.html");
 });
 portalResetBack?.addEventListener("click", showPortalLoginView);
 portalResetForm?.addEventListener("submit", async event => {
