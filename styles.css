@@ -1349,3 +1349,8 @@ body:not(.board-workspace-page) .main-nav .nav-login-link::after{display:none}
 
 /* Dölj medsökandefältet även när formulärets grid-layout används */
 #stipend-form #co-applicant-field[hidden]{display:none!important}
+
+
+/* Medsökandefältet visas endast när formulärlogiken uttryckligen aktiverar det. */
+#stipend-form #co-applicant-field:not([data-visible="true"]){display:none!important}
+#stipend-form #co-applicant-field[data-visible="true"]{display:grid!important}
