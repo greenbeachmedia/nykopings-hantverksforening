@@ -76,3 +76,60 @@ portalForm?.addEventListener("submit",async event=>{
 });
 if(portalClient){portalClient.auth.getSession().then(({data})=>renderPortalNav(data?.session||null));portalClient.auth.onAuthStateChange((_event,session)=>renderPortalNav(session));}
 document.addEventListener("DOMContentLoaded",()=>window.lucide?.createIcons?.());
+
+
+// Separat vy för lösenordsåterställning i startsidans inloggningsruta.
+const portalForgot = document.querySelector("#portal-modal-forgot");
+const portalResetView = document.querySelector("#portal-modal-reset-view");
+const portalResetForm = document.querySelector("#portal-modal-reset-form");
+const portalResetEmail = document.querySelector("#portal-modal-reset-email");
+const portalResetFeedback = document.querySelector("#portal-modal-reset-feedback");
+const portalResetSubmit = document.querySelector("#portal-modal-reset-submit");
+const portalResetBack = document.querySelector("#portal-modal-reset-back");
+
+function showPortalResetView() {
+  if (!portalResetView || !portalForm) return;
+  const identity = String(portalForm.elements.identity?.value || "").trim();
+  portalResetEmail.value = identity.includes("@") ? identity : "";
+  portalForm.hidden = true;
+  portalForgot.hidden = true;
+  portalResetView.hidden = false;
+  portalMessage("");
+  portalResetFeedback.textContent = "";
+  window.lucide?.createIcons?.();
+  window.setTimeout(() => portalResetEmail.focus(), 40);
+}
+function showPortalLoginView() {
+  if (!portalResetView || !portalForm) return;
+  portalResetView.hidden = true;
+  portalForm.hidden = false;
+  portalForgot.hidden = false;
+  portalResetFeedback.textContent = "";
+  window.setTimeout(() => document.querySelector("#portal-modal-username")?.focus(), 40);
+}
+portalForgot?.addEventListener("click", event => {
+  event.preventDefault();
+  showPortalResetView();
+});
+portalResetBack?.addEventListener("click", showPortalLoginView);
+portalResetForm?.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!portalClient) {
+    portalResetFeedback.textContent = "Återställning är inte tillgänglig just nu. Kontakta föreningen.";
+    portalResetFeedback.classList.add("is-error");
+    return;
+  }
+  const email = portalResetEmail.value.trim();
+  if (!email) return;
+  portalResetSubmit.disabled = true;
+  portalResetFeedback.classList.remove("is-error");
+  portalResetFeedback.textContent = "Skickar återställningslänk …";
+  const { error } = await portalClient.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + "/konto.html?reset=1"
+  });
+  portalResetSubmit.disabled = false;
+  portalResetFeedback.textContent = error
+    ? "Kunde inte skicka återställningslänken just nu. Försök igen eller kontakta föreningen."
+    : "Om adressen har ett konto skickas instruktioner för att återställa lösenordet.";
+  portalResetFeedback.classList.toggle("is-error", Boolean(error));
+});
