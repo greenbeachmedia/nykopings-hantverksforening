@@ -1262,3 +1262,8 @@ body:not(.board-workspace-page) .main-nav .nav-login-link{display:inline-flex;al
 body:not(.board-workspace-page) .main-nav .nav-login-link svg{display:block;width:20px;height:20px;flex:0 0 20px;stroke-width:1.8;line-height:1;vertical-align:middle}
 body:not(.board-workspace-page) .main-nav .nav-login-link::after{display:none}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+/* Tydlig kvittens för kontaktformuläret */
+.contact-form-status.is-success{display:grid;gap:7px;background:#edf4ee;border:1px solid #cbdccc;border-radius:12px;padding:16px 18px;margin-top:12px;color:#24563a;font-size:13px;line-height:1.55}
+.contact-status-title{font:600 19px/1.2 var(--serif);color:#173b32}
