@@ -5,7 +5,7 @@
 <title>Styrelsens arbetsyta – Nyköpings Fabriks- och Hantverksförening</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261223-board-entry1"><link rel="stylesheet" href="styrelse.css?v=20261224-mobile-hyresadmin1"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/greenbeachmedia/nykopings-hantverksforening@main/shared-apartment-card.css?v=20261223-ios-tapfix2">
+<link rel="stylesheet" href="styles.css?v=20261223-board-entry1"><link rel="stylesheet" href="styrelse.css?v=20261224-mobile-header2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/greenbeachmedia/nykopings-hantverksforening@main/shared-apartment-card.css?v=20261223-ios-tapfix2">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/greenbeachmedia/hyresadmin@2308db822034a3d21ab4517a6a2d60e615e219f3/shared-apartment-detail.css?v=20261223-rent-history-layout2">
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
@@ -19,7 +19,7 @@
 <div class="board-mobile-menu-backdrop" id="board-mobile-menu-backdrop" hidden></div>
 <div class="board-shell">
 <aside class="board-sidebar" id="board-sidebar">
-<div class="board-sidebar-brand"><span class="board-mark">NF</span><span><strong>FÖRENINGSADMIN</strong><small>Styrelsens arbetsyta</small></span><button type="button" class="board-mobile-menu-close" id="board-mobile-menu-close" aria-label="Stäng menyn"><i data-lucide="x"></i></button></div>
+<div class="board-sidebar-brand"><span class="board-mark" aria-hidden="true">NF</span><span class="board-sidebar-brand-copy"><strong>FÖRENINGSADMIN</strong><small>Styrelsens arbetsyta</small></span><button type="button" class="board-mobile-menu-toggle" id="board-mobile-menu-toggle" aria-expanded="false" aria-controls="board-sidebar-links"><i data-lucide="menu"></i><span>Meny</span></button><button type="button" class="board-mobile-menu-close" id="board-mobile-menu-close" aria-label="Stäng menyn"><i data-lucide="x"></i></button></div>
 <div class="board-sidebar-links" id="board-sidebar-links">
 <div class="board-sidebar-label">ARBETSYTA</div>
 <a class="board-side-link active" href="#oversikt" data-board-page="oversikt"><i data-lucide="layout-dashboard"></i> Översikt</a>
@@ -38,7 +38,7 @@
 <div class="board-sidebar-foot"><span class="board-live-dot"></span> Gemensam föreningsdata</div></div>
 </aside>
 <section class="board-content">
-<div class="board-topbar"><button type="button" class="board-mobile-menu-toggle" id="board-mobile-menu-toggle" aria-expanded="false" aria-controls="board-sidebar"><i data-lucide="menu"></i><span>Meny</span></button><div><span class="board-breadcrumb">FÖRENINGEN / ADMINISTRATION</span><h1>Styrelsens arbetsyta</h1><div id="board-role-view-switcher" class="role-view-switcher board-role-view-switcher" hidden aria-label="Växla visningsläge"><span>VISA WEBBPLATSEN SOM</span><a class="role-view-option" href="konto.html"><i data-lucide="house"></i> Hyresgäst / medlem</a><a class="role-view-option is-active" href="styrelse.html" aria-current="page"><i data-lucide="users"></i> Styrelse</a></div></div><div class="board-user"><span class="board-avatar" id="board-avatar">–</span><span><strong id="board-user-name">Hämtar konto…</strong><small id="board-user-role">Kontrollerar behörighet</small></span></div></div>
+<div class="board-topbar"><div><span class="board-breadcrumb">FÖRENINGEN / ADMINISTRATION</span><h1>Styrelsens arbetsyta</h1><div id="board-role-view-switcher" class="role-view-switcher board-role-view-switcher" hidden aria-label="Växla visningsläge"><span>VISA WEBBPLATSEN SOM</span><a class="role-view-option" href="konto.html"><i data-lucide="house"></i> Hyresgäst / medlem</a><a class="role-view-option is-active" href="styrelse.html" aria-current="page"><i data-lucide="users"></i> Styrelse</a></div></div><div class="board-user"><span class="board-avatar" id="board-avatar">–</span><span><strong id="board-user-name">Hämtar konto…</strong><small id="board-user-role">Kontrollerar behörighet</small></span></div></div>
 <div id="board-loading" class="board-state"><span class="board-spinner"></span> Kontrollerar din inloggning och behörighet…</div>
 <div id="board-denied" class="board-state" hidden><i data-lucide="shield-alert"></i><strong>Du har inte behörighet till styrelsens arbetsyta.</strong><span>Logga in med ett aktivt styrelsekonto eller kontakta systemadministratören.</span><a class="board-primary-button" href="konto.html">Till Mina sidor</a></div>
 <div id="board-app" hidden>
