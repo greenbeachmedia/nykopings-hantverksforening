@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261223-home-polish1">
+  <link rel="stylesheet" href="styles.css?v=20261224-login-fields1">
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body class="home-page">
@@ -63,8 +63,8 @@
       <p class="eyebrow">MEDLEMSPORTAL</p><h2 id="portal-login-title">Välkommen tillbaka.</h2>
       <p>Logga in till Mina sidor med ditt personliga användarnamn och lösenord.</p>
       <form id="portal-modal-login-form" class="portal-modal-form">
-        <label for="portal-modal-username">Användarnamn eller e-postadress</label><input id="portal-modal-username" name="identity" autocomplete="username" required placeholder="Din epostadress">
-        <label for="portal-modal-password">Lösenord</label><input id="portal-modal-password" name="password" type="password" autocomplete="current-password" required placeholder="Ditt lösenord">
+        <label for="portal-modal-username">Användarnamn eller e-postadress</label><input id="portal-modal-username" name="identity" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="Din e-postadress">
+        <label for="portal-modal-password">Lösenord</label><div class="portal-password-wrap"><input id="portal-modal-password" name="password" type="password" autocomplete="current-password" required placeholder="Ditt lösenord"><button id="portal-modal-password-toggle" class="portal-password-toggle" type="button" aria-label="Visa lösenord" aria-controls="portal-modal-password" aria-pressed="false"><i data-lucide="eye" aria-hidden="true"></i></button></div>
         <button class="button button-dark" id="portal-modal-submit" type="submit">Logga in <i data-lucide="arrow-right"></i></button>
         <p id="portal-modal-feedback" class="account-feedback" role="status" aria-live="polite"></p>
       </form><a class="portal-modal-forgot" href="login.html">Glömt lösenordet?</a>
