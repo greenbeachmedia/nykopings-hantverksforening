@@ -1267,3 +1267,31 @@ body:not(.board-workspace-page) .main-nav .nav-login-link::after{display:none}
 /* Tydlig kvittens för kontaktformuläret */
 .contact-form-status.is-success{display:grid;gap:7px;background:#edf4ee;border:1px solid #cbdccc;border-radius:12px;padding:16px 18px;margin-top:12px;color:#24563a;font-size:13px;line-height:1.55}
 .contact-status-title{font:600 19px/1.2 var(--serif);color:#173b32}
+
+
+/* Kontakt – luftigare men mer kompakt sidlayout */
+.contact-hero{padding:68px 0 62px}
+.contact-hero h1{margin-bottom:14px}
+.contact-hero> .container>p:last-child{font-size:14px;line-height:1.65}
+.contact-details-section,.board-section,.contact-form-section{padding-top:64px;padding-bottom:64px}
+.contact-details-grid,.contact-form-grid{gap:8%;align-items:start}
+.contact-details-grid h2,.contact-form-grid h2,.board-section h2{margin-bottom:14px}
+.contact-intro,.contact-form-grid>div:first-child>p:last-child{font-size:13px;line-height:1.65}
+.contact-info-card{padding:26px}
+.contact-info-icon{width:36px;height:36px;margin-bottom:12px}
+.contact-info-divider{margin:16px 0}
+.board-section .section-heading{margin-bottom:22px}
+.board-intro{max-width:760px;margin:0 0 22px;color:var(--muted);font-size:13px;line-height:1.65}
+.contact-form-card{padding:26px}
+.contact-form-card form{gap:7px}
+.contact-form-card label{margin-top:4px}
+.contact-form-card input,.contact-form-card select,.contact-form-card textarea{padding:10px 12px;font-size:13px}
+.contact-form-card textarea{min-height:105px}
+.contact-consent{margin-top:8px!important}
+.contact-form-card .button-dark{margin-top:8px}
+@media(max-width:800px){
+ .contact-hero{padding:58px 0 52px}
+ .contact-details-section,.board-section,.contact-form-section{padding-top:48px;padding-bottom:48px}
+ .contact-details-grid,.contact-form-grid{gap:24px}
+ .contact-info-card,.contact-form-card{padding:21px}
+}
