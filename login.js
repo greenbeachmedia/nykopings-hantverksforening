@@ -103,7 +103,7 @@ function closeResetView() {
   resetFeedback.textContent = "";
   window.setTimeout(() => usernameInput.focus(), 40);
 }
-forgot.addEventListener("click", openResetView);
+forgot?.addEventListener("click", openResetView);
 resetBack.addEventListener("click", closeResetView);
 
 resetForm.addEventListener("submit", async event => {
