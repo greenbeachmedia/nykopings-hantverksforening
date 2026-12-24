@@ -1215,3 +1215,7 @@ body:not(.board-workspace-page) .account-page .account-nav.main-nav{left:-14px;r
  .home-page .property-address-grid{grid-template-columns:1fr}
  .home-page .property-address-card{padding:20px}
 }
+
+
+/* Lediga lägenheter – guldfärgad etikett på grön hero */
+body:not(.board-workspace-page) .vacancy-hero .eyebrow.light{color:var(--gold)}
