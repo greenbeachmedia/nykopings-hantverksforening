@@ -1211,9 +1211,9 @@ body:not(.board-workspace-page) .account-page .account-nav.main-nav{left:-14px;r
 .home-page .property-overview-intro>p:last-child{max-width:470px;color:var(--muted);font-size:13px;line-height:1.7;margin:0}
 .home-page .property-address-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .home-page .property-address-card{padding:24px 22px;background:#fff;border:1px solid #e8e3d7;border-radius:9px}
-.home-page .property-address-card>span{font-size:9px;letter-spacing:.16em;color:#8b958b;font-weight:700}
-.home-page .property-address-card h3{font:500 27px var(--serif);color:var(--forest);margin:10px 0 5px}
+.home-page .property-address-card h3{font:600 19px/1.35 var(--sans);color:var(--forest);margin:0 0 13px;letter-spacing:-.02em}
 .home-page .property-address-card p{font-size:12px;color:var(--muted);margin:0}
+.home-page .property-address-card p strong{font:600 23px/1 var(--serif);color:var(--forest);margin-right:4px}
 .home-page .property-overview-note{font-size:10px;color:#8b958b;margin:18px 0 0}
 @media(max-width:800px){
  .home-page .property-overview-heading{grid-template-columns:1fr;gap:22px}
