@@ -1163,3 +1163,24 @@ body:not(.board-workspace-page) .account-page .account-nav.main-nav{left:-14px;r
 
 /* Styrelsens arbetsyta visas nära välkomsthälsningen på Mina sidor. */
 .account-welcome .account-workspace-link{display:inline-flex;width:auto;min-height:42px;align-items:center;justify-content:center;gap:9px;margin:6px 0 0;padding:11px 16px;text-decoration:none}
+
+
+/* Tydlig CTA för styrelsens arbetsyta på Mina sidor. */
+.account-page .account-welcome .account-workspace-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:14px;
+  width:auto;min-height:46px;margin:20px 0 0;padding:12px 19px;
+  border:1px solid #d5bd83;border-radius:7px;
+  background:#d5bd83;color:#263f32;
+  box-shadow:0 3px 0 rgba(30,55,42,.14);
+  font:750 12px var(--sans);letter-spacing:.015em;text-decoration:none;
+  transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.account-page .account-welcome .account-workspace-link svg{width:16px;height:16px;stroke-width:2.4}
+.account-page .account-welcome .account-workspace-link:hover{
+  background:#e2cf9f;border-color:#e2cf9f;transform:translateY(-1px);
+  box-shadow:0 5px 0 rgba(30,55,42,.13);
+}
+.account-page .account-welcome .account-workspace-link:focus-visible{
+  outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #526b59;
+}
+@media(max-width:600px){.account-page .account-welcome .account-workspace-link{min-height:44px;margin-top:16px;padding:11px 15px}}
