@@ -51,7 +51,7 @@ function renderPortalNav(session){
   menu.querySelector(".portal-user-trigger span").textContent=firstName;window.lucide?.createIcons?.();
 }
 document.querySelectorAll("[data-close-portal-login]").forEach(button=>button.addEventListener("click",closePortalLogin));
-navigation?.addEventListener("click",event=>{if(event.target.closest("#portal-auth-trigger")){if(portalSession)window.location.assign("konto.html");else openPortalLogin();}});
+navigation?.addEventListener("click",event=>{const loginLink=event.target.closest(".nav-login-link");const loginButton=event.target.closest("#portal-auth-trigger");if(loginLink||loginButton){event.preventDefault();if(portalSession)window.location.assign("konto.html");else if(portalModal)openPortalLogin();else window.location.assign("login.html");}});
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closePortalLogin();});
 portalForm?.addEventListener("submit",async event=>{
   event.preventDefault();if(!portalClient)return portalMessage("Inloggningen är inte tillgänglig just nu.",true);
@@ -62,7 +62,12 @@ portalForm?.addEventListener("submit",async event=>{
   portalSubmit.disabled=false;if(error||!session)return portalMessage("Det gick inte att logga in. Kontrollera användarnamn och lösenord.",true);
   if(session.user?.app_metadata?.portal_disabled===true){await portalClient.auth.signOut();return portalMessage("Kontot är inaktiverat. Kontakta föreningen.",true);}
   if(session.user?.app_metadata?.must_change_password===true){window.location.assign("konto.html");return;}
-  closePortalLogin();portalForm.reset();renderPortalNav(session);
+  portalMessage("Inloggad – öppnar din sida …");
+  const metadata=session.user?.app_metadata||{};
+  if(metadata.portal_disabled===true){await portalClient.auth.signOut();return portalMessage("Kontot är inaktiverat. Kontakta föreningen.",true);}
+  if(metadata.must_change_password===true){window.location.assign("konto.html");return;}
+  const {data:roles,error:roleError}=await portalClient.from("association_user_roles").select("role").eq("user_id",session.user.id).eq("is_active",true).in("role",["board","master"]);
+  window.location.assign(!roleError&&roles?.length?"styrelse.html":"index.html");
 });
 if(portalClient){portalClient.auth.getSession().then(({data})=>renderPortalNav(data?.session||null));portalClient.auth.onAuthStateChange((_event,session)=>renderPortalNav(session));}
 document.querySelectorAll("[data-contact-email]").forEach(link=>{
