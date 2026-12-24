@@ -82,16 +82,8 @@ form.addEventListener("submit", async (event) => {
   await continueToPortal(session);
 });
 
-forgot.addEventListener("click", async () => {
-  const identity = usernameInput.value.trim();
-  if (!identity.includes("@")) {
-    return showMessage("Kontakta föreningen för att få ett nytt lösenord. Användarnamnskonton får återställning via föreningens administration.", true);
-  }
-  forgot.disabled = true;
-  const { error } = await client.auth.resetPasswordForEmail(identity, {
-    redirectTo: window.location.origin + "/konto.html?reset=1"
-  });
-  forgot.disabled = false;
-  if (error) return showMessage("Kunde inte skicka återställningslänken just nu. Kontakta föreningen.", true);
-  showMessage("Om adressen har ett konto skickas instruktioner för att återställa lösenordet.");
+// Lösenordsåterställning har en egen sida.
+forgot?.addEventListener("click", event => {
+  event.preventDefault();
+  window.location.assign("glomt-losenord.html");
 });
