@@ -28,6 +28,6 @@ function decodeContactEmail(key){
 document.querySelectorAll("[data-contact-email]").forEach(link=>{
  const email=decodeContactEmail(link.dataset.contactEmail);if(!email)return;
  if(link.classList.contains("contact-email-link"))link.textContent=email;
- link.addEventListener("click",event=>{event.preventDefault();window.location.href="mailto:"+email;});
+
 });
 loadBoard();prefill();
