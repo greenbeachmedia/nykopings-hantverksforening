@@ -92,16 +92,7 @@ const loginTitle = document.querySelector(".account-card h1");
 const loginLead = document.querySelector(".account-card > .account-lead");
 
 function openResetView() {
-  const identity = usernameInput.value.trim();
-  resetEmail.value = identity.includes("@") ? identity : "";
-  form.hidden = true;
-  forgot.hidden = true;
-  resetView.hidden = false;
-  showMessage("");
-  resetFeedback.textContent = "";
-  loginTitle.textContent = "Återställ lösenord";
-  loginLead.textContent = "Ange e-postadressen som är kopplad till ditt konto.";
-  window.setTimeout(() => resetEmail.focus(), 40);
+  window.location.assign("glomt-losenord.html");
 }
 function closeResetView() {
   resetView.hidden = true;
