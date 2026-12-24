@@ -205,7 +205,7 @@ async function bootBoardWorkspace(){
  document.querySelector("#board-user-name").textContent=fullName;
  document.querySelector("#board-user-role").textContent=roles.some(x=>["master","association_admin"].includes(x.role))?"Administratör – styrelsevy":"Styrelse";
  document.querySelector("#board-avatar").textContent=fullName.split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
- document.querySelector("#board-greeting").textContent="Hej "+first+"!";
+ document.querySelector("#board-greeting").textContent=getContextualGreeting({name:fullName,birthDate});
  loading.hidden=true;app.hidden=false;window.lucide?.createIcons?.();
  showBoardSection("hyresadmin");
  // Keep the association portal shell mounted; canonical module and detail routes use /styrelse/*.
