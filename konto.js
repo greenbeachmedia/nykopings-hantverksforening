@@ -193,14 +193,14 @@ async function loadAccount() {
   const switcher=document.querySelector("#role-view-switcher");
   if(switcher)switcher.hidden=!canSwitchWorkspace;
   if(!viewRoleResult.error&&viewRoles.some(role=>["board","master","association_admin"].includes(role))){
-    const actions=document.querySelector(".account-actions");
-    if(actions&&!document.querySelector("#open-board-workspace")){
+    const welcome=document.querySelector(".account-welcome");
+    if(welcome&&!document.querySelector("#open-board-workspace")){
       const link=document.createElement("a");
       link.id="open-board-workspace";
-      link.className="button button-dark";
+      link.className="button button-dark account-workspace-link";
       link.href="styrelse.html";
       link.innerHTML='<i data-lucide="layout-dashboard"></i> Öppna styrelsens arbetsyta';
-      actions.prepend(link);
+      welcome.append(link);
       refreshPortalLucide();
     }
   }
