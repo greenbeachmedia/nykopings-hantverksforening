@@ -728,3 +728,23 @@ body.board-workspace-page .board-hyresadmin-panel .shared-detail-residents>span{
   font-weight:600;
   line-height:1.35;
 }
+
+
+/* Mobile: keep the complete board navigation block pinned while the page scrolls.
+   The shell must not clip sticky positioning; long open menus scroll inside the sidebar. */
+@media(max-width:760px){
+  body.board-workspace-page .board-shell{
+    overflow:visible!important;
+  }
+  body.board-workspace-page .board-sidebar{
+    position:sticky!important;
+    top:0!important;
+    z-index:100!important;
+    align-self:start!important;
+    max-height:100dvh!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+}
