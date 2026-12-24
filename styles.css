@@ -1154,3 +1154,19 @@
 .portal-password-toggle:hover{background:#edf2eb;color:var(--forest)}
 .portal-password-toggle:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
 .portal-password-toggle .lucide{width:18px;height:18px}
+
+
+/* Separat vy för lösenordsåterställning */
+.password-reset-view[hidden],
+.portal-modal-reset-view[hidden]{display:none!important}
+.password-reset-view{margin-top:24px}
+.password-reset-view h2,.portal-modal-reset-view h3{margin:0 0 10px;color:var(--forest);font:600 25px/1.2 var(--serif)}
+.password-reset-view>.account-lead,.portal-modal-reset-view>p{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.6}
+.password-reset-view .account-form{margin-top:18px}
+.portal-modal-reset-view{margin-top:18px}
+.portal-modal-reset-view .portal-modal-form{display:grid;gap:10px}
+.portal-modal-reset-view .portal-modal-form label{color:var(--forest);font-size:11px;font-weight:700}
+.portal-modal-reset-view .portal-modal-form input{width:100%;min-height:44px;padding:11px 13px;border:1px solid #deded5;border-radius:7px;background:#fff;color:var(--forest);font:inherit;font-size:13px}
+.portal-modal-reset-view .portal-modal-form button{margin-top:7px}
+.portal-modal-reset-back{margin-top:12px;padding:8px 0;border:0;background:transparent;color:var(--forest);font:600 12px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.portal-modal-reset-view .account-feedback{margin:8px 0 0}
