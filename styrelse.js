@@ -209,7 +209,7 @@ async function bootBoardWorkspace(){
    birthDate=linkedTenant?.birth_date||null;
   }
  } catch(error) { console.warn("Födelsedatum kunde inte hämtas till välkomsthälsningen:",error?.message||error); }
- const {getContextualGreeting}=await import("/hyresadmin/greeting.js?v=20261224-context-greeting1");
+ const {getContextualGreeting}=await import("./greeting.js?v=20261224-context-greeting2");
  document.querySelector("#board-user-name").textContent=fullName;
  document.querySelector("#board-user-role").textContent=roles.some(x=>["master","association_admin"].includes(x.role))?"Administratör – styrelsevy":"Styrelse";
  document.querySelector("#board-avatar").textContent=fullName.split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
