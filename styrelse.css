@@ -780,3 +780,43 @@ body.board-workspace-page .board-hyresadmin-panel .shared-detail-residents>span{
  body.board-workspace-page .board-mobile-menu-backdrop{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){body.board-workspace-page .board-sidebar{transition:none!important}}
+
+
+/* Use HYRESADMIN's canonical topbar toggle to control the association drawer. */
+@media(max-width:760px){
+ body.board-workspace-page.board-hyresadmin-active #board-mobile-menu-toggle{display:none!important}
+ body.board-workspace-page.board-hyresadmin-active #mobile-nav-toggle{
+  display:inline-flex!important;position:static!important;z-index:auto!important;
+  width:auto!important;height:40px!important;min-height:40px!important;
+  padding:0 12px!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  border:1px solid #dfe6de!important;border-radius:9px!important;
+  background:#f8faf7!important;color:#183c31!important;box-shadow:none!important;
+  font-size:12px!important;font-weight:700!important;
+ }
+ body.board-workspace-page.board-hyresadmin-active .board-hyresadmin-panel .topbar{
+  position:sticky!important;top:0!important;z-index:30!important;
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:9px!important;height:auto!important;min-height:62px!important;
+  padding:9px 12px!important;background:#fff!important;
+ }
+ body.board-workspace-page.board-hyresadmin-active .board-hyresadmin-panel .topbar>.breadcrumb{
+  order:1!important;flex:1 1 90px!important;min-width:0!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+ }
+ body.board-workspace-page.board-hyresadmin-active .board-hyresadmin-panel .topbar>.top-user-wrap{
+  order:2!important;flex:0 0 auto!important;margin-left:auto!important;
+ }
+ body.board-workspace-page.board-hyresadmin-active .board-hyresadmin-panel .topbar>.global-search-wrap{
+  order:3!important;display:block!important;flex:1 0 100%!important;
+  width:100%!important;min-width:0!important;margin:0!important;
+ }
+ body.board-workspace-page.board-hyresadmin-active .board-hyresadmin-panel .global-search-wrap input{
+  width:100%!important;min-width:0!important;
+ }
+ body.board-workspace-page.board-hyresadmin-active #mobile-nav-toggle[aria-expanded="true"]{
+  background:#e9efe9!important;border-color:#c8d7ca!important;
+ }
+}
+@media(min-width:761px){
+ body.board-workspace-page.board-hyresadmin-active #board-mobile-menu-toggle{display:none!important}
+}
