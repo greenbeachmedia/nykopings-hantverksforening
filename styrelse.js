@@ -117,7 +117,10 @@ async function loadOriginalHyresadmin(){
     source.querySelector(".sidebar-brand")?.setAttribute("hidden","");
     source.querySelector(".workspace-label")?.setAttribute("hidden","");
    }
-   document.querySelector("#mobile-nav-toggle")?.setAttribute("hidden","");
+   const canonicalMobileToggle=document.querySelector("#mobile-nav-toggle");
+   canonicalMobileToggle?.removeAttribute("hidden");
+   canonicalMobileToggle?.setAttribute("aria-controls","board-sidebar");
+   canonicalMobileToggle?.setAttribute("aria-label","Öppna eller stäng menyn");
    document.querySelector("#board-hyresadmin-panel")?.classList.add("is-integrated");
    if(host&&host.dataset.canonicalNavBridge!=="true"){
     host.dataset.canonicalNavBridge="true";
@@ -162,7 +165,7 @@ async function bootBoardWorkspace(){
  if(error)throw error;
  if(!roles?.length){showDenied();return;}
  const sidebar=document.querySelector("#board-sidebar");
- const mobileMenu=document.querySelector("#board-mobile-menu-toggle");
+ const mobileMenu=document.querySelector("#mobile-nav-toggle")||document.querySelector("#board-mobile-menu-toggle");
  const mobileMenuClose=document.querySelector("#board-mobile-menu-close");
  const menuBackdrop=document.querySelector("#board-mobile-menu-backdrop");
  const closeMobileMenu=()=>{
@@ -177,10 +180,14 @@ async function bootBoardWorkspace(){
   mobileMenu?.setAttribute("aria-expanded","true");
   document.body.classList.add("board-menu-open");
  };
- mobileMenu?.addEventListener("click",()=>{
+ mobileMenu?.setAttribute("aria-controls","board-sidebar");
+ mobileMenu?.addEventListener("click",event=>{
+  // Stop HYRESADMIN’s standalone sidebar handler; the portal owns this drawer.
+  event.preventDefault();
+  event.stopImmediatePropagation();
   if(sidebar?.classList.contains("mobile-open"))closeMobileMenu();
   else openMobileMenu();
- });
+ },true);
  mobileMenuClose?.addEventListener("click",closeMobileMenu);
  menuBackdrop?.addEventListener("click",closeMobileMenu);
  document.addEventListener("click",event=>{
