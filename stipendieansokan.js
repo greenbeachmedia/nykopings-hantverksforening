@@ -47,7 +47,7 @@
     const values = new FormData(form);
     const submissionId = crypto.randomUUID();
     button.disabled = true;
-    feedback.classList.remove("error");
+    feedback.classList.remove("error", "is-success", "form-submit-success");
     feedback.textContent = "Laddar upp handlingar och skickar ansökan …";
     try {
       if (!window.supabase?.createClient) throw new Error("Formulärtjänsten är inte tillgänglig. Försök igen senare.");
@@ -97,7 +97,9 @@
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Ansökan kunde inte skickas.");
-      feedback.textContent = "Tack! Din stipendieansökan har tagits emot. Föreningen återkommer om nästa steg.";
+      feedback.innerHTML = '<strong class="contact-status-title">Tack för din ansökan!</strong><span>Din stipendieansökan har tagits emot. Föreningen återkommer om nästa steg.</span>';
+      feedback.classList.remove("error");
+      feedback.classList.add("is-success", "form-submit-success");
       form.reset();
       coApplicantField.hidden = true;
       coApplicantField.removeAttribute("data-visible");
@@ -106,6 +108,7 @@
       form.querySelectorAll("input,textarea,select,button").forEach(el => { if (el.name !== "website") el.disabled = true; });
     } catch (error) {
       feedback.textContent = error.message || "Något gick fel. Försök igen senare.";
+      feedback.classList.remove("is-success", "form-submit-success");
       feedback.classList.add("error");
       button.disabled = false;
     }
