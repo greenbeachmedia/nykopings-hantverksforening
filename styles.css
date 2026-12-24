@@ -1222,4 +1222,4 @@ body:not(.board-workspace-page) .vacancy-hero .eyebrow.light{color:var(--gold)}
 
 
 /* Gemensam guldfärg för små överrubriker på mörk/grön bakgrund */
-body:not(.board-workspace-page) .eyebrow.light{color:var(--gold)}
+body:not(.board-workspace-page) .eyebrow.light{color:#d0c19e}
