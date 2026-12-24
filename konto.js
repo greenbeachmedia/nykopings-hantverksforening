@@ -199,7 +199,7 @@ async function loadAccount() {
       link.id="open-board-workspace";
       link.className="button button-dark account-workspace-link";
       link.href="styrelse.html";
-      link.innerHTML='<i data-lucide="layout-dashboard"></i> Öppna styrelsens arbetsyta';
+      link.innerHTML='Öppna styrelsens arbetsyta <i data-lucide="arrow-up-right"></i>';
       welcome.append(link);
       refreshPortalLucide();
     }
