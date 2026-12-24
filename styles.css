@@ -1247,3 +1247,12 @@ body:not(.board-workspace-page) .eyebrow.light{color:#d0c19e}
 .contact-email-link{display:inline-block;width:fit-content;color:var(--forest);font-weight:700;font-size:13px;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 .board-hierarchy-group{margin-top:30px}.board-hierarchy-heading{margin:0 0 16px}.board-hierarchy-heading>span{display:block;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.15em;margin-bottom:6px}.board-hierarchy-heading h3{margin:0;font:500 24px/1.2 var(--serif);color:var(--forest)}.board-hierarchy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.board-leadership .board-hierarchy-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.board-person-card.is-chair{border-top:3px solid var(--gold);background:#fffefa}.board-person-card.is-vice{border-top:2px solid var(--sage)}.board-hierarchy-group:not(.board-leadership) .board-person-card{min-height:150px;padding:20px}.board-hierarchy-group:not(.board-leadership) .board-person-card h3{font-size:19px}
 @media(max-width:600px){.board-hierarchy-grid,.board-leadership .board-hierarchy-grid{grid-template-columns:1fr}.board-hierarchy-heading h3{font-size:21px}}
+
+
+/* Kontakt/styrelse: gemensam kortgrid med rundade former. */
+#contact-board-list.board-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#contact-board-list .board-person-card{border-radius:18px;overflow:hidden}
+#contact-board-list .board-person-mark{border-radius:12px}
+#contact-board-list .board-role{border-radius:999px}
+.contact-info-card,.contact-form-card,.contact-info-icon,.contact-form-card input,.contact-form-card select,.contact-form-card textarea,.form-connection-note,.button-dark{border-radius:16px}
+@media(max-width:800px){#contact-board-list.board-cards{grid-template-columns:1fr}}
