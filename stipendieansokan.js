@@ -53,7 +53,7 @@
       if (!window.supabase?.createClient) throw new Error("Formulärtjänsten är inte tillgänglig. Försök igen senare.");
       const client = window.supabase.createClient(
         "https://wyeqkmoymizzvhbafcpf.supabase.co",
-        "sb_publishable_wy2DZn8h_MLqtBmzR96RXg_8XoAQr0b"
+        "sb_publishable_wy2DZn8h_mLqtBmzR96RXg_8XoAQr0b"
       );
       const attachments = [];
       for (const file of files) {
@@ -91,7 +91,7 @@
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "apikey": "sb_publishable_wy2DZn8h_MLqtBmzR96RXg_8XoAQr0b"
+          "apikey": "sb_publishable_wy2DZn8h_mLqtBmzR96RXg_8XoAQr0b"
         },
         body: JSON.stringify(payload)
       });
