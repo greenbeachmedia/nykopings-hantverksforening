@@ -9,6 +9,7 @@
   const allowedTypes = new Set(["application/pdf", "image/jpeg", "image/png"]);
   const maxFileSize = 10 * 1024 * 1024;
   const maxFiles = 5;
+  const maxTotalSize = 12 * 1024 * 1024;
 
   typeSelect.addEventListener("change", () => {
     const joint = typeSelect.value === "joint";
@@ -25,6 +26,12 @@
       return;
     }
     const invalid = files.find(file => !allowedTypes.has(file.type) || file.size < 1 || file.size > maxFileSize);
+    const totalSize = files.reduce((sum, file) => sum + file.size, 0);
+    if (totalSize > maxTotalSize) {
+      feedback.textContent = "Bilagorna får tillsammans vara högst 12 MB för att kunna skickas med e-postmeddelandet.";
+      feedback.classList.add("error");
+      return;
+    }
     if (invalid) {
       feedback.textContent = "Varje fil måste vara PDF, JPG eller PNG och får vara högst 10 MB.";
       feedback.classList.add("error");
