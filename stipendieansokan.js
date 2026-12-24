@@ -14,7 +14,8 @@
   const syncCoApplicantField = () => {
     const joint = typeSelect.value === "joint";
     coApplicantField.hidden = !joint;
-    coApplicantField.toggleAttribute("data-visible", joint);
+    if (joint) coApplicantField.setAttribute("data-visible", "true");
+    else coApplicantField.removeAttribute("data-visible");
     coApplicantField.style.display = joint ? "grid" : "none";
     coApplicantInput.required = joint;
     if (!joint) coApplicantInput.value = "";
