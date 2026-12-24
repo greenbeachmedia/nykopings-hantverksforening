@@ -1354,3 +1354,8 @@ body:not(.board-workspace-page) .main-nav .nav-login-link::after{display:none}
 /* Medsökandefältet visas endast när formulärlogiken uttryckligen aktiverar det. */
 #stipend-form #co-applicant-field:not([data-visible="true"]){display:none!important}
 #stipend-form #co-applicant-field[data-visible="true"]{display:grid!important}
+
+
+/* Gemensam bekräftelsedesign för inskickade formulär */
+.form-submit-success{display:grid;gap:7px;background:#edf4ee;border:1px solid #cbdccc;border-radius:12px;padding:16px 18px;margin-top:12px;color:#24563a;font-size:13px;line-height:1.55}
+.form-submit-success .contact-status-title{display:block;color:#24563a;font-weight:700;font-size:14px}
