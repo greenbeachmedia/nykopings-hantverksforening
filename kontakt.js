@@ -13,9 +13,7 @@ function renderBoard(rows,privateAccess){
   const className=roles.includes("Ordförande")?"is-chair":roles.includes("Vice ordförande")?"is-vice":"";
   return '<article class="board-person-card '+className+'"><div class="board-person-mark"><i data-lucide="user-round"></i></div><h3>'+esc(person.name)+'</h3><div class="board-person-roles">'+roles.map(x=>'<span class="board-role">'+esc(x)+'</span>').join("")+'</div>'+(privateAccess&&(person.email||person.phone)?'<div class="board-private-contact">'+(person.email?'<a href="mailto:'+esc(person.email)+'"><i data-lucide="mail"></i>'+esc(person.email)+'</a>':'')+(person.phone?'<a href="tel:'+esc(person.phone)+'"><i data-lucide="phone"></i>'+esc(person.phone)+'</a>':'')+'</div>':'')+'</article>';
  };
- const leadership=ordered.filter(p=>(p.positions||[]).some(role=>role==="Ordförande"||role==="Vice ordförande"));
- const members=ordered.filter(p=>!leadership.includes(p));
- boardHost.innerHTML=(leadership.length?'<section class="board-hierarchy-group board-leadership"><div class="board-hierarchy-heading"><span>FÖRENINGENS LEDNING</span><h3>Ordförande och vice ordförande</h3></div><div class="board-hierarchy-grid">'+leadership.map(card).join("")+'</div></section>':'')+(members.length?'<section class="board-hierarchy-group"><div class="board-hierarchy-heading"><span>STYRELSEN</span><h3>Övriga styrelseuppdrag</h3></div><div class="board-hierarchy-grid">'+members.map(card).join("")+'</div></section>':'');
+ boardHost.innerHTML=ordered.map(card).join("");
  window.lucide?.createIcons?.();
 }
 async function loadBoard(){if(!boardHost)return;try{const data=await invoke("board");renderBoard(data.board||[],data.can_see_private===true);}catch(_){boardHost.innerHTML='<div class="board-loading"><strong>Styrelsen kunde inte hämtas just nu</strong><span>Försök ladda om sidan eller kontakta föreningen via e-post.</span></div>';}}
