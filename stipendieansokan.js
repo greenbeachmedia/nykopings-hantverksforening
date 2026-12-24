@@ -99,6 +99,7 @@
       feedback.textContent = "Tack! Din stipendieansökan har tagits emot. Föreningen återkommer om nästa steg.";
       form.reset();
       coApplicantField.hidden = true;
+      coApplicantField.removeAttribute("data-visible");
       coApplicantField.style.display = "none";
       coApplicantInput.required = false;
       form.querySelectorAll("input,textarea,select,button").forEach(el => { if (el.name !== "website") el.disabled = true; });
