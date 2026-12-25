@@ -49,34 +49,16 @@ async function continueToPortal(session) {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const identity = usernameInput.value.trim();
+  const email = usernameInput.value.trim().toLowerCase();
   const password = passwordInput.value;
-  if (!identity || !password) return;
+  if (!email || !password) return;
   submit.disabled = true;
   showMessage("Loggar in …");
-  let session = null;
-  let error = null;
-  if (identity.includes("@")) {
-    const result = await client.auth.signInWithPassword({ email: identity, password });
-    session = result.data?.session || null;
-    error = result.error;
-  } else {
-    const result = await client.functions.invoke("username-login", {
-      body: { username: identity.toLowerCase(), password }
-    });
-    error = result.error || (result.data?.error ? new Error(result.data.error) : null);
-    session = result.data?.session || null;
-    if (!error && session) {
-      const saved = await client.auth.setSession({
-        access_token: session.access_token,
-        refresh_token: session.refresh_token
-      });
-      error = saved.error;
-    }
-  }
+  const { data, error } = await client.auth.signInWithPassword({ email, password });
+  const session = data?.session || null;
   if (error || !session) {
     submit.disabled = false;
-    return showMessage("Det gick inte att logga in. Kontrollera användarnamn och lösenord.", true);
+    return showMessage("Det gick inte att logga in. Kontrollera e-postadress och lösenord.", true);
   }
   showMessage("Inloggad – öppnar din arbetsyta …");
   await continueToPortal(session);
