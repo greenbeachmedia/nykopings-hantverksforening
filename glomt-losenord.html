@@ -46,18 +46,23 @@
       const email = resetEmail.value.trim();
       if (!email || !window.nhfSupabase) return;
       resetSubmit.disabled = true;
-      resetFeedback.classList.remove("is-error");
+      resetFeedback.classList.remove("is-error", "is-success", "form-submit-success");
       resetFeedback.textContent = "Skickar återställningslänk …";
       try {
         const { error } = await window.nhfSupabase.auth.resetPasswordForEmail(email, {
           redirectTo: window.location.origin + "/konto.html?reset=1"
         });
-        resetFeedback.textContent = error
-          ? "Kunde inte skicka återställningslänken just nu. Försök igen eller kontakta föreningen."
-          : "Om adressen har ett konto skickas instruktioner för att återställa lösenordet.";
-        resetFeedback.classList.toggle("is-error", Boolean(error));
+        if (error) {
+          resetFeedback.textContent = "Kunde inte skicka återställningslänken just nu. Försök igen eller kontakta föreningen.";
+          resetFeedback.classList.add("is-error");
+        } else {
+          resetFeedback.innerHTML = '<strong class="contact-status-title"><i data-lucide="check-circle-2" aria-hidden="true"></i> Begäran mottagen</strong><span>Om adressen har ett konto skickas instruktioner för att återställa lösenordet.</span>';
+          resetFeedback.classList.add("is-success", "form-submit-success");
+          window.lucide?.createIcons?.();
+        }
       } catch {
         resetFeedback.textContent = "Kunde inte skicka återställningslänken just nu. Försök igen eller kontakta föreningen.";
+        resetFeedback.classList.remove("is-success", "form-submit-success");
         resetFeedback.classList.add("is-error");
       } finally {
         resetSubmit.disabled = false;
