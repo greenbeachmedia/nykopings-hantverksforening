@@ -15,6 +15,20 @@ let isNewsEditor = false;
 let canManageTasks = false;
 let portalChannels = [];
 let portalData = null;
+let isPasswordRecovery = new URLSearchParams(window.location.search).get("reset") === "1" || new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery";
+let isForcedPasswordChange = false;
+
+function showPasswordRecovery(forced = false) {
+  isPasswordRecovery = true;
+  resetPanel.hidden = false;
+  resetPanel.querySelector("h2").textContent = forced ? "Byt ditt tillfälliga lösenord" : "Välj ett nytt lösenord";
+  resetPanel.querySelector(".account-lead").textContent = forced
+    ? "Av säkerhetsskäl behöver du byta ditt tillfälliga lösenord innan du kan fortsätta."
+    : "Ange och bekräfta ett nytt lösenord för ditt konto.";
+  const dashboard = document.querySelector(".account-dashboard");
+  Array.from(dashboard.children).forEach(node => { if (node !== resetPanel) node.hidden = true; });
+  document.querySelector(".account-actions").hidden = true;
+}
 
 function roleLabel(role) {
   return ({ master:"Systemadministratör",member:"Medlem",tenant:"Hyresgäst",board:"Styrelse",event_manager:"Evenemangsansvarig",association_admin:"Föreningsadministratör",news_editor:"Nyhetsredaktör" })[role] || "Föreningskonto";
@@ -171,21 +185,27 @@ function renderPortalData(data) {
 async function loadAccount() {
   const housingPanel=document.querySelector("#portal-housing-panel");
   const housingHost=document.querySelector("#portal-housing");
-  if(housingPanel)housingPanel.hidden=false;
-  if(housingHost)housingHost.innerHTML='<p class="portal-empty">Kontrollerar inloggningen …</p>';
+  if(housingPanel)housingPanel.hidden=true;
+  if(housingHost)housingHost.innerHTML="";
+  if(isPasswordRecovery){
+    showPasswordRecovery();
+    const {data:{session}}=await client.auth.getSession();
+    if(!session)message("Återställningslänken är ogiltig eller har gått ut. Begär en ny länk och försök igen.",true);
+    return;
+  }
   const sessionResult=await Promise.race([
     client.auth.getSession(),
     new Promise((_,reject)=>setTimeout(()=>reject(new Error("Inloggningen svarar inte. Kontrollera anslutningen och ladda om sidan.")),10000))
   ]);
   const {data:{session},error:sessionError}=sessionResult;
   if(sessionError||!session){window.location.replace("login.html");return;}
+  if(isPasswordRecovery){showPasswordRecovery();return;}
   accountUser=session.user;
   if(accountUser.app_metadata?.portal_disabled===true){await client.auth.signOut();window.location.replace("login.html");return;}
   if(accountUser.app_metadata?.must_change_password===true){
-    resetPanel.hidden=false;resetPanel.querySelector("h2").textContent="Byt ditt tillfälliga lösenord";
-    const dashboard=document.querySelector(".account-dashboard");
-    Array.from(dashboard.children).forEach(node=>{if(node!==resetPanel)node.hidden=true;});
-    document.querySelector(".account-actions").hidden=true;return;
+    isForcedPasswordChange=true;
+    showPasswordRecovery(true);
+    return;
   }
   // Styrelseåtkomst ska inte vara beroende av att Mina sidor kan läsa boendeuppgifter.
   // Kontrollera rollerna separat innan portal_data hämtas, så att länken finns även vid serverfel.
@@ -207,6 +227,7 @@ async function loadAccount() {
     }
   }
 
+  if(isPasswordRecovery){showPasswordRecovery();return;}
   const portalRequest=client.functions.invoke("portal-data",{body:{}});
   const portalTimeout=new Promise(resolve=>setTimeout(()=>resolve({
     data:{error:"Servern svarar inte på boendeförfrågan ännu. Försök igen om en liten stund."},
@@ -465,7 +486,7 @@ async function signOutAccount(button) {
   }
 }
 logout?.addEventListener("click",()=>signOutAccount(logout));
-if(new URLSearchParams(window.location.search).get("reset")==="1")resetPanel.hidden=false;
+
 document.querySelector("#account-password-form")?.addEventListener("submit",async event=>{
   event.preventDefault();
   const form=event.currentTarget,button=form.querySelector("button[type=submit]"),password=document.querySelector("#account-new-password").value,confirmation=document.querySelector("#account-new-password-confirm").value,feedback=document.querySelector("#account-password-feedback");
@@ -484,12 +505,26 @@ resetForm.addEventListener("submit",async event=>{
   if(password!==confirmation)return message("Lösenorden stämmer inte överens.",true);
   const {error}=await client.auth.updateUser({password});
   if(error)return message("Lösenordet kunde inte uppdateras. Öppna återställningslänken igen och försök på nytt.",true);
-  const completed=await client.functions.invoke("admin-users",{body:{action:"complete_first_login"}});
-  if(completed.error||completed.data?.error)return message("Lösenordet är ändrat, men kontot kunde inte slutföra första inloggningen. Kontakta föreningen.",true);
-  await client.auth.refreshSession();
-  message("Ditt lösenord är uppdaterat.");resetForm.reset();window.location.replace("konto.html");
+  if(isForcedPasswordChange){
+    const completed=await client.functions.invoke("admin-users",{body:{action:"complete_first_login"}});
+    if(completed.error||completed.data?.error)return message("Lösenordet är ändrat, men kontot kunde inte slutföra första inloggningen. Kontakta föreningen.",true);
+    await client.auth.refreshSession();
+    message("Ditt lösenord är uppdaterat.");resetForm.reset();window.location.replace("konto.html");
+    return;
+  }
+  message("Ditt lösenord är uppdaterat. Du kan nu fortsätta till Mina sidor.");
+  resetForm.reset();
+  resetForm.hidden=true;
+  const continueLink=document.createElement("a");
+  continueLink.className="account-text-button";
+  continueLink.href="konto.html";
+  continueLink.textContent="Fortsätt till Mina sidor";
+  resetPanel.append(continueLink);
 });
-client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||(!session&&event==="INITIAL_SESSION"))window.location.replace("login.html");});
+client.auth.onAuthStateChange((event,session)=>{
+  if(event==="PASSWORD_RECOVERY"){showPasswordRecovery();return;}
+  if(event==="SIGNED_OUT"||(!session&&event==="INITIAL_SESSION"))window.location.replace("login.html");
+});
 document.querySelector("#portal-header-bell")?.addEventListener("click",()=>document.querySelector("#portal-notifications")?.scrollIntoView({behavior:"smooth",block:"start"}));
 
 loadAccount().catch(error=>{
