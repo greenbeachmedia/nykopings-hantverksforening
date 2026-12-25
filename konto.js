@@ -15,11 +15,14 @@ let isNewsEditor = false;
 let canManageTasks = false;
 let portalChannels = [];
 let portalData = null;
-let isPasswordRecovery = new URLSearchParams(window.location.search).get("reset") === "1" || new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery";
+const passwordRecoveryKey = "nhf_password_recovery_pending";
+let isPasswordRecovery = new URLSearchParams(window.location.search).get("reset") === "1" || new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery" || sessionStorage.getItem(passwordRecoveryKey) === "1";
 let isForcedPasswordChange = false;
 
 function showPasswordRecovery(forced = false) {
   isPasswordRecovery = true;
+  sessionStorage.setItem(passwordRecoveryKey, "1");
+  document.body.classList.add("password-recovery-active");
   resetPanel.hidden = false;
   resetPanel.querySelector("h2").textContent = forced ? "Byt ditt tillfälliga lösenord" : "Välj ett nytt lösenord";
   resetPanel.querySelector(".account-lead").textContent = forced
@@ -507,17 +510,15 @@ resetForm.addEventListener("submit",async event=>{
     const completed=await client.functions.invoke("admin-users",{body:{action:"complete_first_login"}});
     if(completed.error||completed.data?.error)return message("Lösenordet är ändrat, men kontot kunde inte slutföra första inloggningen. Kontakta föreningen.",true);
     await client.auth.refreshSession();
+    sessionStorage.removeItem(passwordRecoveryKey);
     message("Ditt lösenord är uppdaterat.");resetForm.reset();window.location.replace("konto.html");
     return;
   }
-  message("Ditt lösenord är uppdaterat. Du kan nu fortsätta till Mina sidor.");
+  message("Ditt lösenord är uppdaterat. Mina sidor öppnas nu.");
   resetForm.reset();
-  resetForm.hidden=true;
-  const continueLink=document.createElement("a");
-  continueLink.className="account-text-button";
-  continueLink.href="konto.html";
-  continueLink.textContent="Fortsätt till Mina sidor";
-  resetPanel.append(continueLink);
+  sessionStorage.removeItem(passwordRecoveryKey);
+  await client.auth.refreshSession();
+  window.location.replace("konto.html");
 });
 client.auth.onAuthStateChange((event,session)=>{
   if(event==="PASSWORD_RECOVERY"){showPasswordRecovery();return;}
