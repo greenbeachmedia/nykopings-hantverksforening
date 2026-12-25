@@ -1359,3 +1359,13 @@ body:not(.board-workspace-page) .main-nav .nav-login-link::after{display:none}
 /* Gemensam bekräftelsedesign för inskickade formulär */
 .form-submit-success{display:grid;gap:7px;background:#edf4ee;border:1px solid #cbdccc;border-radius:12px;padding:16px 18px;margin-top:12px;color:#24563a;font-size:13px;line-height:1.55}
 .form-submit-success .contact-status-title{display:block;color:#24563a;font-weight:700;font-size:14px}
+
+
+/* Lås medlemsportalen under lösenordsåterställning */
+.password-recovery-active .topline,
+.password-recovery-active .site-header,
+.password-recovery-active .site-footer{display:none!important}
+.password-recovery-active .account-main{padding-top:48px}
+.password-recovery-active .account-dashboard{max-width:560px}
+.password-recovery-active #password-reset-panel{display:block}
+.password-recovery-active #password-reset-panel[hidden]{display:none!important}
