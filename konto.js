@@ -238,8 +238,8 @@ async function loadAccount() {
   }),15000));
   const {data,error}=await Promise.race([portalRequest,portalTimeout]);
   if(error||data?.error){
-    const usernameNode=document.querySelector("#account-login-username");
-    if(usernameNode)usernameNode.textContent="Kunde inte hämtas";
+    const loginEmailNode=document.querySelector("#account-login-email");
+    if(loginEmailNode)loginEmailNode.textContent=accountUser.email||"Ingen e-postadress registrerad";
     status.hidden=false;
     status.classList.add("is-error");
     status.textContent=data?.error||"Dina föreningsuppgifter kunde inte hämtas just nu.";
@@ -249,9 +249,16 @@ async function loadAccount() {
     return;
   }
   portalData=data;
-  const usernameNode=document.querySelector("#account-login-username");
-  if(usernameNode)usernameNode.textContent=data.login_username||accountUser.app_metadata?.login_username||"Användarnamn saknas";
+  const loginEmailNode=document.querySelector("#account-login-email");
+  if(loginEmailNode)loginEmailNode.textContent=accountUser.email||"Ingen e-postadress registrerad";
   if(!data.profile){status.textContent="Ditt konto är inte kopplat till ett personkort. Kontakta föreningen.";return;}
+  const headerIdentity=document.querySelector("#portal-account-identity");
+  if(headerIdentity){
+    const fullName=String(data.profile.full_name||accountUser.user_metadata?.display_name||accountUser.email||"Mitt konto").trim();
+    const initials=fullName.split(/\\s+/).slice(0,2).map(part=>part.charAt(0)).join("").toUpperCase();
+    headerIdentity.innerHTML='<span class="portal-user-avatar" aria-hidden="true">'+escapeHtml(initials)+'</span><span class="portal-user-name">'+escapeHtml(fullName)+'</span>';
+    headerIdentity.hidden=false;
+  }
   document.querySelector("#profile-name").value=data.profile.full_name||"";
   document.querySelector("#profile-email").value=data.profile.email||"";
   document.querySelector("#profile-phone").value=data.profile.phone||"";
