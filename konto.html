@@ -82,7 +82,7 @@
       <h1 id="account-greeting">Välkommen!</h1>
       <p class="account-lead">Här hittar du dina uppgifter och din kontakt med föreningen.</p>
       <p id="account-status" class="account-status" role="status" hidden></p><div id="role-view-switcher" class="role-view-switcher" hidden aria-label="Växla visningsläge"><span>VISA WEBBPLATSEN SOM</span><a class="role-view-option is-active" href="konto.html" aria-current="page"><i data-lucide="house"></i> Hyresgäst / medlem</a><a class="role-view-option" href="styrelse.html"><i data-lucide="users"></i> Styrelse</a></div></div>
-      <section id="portal-housing-panel" class="portal-panel portal-housing-panel">
+      <section id="portal-housing-panel" class="portal-panel portal-housing-panel" hidden>
         <div class="portal-panel-heading"><div><p class="eyebrow">MITT BOENDE</p><h2>Mitt boende</h2><p>Uppgifter om din nuvarande bostad.</p></div></div>
         <div id="portal-housing" class="portal-list"><p>Hämtar boendeuppgifter …</p></div>
       </section>
@@ -197,7 +197,7 @@
     }, 4000);
   })();
 </script>
-<script src="konto.js?v=20261224-tenant-contact-gate1" onerror="document.querySelector('#portal-housing').innerHTML='<p class=&quot;portal-empty&quot;>Mina sidor kunde inte ladda sin programfil.</p>'"></script>
+<script src="konto.js?v=20261225-password-recovery1" onerror="document.querySelector('#portal-housing').innerHTML='<p class=&quot;portal-empty&quot;>Mina sidor kunde inte ladda sin programfil.</p>'"></script>
   <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
 <script id="lucide-dom-ready">document.addEventListener("DOMContentLoaded",function(){window.lucide?.createIcons?.();});</script>
 </body>
