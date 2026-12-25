@@ -52,7 +52,7 @@
       toggle.innerHTML = "<span></span><span></span>";
       header.insertBefore(toggle, nav);
     }
-    if (toggle && !toggle.dataset.siteNavBound) {
+    if (toggle && !body.classList.contains("home-page") && !toggle.dataset.siteNavBound) {
       toggle.dataset.siteNavBound = "true";
       toggle.addEventListener("click", () => {
         const opening = toggle.getAttribute("aria-expanded") !== "true";
@@ -75,7 +75,25 @@
         }
       });
     }
-    nav.addEventListener("click", e => {
+    nav.addEventListener("click", async e => {
+      const logout = e.target.closest("#menu-logout-button");
+      if (logout) {
+        e.preventDefault();
+        if (logout.disabled) return;
+        logout.disabled = true;
+        try {
+          const client = window.nhfSupabase;
+          if (!client?.auth?.signOut) throw new Error("Auth saknas");
+          const {error} = await client.auth.signOut({scope:"local"});
+          if (error) throw error;
+          window.location.replace("login.html");
+        } catch (_) {
+          logout.disabled = false;
+          const status = document.querySelector("#account-status");
+          if (status) { status.hidden = false; status.textContent = "Det gick inte att logga ut just nu. Försök igen."; }
+        }
+        return;
+      }
       if (e.target.closest("a")) {
         nav.classList.remove("open");
         toggle?.setAttribute("aria-expanded", "false");
