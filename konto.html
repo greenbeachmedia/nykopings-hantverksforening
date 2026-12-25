@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261225-account-nav3">
-  <link rel="stylesheet" href="account-nav-polish.css?v=1">
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="site-nav.css?v=20261225-shared1">
 </head>
 <body class="account-page">
   <div class="topline"><div class="container topline-inner"><span>NYKÖPING · SÖDERMANLAND</span><span>Tradition, hantverk och gemenskap</span></div></div>
@@ -22,61 +22,6 @@
     <button class="menu-toggle account-menu-toggle" type="button" aria-label="Öppna meny" aria-expanded="false" aria-controls="account-main-nav"><span></span><span></span></button>
     <nav id="account-main-nav" class="main-nav account-nav" aria-label="Huvudmeny"><a href="index.html#om">Om föreningen</a><a href="index.html#aktuellt">Aktuellt</a><a href="index.html#evenemang">Evenemang</a><details class="nav-dropdown"><summary>Boende &amp; lokaler <i data-lucide="chevron-down"></i></summary><div class="nav-submenu"><a href="lediga-lagenheter.html">Lediga lägenheter</a><a href="hyra-foreningslokal.html">Hyra lokalen</a></div></details><a href="bli-medlem.html">Bli medlem</a><a href="stipendier.html">Stipendier</a><a href="konto.html" aria-current="page" class="account-nav-active">Mina sidor</a><a href="kontakt.html" class="nav-cta">Kontakta oss</a><span id="portal-account-identity" class="portal-account-identity" hidden></span><button id="menu-logout-button" class="account-menu-logout" type="button"><i data-lucide="log-out"></i><span>Logga ut</span></button></nav>
   </div></header>
-  <script>
-  (() => {
-    const initAccountMenu = () => {
-      const toggle = document.querySelector('.account-menu-toggle');
-      const nav = document.querySelector('#account-main-nav');
-      if (!toggle || !nav || toggle.dataset.menuReady === 'true') return;
-      toggle.dataset.menuReady = 'true';
-      const close = () => {
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Öppna meny');
-        nav.classList.remove('open');
-      };
-      toggle.addEventListener('click', event => {
-        event.preventDefault(); event.stopPropagation();
-        const opening = toggle.getAttribute('aria-expanded') !== 'true';
-        toggle.setAttribute('aria-expanded', String(opening));
-        toggle.setAttribute('aria-label', opening ? 'Stäng meny' : 'Öppna meny');
-        nav.classList.toggle('open', opening);
-      });
-      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', close));
-      // Utloggning hanteras här i menyn så att den inte är beroende av portalens övriga initiering.
-      nav.addEventListener('click', async event => {
-        const button = event.target.closest('#menu-logout-button');
-        if (!button) return;
-        event.preventDefault();
-        event.stopPropagation();
-        if (button.disabled) return;
-        button.disabled = true;
-        button.setAttribute('aria-busy', 'true');
-        try {
-          const supabase = window.nhfSupabase;
-          if (!supabase?.auth?.signOut) throw new Error('Inloggningstjänsten är inte tillgänglig.');
-          const { error } = await supabase.auth.signOut();
-          if (error) throw error;
-          window.location.replace('login.html');
-        } catch (error) {
-          button.disabled = false;
-          button.removeAttribute('aria-busy');
-          const status = document.querySelector('#account-status');
-          if (status) {
-            status.hidden = false;
-            status.textContent = 'Det gick inte att logga ut just nu. Kontrollera anslutningen och försök igen.';
-          } else {
-            window.alert('Det gick inte att logga ut just nu. Kontrollera anslutningen och försök igen.');
-          }
-        }
-      });
-      document.addEventListener('click', event => { if (!nav.contains(event.target) && !toggle.contains(event.target)) close(); });
-      document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
-      window.addEventListener('resize', () => { if (window.innerWidth > 800) close(); });
-    };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAccountMenu, { once: true });
-    else initAccountMenu();
-  })();
-  </script>
   <main class="account-main">
     <section class="account-card account-dashboard">
       <div class="account-welcome"><p class="eyebrow">MINA SIDOR</p>
@@ -201,5 +146,6 @@
 <script src="konto.js?v=20261225-email-login1" onerror="document.querySelector('#portal-housing').innerHTML='<p class=&quot;portal-empty&quot;>Mina sidor kunde inte ladda sin programfil.</p>'"></script>
   <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
 <script id="lucide-dom-ready">document.addEventListener("DOMContentLoaded",function(){window.lucide?.createIcons?.();});</script>
+<script src="site-nav.js?v=20261225-sharednav1"></script>
 </body>
 </html>
