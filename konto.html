@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261225-account-nav2">
+  <link rel="stylesheet" href="styles.css?v=20261225-account-nav3">
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body class="account-page">
@@ -19,7 +19,7 @@
   <header class="site-header"><div class="container header-inner">
     <a class="brand" href="index.html"><img class="brand-logo" src="assets/fabriklogo_black.png" alt="" aria-hidden="true"><span class="brand-name">Nyköpings Fabriks-<br>&amp; Hantverksförening</span></a>
     <button class="menu-toggle account-menu-toggle" type="button" aria-label="Öppna meny" aria-expanded="false" aria-controls="account-main-nav"><span></span><span></span></button>
-    <nav id="account-main-nav" class="main-nav account-nav" aria-label="Huvudmeny"><a href="index.html#om">Om föreningen</a><a href="index.html#aktuellt">Aktuellt</a><a href="index.html#evenemang">Evenemang</a><a href="lediga-lagenheter.html">Lediga lägenheter</a><a href="bli-medlem.html">Bli medlem</a><a href="stipendier.html">Stipendier</a><a href="hyra-foreningslokal.html">Hyra lokalen</a><a href="konto.html" aria-current="page" class="account-nav-active">Mina sidor</a><a href="kontakt.html" class="nav-cta">Kontakta oss</a><span id="portal-account-identity" class="portal-account-identity" hidden></span><button id="portal-header-bell" class="portal-header-bell" type="button" aria-label="Gå till notiser"><i data-lucide="bell"></i><span id="portal-header-count" hidden></span></button><button id="menu-logout-button" class="account-menu-logout" type="button"><i data-lucide="log-out"></i><span>Logga ut</span></button></nav>
+    <nav id="account-main-nav" class="main-nav account-nav" aria-label="Huvudmeny"><a href="index.html#om">Om föreningen</a><a href="index.html#aktuellt">Aktuellt</a><a href="index.html#evenemang">Evenemang</a><details class="nav-dropdown"><summary>Boende &amp; lokaler <i data-lucide="chevron-down"></i></summary><div class="nav-submenu"><a href="lediga-lagenheter.html">Lediga lägenheter</a><a href="hyra-foreningslokal.html">Hyra lokalen</a></div></details><a href="bli-medlem.html">Bli medlem</a><a href="stipendier.html">Stipendier</a><a href="konto.html" aria-current="page" class="account-nav-active">Mina sidor</a><a href="kontakt.html" class="nav-cta">Kontakta oss</a><span id="portal-account-identity" class="portal-account-identity" hidden></span><button id="portal-header-bell" class="portal-header-bell" type="button" aria-label="Gå till notiser"><i data-lucide="bell"></i><span id="portal-header-count" hidden></span></button><button id="menu-logout-button" class="account-menu-logout" type="button"><i data-lucide="log-out"></i><span>Logga ut</span></button></nav>
   </div></header>
   <script>
   (() => {
