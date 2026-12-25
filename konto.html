@@ -19,7 +19,7 @@
   <header class="site-header"><div class="container header-inner">
     <a class="brand" href="index.html"><img class="brand-logo" src="assets/fabriklogo_black.png" alt="" aria-hidden="true"><span class="brand-name">Nyköpings Fabriks-<br>&amp; Hantverksförening</span></a>
     <button class="menu-toggle account-menu-toggle" type="button" aria-label="Öppna meny" aria-expanded="false" aria-controls="account-main-nav"><span></span><span></span></button>
-    <nav id="account-main-nav" class="main-nav account-nav" aria-label="Huvudmeny"><a href="index.html#om">Om föreningen</a><a href="index.html#aktuellt">Aktuellt</a><a href="index.html#evenemang">Evenemang</a><a href="konto.html" aria-current="page" class="account-nav-active">Mina sidor</a><button id="portal-header-bell" class="portal-header-bell" type="button" aria-label="Gå till notiser"><i data-lucide="bell"></i> <span id="portal-header-count" hidden></span></button><button id="menu-logout-button" class="account-menu-logout" type="button"><i data-lucide="log-out"></i><span>Logga ut</span></button></nav>
+    <nav id="account-main-nav" class="main-nav account-nav" aria-label="Huvudmeny"><a href="index.html#om">Om föreningen</a><a href="index.html#aktuellt">Aktuellt</a><a href="index.html#evenemang">Evenemang</a><a href="konto.html" aria-current="page" class="account-nav-active">Mina sidor</a><span id="portal-account-identity" class="portal-account-identity" hidden></span><button id="portal-header-bell" class="portal-header-bell" type="button" aria-label="Gå till notiser"><i data-lucide="bell"></i> <span id="portal-header-count" hidden></span></button><button id="menu-logout-button" class="account-menu-logout" type="button"><i data-lucide="log-out"></i><span>Logga ut</span></button></nav>
   </div></header>
   <script>
   (() => {
@@ -98,7 +98,7 @@
         <div class="portal-panel-heading"><div><p class="eyebrow">MITT PERSONKORT</p><h2>Mina uppgifter</h2><div id="account-roles" class="account-roles" aria-label="Dina roller i föreningen"></div><p>Kontaktuppgifter och födelsedatum.</p></div></div>
         <form id="profile-form" class="portal-form">
           <label>Namn<input id="profile-name" name="display_name" maxlength="120" readonly></label>
-          <label>E-postadress<input id="profile-email" name="email" type="email" maxlength="254" placeholder="namn@exempel.se"></label>
+          <label>E-postadress för kontakt<input id="profile-email" name="email" type="email" maxlength="254" placeholder="namn@exempel.se"><small>Den här adressen används för föreningens kontakt med dig. Inloggningsadressen visas separat under Konto.</small></label>
           <label>Telefonnummer<input id="profile-phone" name="phone" maxlength="40" placeholder="Ditt telefonnummer"></label>
           <label id="profile-birth-date-field" hidden>Födelsedatum<input id="profile-birth-date" name="birth_date" type="date" autocomplete="bday"><small id="profile-birth-summary">Fyll i om föreningen saknar ditt födelsedatum.</small></label>
           <div class="portal-form-actions"><span id="profile-feedback" role="status"></span><button class="button button-dark" type="submit">Spara profil <span class="icon-inline"><i data-lucide="arrow-right"></i></span></button></div>
@@ -146,7 +146,7 @@
       <form id="portal-task-form" hidden></form><form id="portal-news-form" hidden></form>
       <section id="account-access-panel" class="portal-panel account-access-panel">
         <div class="account-access-heading"><div><p class="eyebrow">KONTO</p><h2>Inloggning</h2></div></div>
-        <div class="account-login-username"><span>Användarnamn</span><strong id="account-login-username">Hämtar…</strong></div>
+        <div class="account-login-username"><span>Inloggning med e-postadress</span><strong id="account-login-email">Hämtar…</strong></div>
         <details class="account-password-details">
           <summary>Hantera lösenord</summary>
           <form id="account-password-form" class="account-form">
