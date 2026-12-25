@@ -476,7 +476,6 @@ document.querySelector("#profile-form").addEventListener("submit",async event=>{
 
 function subscribePortalRealtime() {
   portalChannels.forEach(channel=>client.removeChannel(channel));portalChannels=[];
-  portalChannels.push(client.channel("portal-notifications-"+accountUser.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"app_notifications"},loadNotifications).subscribe());
   if(canManageTasks)portalChannels.push(client.channel("portal-tasks-"+accountUser.id).on("postgres_changes",{event:"*",schema:"public",table:"work_tasks"},loadTasks).subscribe());
 }
 async function signOutAccount(button) {
@@ -531,7 +530,7 @@ client.auth.onAuthStateChange((event,session)=>{
   if(event==="PASSWORD_RECOVERY"){showPasswordRecovery();return;}
   if(event==="SIGNED_OUT"||(!session&&event==="INITIAL_SESSION"))window.location.replace("login.html");
 });
-document.querySelector("#portal-header-bell")?.addEventListener("click",()=>document.querySelector("#portal-notifications")?.scrollIntoView({behavior:"smooth",block:"start"}));
+
 
 loadAccount().catch(error=>{
   console.error("Mina sidor: oväntat fel vid inläsning",error);
