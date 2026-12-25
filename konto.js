@@ -255,7 +255,7 @@ async function loadAccount() {
   const headerIdentity=document.querySelector("#portal-account-identity");
   if(headerIdentity){
     const fullName=String(data.profile.full_name||accountUser.user_metadata?.display_name||accountUser.email||"Mitt konto").trim();
-    const initials=fullName.split(/\\s+/).slice(0,2).map(part=>part.charAt(0)).join("").toUpperCase();
+    const initials=fullName.split(/\s+/).slice(0,2).map(part=>part.charAt(0)).join("").toUpperCase();
     headerIdentity.innerHTML='<span class="portal-user-avatar" aria-hidden="true">'+escapeHtml(initials)+'</span><span class="portal-user-name">'+escapeHtml(fullName)+'</span>';
     headerIdentity.hidden=false;
   }
