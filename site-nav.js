@@ -8,6 +8,7 @@
     const isBoard = body.classList.contains("board-workspace-page");
     const isBoardroom = body.classList.contains("boardroom-portal-page");
     let nav = header.querySelector(".main-nav");
+    const existingAccountIdentity = nav?.querySelector("#portal-account-identity");
     if (!nav) {
       nav = document.createElement("nav");
       nav.className = "main-nav";
@@ -42,10 +43,11 @@
         '<a href="login.html" class="nav-login-link" aria-label="Logga in" title="Logga in"><i data-lucide="user-round" aria-hidden="true"></i></a>' +
         '<a href="kontakt.html" class="nav-cta">Kontakta oss</a>';
     }
+    if (isAccount && existingAccountIdentity) nav.querySelector("#portal-account-identity")?.replaceWith(existingAccountIdentity);
     const currentFile = location.pathname.split("/").pop() || "index.html";
     nav.querySelectorAll("a[href]").forEach(link => {
       const target = link.getAttribute("href").split("#")[0];
-      if (target && target === currentFile && !link.hasAttribute("data-member-only-nav")) {
+      if (currentFile !== "index.html" && target && target === currentFile && !link.hasAttribute("data-member-only-nav")) {
         link.setAttribute("aria-current", "page");
         link.classList.add("site-nav-current");
       }
