@@ -15,3 +15,29 @@
   .account-page .nav-submenu{top:calc(100% + 8px);left:-16px;min-width:220px;padding:7px;border-color:#e8e9e1;border-radius:8px;background:#fff;box-shadow:0 12px 26px rgba(16,45,39,.10)}
   .account-page .nav-submenu a{font-size:11px;padding:10px 11px}
 }
+
+
+/* Mobilmeny – mer luft mellan menytext och kanter */
+@media(max-width:800px){
+  .account-page .account-nav>a,
+  .account-page .account-nav>details.nav-dropdown>summary{
+    padding-left:20px!important;
+    padding-right:20px!important;
+  }
+  .account-page .account-nav .nav-submenu{
+    margin-left:18px;
+    padding-left:10px;
+  }
+  .account-page .account-nav .nav-submenu a{
+    padding-left:16px;
+    padding-right:16px;
+  }
+  .account-page .account-nav .portal-account-identity{
+    margin-left:6px;
+    margin-right:6px;
+  }
+  .account-page .account-nav .account-menu-logout{
+    padding-left:20px;
+    padding-right:20px;
+  }
+}
