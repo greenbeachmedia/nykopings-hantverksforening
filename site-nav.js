@@ -86,7 +86,13 @@
       });
     }
     nav.addEventListener("click", async e => {
-      const logout = e.target.closest("#menu-logout-button");
+      const userTrigger = e.target.closest("#site-nav-user-trigger");
+      if (userTrigger) {
+        const dropdown = nav.querySelector("#site-nav-user-dropdown");
+        if (dropdown) { dropdown.hidden = !dropdown.hidden; userTrigger.setAttribute("aria-expanded", String(!dropdown.hidden)); }
+        return;
+      }
+      const logout = e.target.closest("#menu-logout-button, #site-nav-logout");
       if (logout) {
         e.preventDefault();
         if (logout.disabled) return;
@@ -112,6 +118,23 @@
     });
     const refresh = session => {
       nav.querySelectorAll("[data-member-only-nav]").forEach(link => { link.hidden = !session?.user; });
+      if (isAccount || isBoard || isBoardroom || body.classList.contains("home-page")) return;
+      const login = nav.querySelector(".nav-login-link");
+      let menu = nav.querySelector(".site-user-menu");
+      if (!session?.user) { menu?.remove(); if (login) login.hidden = false; return; }
+      login?.remove();
+      if (!menu) {
+        menu = document.createElement("div");
+        menu.className = "portal-user-menu site-user-menu";
+        menu.innerHTML = '<button type="button" class="portal-user-trigger" id="site-nav-user-trigger" aria-expanded="false"><span class="portal-user-avatar" aria-hidden="true"></span><span class="portal-user-name"></span><i data-lucide="chevron-down"></i></button><div class="portal-user-dropdown" id="site-nav-user-dropdown" hidden><a href="konto.html"><i data-lucide="layout-dashboard"></i> Mina sidor</a><button type="button" id="site-nav-logout"><i data-lucide="log-out"></i> Logga ut</button></div>';
+        nav.insertBefore(menu, nav.querySelector(".nav-cta"));
+      }
+      const user = session.user;
+      const name = String(user.user_metadata?.display_name || user.user_metadata?.full_name || user.email || "Mitt konto").trim();
+      const initials = name.split(/\s+/).slice(0,2).map(part => part.charAt(0)).join("").toUpperCase();
+      menu.querySelector(".portal-user-avatar").textContent = initials || "•";
+      menu.querySelector(".portal-user-name").textContent = name;
+      window.lucide?.createIcons?.();
     };
     refresh(null);
     const client = window.nhfSupabase;
