@@ -1384,3 +1384,40 @@ body:not(.board-workspace-page) .main-nav .nav-login-link::after{display:none}
 .portal-account-identity{display:inline-flex;align-items:center;gap:9px;padding:5px 10px 5px 6px;border:1px solid #e3e8df;border-radius:999px;background:#fff;color:var(--forest);font-size:11px;font-weight:700;white-space:nowrap}
 .portal-account-identity[hidden]{display:none}
 @media(max-width:800px){.portal-user-menu{width:100%;padding:10px 0;border-bottom:1px solid rgba(23,59,50,.07)}.portal-user-trigger{width:100%;justify-content:flex-start}.portal-user-name{max-width:none}.portal-user-dropdown{position:static;margin-top:8px;box-shadow:none}.portal-account-identity{order:-1;margin:8px 0 12px;align-self:flex-start}}
+
+
+/* Mina sidor: balanserad huvudmeny och tydlig kontrast */
+.account-page .account-nav a.nav-cta,
+.account-page .account-nav a.nav-cta:visited{color:#fff!important;background:var(--forest);border:1px solid var(--forest);border-radius:2px}
+.account-page .account-nav .portal-account-identity{color:var(--forest);flex:0 0 auto}
+.account-page .account-nav .account-nav-active{font-weight:700}
+@media(min-width:1321px){
+  .account-page .account-nav{gap:clamp(8px,.8vw,13px);white-space:nowrap}
+  .account-page .account-nav>a{font-size:9.5px;letter-spacing:-.015em}
+  .account-page .account-nav .portal-account-identity{font-size:10px;padding:5px 8px}
+  .account-page .account-nav .portal-header-bell{padding:8px}
+  .account-page .account-nav .account-menu-logout{font-size:10px;padding:9px 10px}
+}
+@media(max-width:1320px){
+  .account-page .header-inner{height:82px;gap:16px}
+  .account-page .account-menu-toggle{display:flex;flex-direction:column;margin-left:auto}
+  .account-page .account-nav,
+  body:not(.board-workspace-page) .account-page .account-nav.main-nav{
+    display:none;position:absolute;top:calc(100% + 1px);right:0;left:auto;width:min(410px,calc(100vw - 40px));
+    max-height:calc(100vh - 110px);overflow-y:auto;padding:14px 18px 20px;background:var(--paper);
+    border:1px solid #e2e6dd;border-top:0;border-radius:0 0 14px 14px;
+    box-shadow:0 18px 34px rgba(16,45,39,.14);flex-direction:column;align-items:stretch;gap:3px;z-index:40
+  }
+  body:not(.board-workspace-page) .account-page .account-nav.open{display:flex}
+  .account-page .account-nav>a{display:flex;align-items:center;min-height:43px;padding:10px 12px;border-radius:8px;font-size:13px}
+  .account-page .account-nav>a.account-nav-active{background:#edf2eb;text-decoration:none}
+  .account-page .account-nav>a.nav-cta{justify-content:center;margin-top:8px;min-height:44px}
+  .account-page .account-nav .portal-account-identity{order:20;margin:12px 0 4px;align-self:stretch;justify-content:flex-start;padding:10px 12px;border-radius:9px}
+  .account-page .account-nav .portal-header-bell{order:21;width:100%;min-height:43px;justify-content:flex-start;padding:10px 12px;border-radius:8px}
+  .account-page .account-nav .portal-header-bell::after{content:"Notiser";font:600 13px var(--sans);color:var(--forest)}
+  .account-page .account-nav .account-menu-logout{order:22;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:8px;border-radius:8px}
+}
+@media(max-width:600px){
+  .account-page .account-nav,
+  body:not(.board-workspace-page) .account-page .account-nav.main-nav{right:-14px;left:-14px;width:auto;border-radius:0 0 12px 12px}
+}
