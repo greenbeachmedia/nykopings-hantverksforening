@@ -85,9 +85,9 @@
     <section class="portal-login-dialog" role="dialog" aria-modal="true" aria-labelledby="portal-login-title">
       <button class="portal-login-close" type="button" data-close-portal-login aria-label="Stäng"><i data-lucide="x"></i></button>
       <p class="eyebrow">MEDLEMSPORTAL</p><h2 id="portal-login-title">Välkommen tillbaka.</h2>
-      <p>Logga in till Mina sidor med ditt personliga användarnamn och lösenord.</p>
+      <p>Logga in till Mina sidor med din e-postadress och ditt lösenord.</p>
       <form id="portal-modal-login-form" class="portal-modal-form">
-        <label for="portal-modal-username">Användarnamn eller e-postadress</label><input id="portal-modal-username" name="identity" autocomplete="username" required placeholder="Användarnamn eller e-postadress">
+        <label for="portal-modal-username">E-postadress</label><input id="portal-modal-username" name="identity" type="email" inputmode="email" autocomplete="username" autocapitalize="none" required placeholder="namn@exempel.se">
         <label for="portal-modal-password">Lösenord</label><input id="portal-modal-password" name="password" type="password" autocomplete="current-password" required placeholder="Ditt lösenord">
         <button class="button button-dark" id="portal-modal-submit" type="submit">Logga in <i data-lucide="arrow-right"></i></button>
         <p id="portal-modal-feedback" class="account-feedback" role="status" aria-live="polite"></p>
