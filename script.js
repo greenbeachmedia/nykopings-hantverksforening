@@ -29,6 +29,7 @@ function openPortalLogin(){if(!portalModal)return;portalModal.hidden=false;docum
 function renderPortalNav(session){
   if(!navigation)return;
   portalSession=session||null;
+  navigation.querySelectorAll("[data-member-only-nav]").forEach(link=>{link.hidden=!session?.user;});
   if(!session?.user){
     navigation.querySelector(".portal-user-menu")?.remove();
     if(!navigation.querySelector("#portal-auth-trigger")&&!navigation.querySelector(".nav-login-link")){
