@@ -1421,3 +1421,31 @@ body:not(.board-workspace-page) .main-nav .nav-login-link::after{display:none}
   .account-page .account-nav,
   body:not(.board-workspace-page) .account-page .account-nav.main-nav{right:-14px;left:-14px;width:auto;border-radius:0 0 12px 12px}
 }
+
+
+/* Samlad meny för boende och lokal */
+.nav-dropdown{position:relative;display:inline-flex;align-items:center;font-size:inherit;font-weight:600}
+.nav-dropdown>summary{display:inline-flex;align-items:center;gap:5px;list-style:none;cursor:pointer;color:#47534b;padding:12px 0;white-space:nowrap}
+.nav-dropdown>summary::-webkit-details-marker{display:none}
+.nav-dropdown>summary .lucide{width:13px;height:13px;transition:transform .18s ease}
+.nav-dropdown[open]>summary .lucide{transform:rotate(180deg)}
+.nav-submenu{position:absolute;top:calc(100% + 10px);left:-14px;z-index:60;min-width:205px;padding:8px;background:var(--paper);border:1px solid #e1e5dc;border-radius:10px;box-shadow:0 14px 30px rgba(16,45,39,.13);display:grid;gap:2px}
+.nav-submenu a{display:block;padding:10px 12px;border-radius:7px;color:var(--forest);font-size:12px;font-weight:600;white-space:nowrap}
+.nav-submenu a:hover,.nav-submenu a:focus-visible{background:#edf2eb}
+@media(max-width:1320px){
+ .account-page .nav-dropdown{display:block;width:100%}
+ .account-page .nav-dropdown>summary{min-height:43px;padding:10px 12px;width:100%;justify-content:space-between;border-radius:8px;font-size:13px}
+ .account-page .nav-dropdown[open]>summary{background:#f0f3ed}
+ .account-page .nav-submenu{position:static;min-width:0;margin:0 0 6px 12px;padding:4px 8px;border:0;border-left:2px solid var(--gold);border-radius:0;box-shadow:none;background:transparent}
+ .account-page .nav-submenu a{font-size:12px;padding:9px 12px}
+}
+@media(max-width:800px){
+ body:not(.board-workspace-page) .home-page .nav-dropdown{display:block;width:100%;border-bottom:1px solid rgba(23,59,50,.07)}
+ body:not(.board-workspace-page) .home-page .nav-dropdown>summary{min-height:48px;padding:13px 4px;width:100%;justify-content:space-between}
+ body:not(.board-workspace-page) .home-page .nav-submenu{position:static;min-width:0;margin:0 0 8px 10px;padding:4px 8px;border:0;border-left:2px solid var(--gold);border-radius:0;box-shadow:none;background:transparent}
+ body:not(.board-workspace-page) .home-page .nav-submenu a{font-size:13px;padding:10px 12px}
+}
+@media(min-width:801px) and (max-width:1320px){
+ .home-page .main-nav .nav-dropdown>summary{font-size:10px}
+ .home-page .main-nav .nav-submenu{top:calc(100% + 8px)}
+}
