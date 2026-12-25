@@ -1,0 +1,37 @@
+/* Ett gemensamt visuellt system för webbplatsens huvudmeny. */
+.site-header .header-inner{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px)}
+.site-header .site-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,1.35vw,22px);flex:1;min-width:0;white-space:nowrap}
+.site-header .site-nav>a:not(.nav-cta){font-size:clamp(10px,.78vw,12px);letter-spacing:.015em;color:#48564d;padding:10px 0;text-decoration:none}
+.site-header .site-nav>a:not(.nav-cta):hover,.site-header .site-nav>a[aria-current=page]{color:var(--forest-deep)}
+.site-header .site-nav .account-nav-active{border-bottom:1px solid var(--gold);padding-bottom:8px}
+.site-header .site-nav .nav-dropdown{position:relative}
+.site-header .site-nav .nav-dropdown>summary{display:flex;align-items:center;gap:6px;list-style:none;cursor:pointer;color:#48564d;font-size:clamp(10px,.78vw,12px);padding:10px 0}
+.site-header .site-nav .nav-dropdown>summary::-webkit-details-marker{display:none}
+.site-header .site-nav .nav-dropdown>summary svg{width:13px;height:13px;transition:transform .18s ease}
+.site-header .site-nav .nav-dropdown[open]>summary svg{transform:rotate(180deg)}
+.site-header .site-nav .nav-submenu{position:absolute;z-index:30;top:calc(100% + 8px);left:-14px;min-width:218px;padding:7px;border:1px solid #e8e9e1;border-radius:8px;background:#fff;box-shadow:0 12px 26px rgba(16,45,39,.10);display:flex;flex-direction:column;gap:2px}
+.site-header .site-nav .nav-submenu a{padding:10px 12px;border-radius:5px;color:#48564d;font-size:12px;text-decoration:none}
+.site-header .site-nav .nav-submenu a:hover{background:#f4f5ef;color:var(--forest-deep)}
+.site-header .site-nav .nav-cta{padding:11px 16px;border-radius:3px;font-size:10px;letter-spacing:.04em}
+.site-header .site-nav .nav-login-link{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px}
+.site-header .site-nav .nav-login-link svg{width:18px;height:18px}
+.site-header .site-nav .portal-account-identity{display:inline-flex;align-items:center;gap:8px;padding:4px 9px;border:1px solid #e8e9e1;border-radius:30px;font-size:11px;color:#48564d}
+.site-header .site-nav .account-menu-logout{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:0;border-left:1px solid #e4e7df;background:transparent;color:#637067;font-size:11px;cursor:pointer}
+.site-header .site-nav .account-menu-logout svg{width:15px;height:15px}
+.site-header .menu-toggle{display:none}
+@media(max-width:1320px){
+ .site-header .header-inner{position:relative}
+ .site-header .menu-toggle{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;width:42px;height:42px;margin-left:auto;border:1px solid #e5e8df;border-radius:5px;background:transparent;cursor:pointer}
+ .site-header .menu-toggle span{display:block;width:18px;height:1.5px;background:var(--forest-deep)}
+ .site-header .site-nav{display:none;position:absolute;z-index:50;top:calc(100% + 10px);left:0;right:0;max-height:calc(100vh - 110px);overflow-y:auto;align-items:stretch;gap:2px;padding:12px;background:#fff;border:1px solid #e8e9e1;border-radius:10px;box-shadow:0 16px 36px rgba(16,45,39,.13);white-space:normal}
+ .site-header .site-nav.open{display:flex;flex-direction:column}
+ .site-header .site-nav>a:not(.nav-cta),.site-header .site-nav .nav-dropdown>summary{display:flex;align-items:center;min-height:42px;padding:10px 18px;font-size:13px}
+ .site-header .site-nav .nav-dropdown{width:100%}
+ .site-header .site-nav .nav-submenu{position:static;min-width:0;margin:0 0 6px 16px;padding:4px 0 4px 8px;border:0;border-left:1px solid #e5e8df;border-radius:0;box-shadow:none}
+ .site-header .site-nav .nav-submenu a{padding:10px 16px;font-size:12px}
+ .site-header .site-nav .nav-cta{margin:7px 8px 4px;text-align:center}
+ .site-header .site-nav .portal-account-identity{margin:7px 8px}
+ .site-header .site-nav .account-menu-logout{min-height:42px;padding:10px 18px;border:0;text-align:left}
+}
+@media(max-width:800px){.site-header .header-inner{gap:12px}.site-header .site-nav{left:0;right:0}.site-header .site-nav>a:not(.nav-cta),.site-header .site-nav .nav-dropdown>summary{padding-left:20px;padding-right:20px}}
+@media(min-width:1321px){.site-header .site-nav .portal-account-identity{max-width:180px}.site-header .site-nav .portal-user-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
