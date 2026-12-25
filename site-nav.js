@@ -42,6 +42,14 @@
         '<a href="login.html" class="nav-login-link" aria-label="Logga in" title="Logga in"><i data-lucide="user-round" aria-hidden="true"></i></a>' +
         '<a href="kontakt.html" class="nav-cta">Kontakta oss</a>';
     }
+    const currentFile = location.pathname.split("/").pop() || "index.html";
+    nav.querySelectorAll("a[href]").forEach(link => {
+      const target = link.getAttribute("href").split("#")[0];
+      if (target && target === currentFile && !link.hasAttribute("data-member-only-nav")) {
+        link.setAttribute("aria-current", "page");
+        link.classList.add("site-nav-current");
+      }
+    });
     let toggle = header.querySelector(".menu-toggle");
     if (!toggle && !isBoard) {
       toggle = document.createElement("button");
