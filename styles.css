@@ -1369,3 +1369,18 @@ body:not(.board-workspace-page) .main-nav .nav-login-link::after{display:none}
 .password-recovery-active .account-dashboard{max-width:560px}
 .password-recovery-active #password-reset-panel{display:block}
 .password-recovery-active #password-reset-panel[hidden]{display:none!important}
+
+
+/* Tydlig inloggad identitet i föreningens medlemsportal */
+.portal-user-menu{position:relative;display:flex;align-items:center}
+.portal-user-trigger{display:inline-flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid #e3e8df;border-radius:999px;background:#fff;color:var(--forest);font:600 11px var(--sans);cursor:pointer;white-space:nowrap}
+.portal-user-avatar{width:30px;height:30px;flex:0 0 30px;display:inline-grid;place-items:center;border-radius:50%;background:#e8efe6;color:#28513b;font-size:10px;font-weight:800;letter-spacing:.02em}
+.portal-user-name{max-width:145px;overflow:hidden;text-overflow:ellipsis}
+.portal-user-trigger>.lucide{width:14px;height:14px}
+.portal-user-dropdown{position:absolute;top:calc(100% + 10px);right:0;z-index:40;min-width:180px;padding:7px;border:1px solid #e3e8df;border-radius:12px;background:#fff;box-shadow:0 14px 34px rgba(16,45,39,.14)}
+.portal-user-dropdown[hidden]{display:none}
+.portal-user-dropdown a,.portal-user-dropdown button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 10px;border:0;border-radius:7px;background:transparent;color:#33483a;text-align:left;font:600 12px var(--sans);cursor:pointer}
+.portal-user-dropdown a:hover,.portal-user-dropdown button:hover{background:#f3f6f1}
+.portal-account-identity{display:inline-flex;align-items:center;gap:9px;padding:5px 10px 5px 6px;border:1px solid #e3e8df;border-radius:999px;background:#fff;color:var(--forest);font-size:11px;font-weight:700;white-space:nowrap}
+.portal-account-identity[hidden]{display:none}
+@media(max-width:800px){.portal-user-menu{width:100%;padding:10px 0;border-bottom:1px solid rgba(23,59,50,.07)}.portal-user-trigger{width:100%;justify-content:flex-start}.portal-user-name{max-width:none}.portal-user-dropdown{position:static;margin-top:8px;box-shadow:none}.portal-account-identity{order:-1;margin:8px 0 12px;align-self:flex-start}}
